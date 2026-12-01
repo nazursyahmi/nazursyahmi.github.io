@@ -10,7 +10,7 @@ test('every public translation key has nonempty Malay copy', () => {
   assert.ok(fs.existsSync(script), 'shared translation module exists');
   const source = fs.readFileSync(script, 'utf8');
   const dictionary = JSON.parse(source.match(/const messages = (\{[\s\S]*?\n\});/)[1]);
-  for (const file of ['index.html', 'contact.html', 'notes.html', 'projects.html', 'projects/smart-iot-datalogger.html', 'projects/smart-rice-machine.html', '404.html']) {
+  for (const file of ['index.html', 'contact.html', 'notes.html', 'projects.html', 'projects/smart-iot-datalogger.html', 'projects/smart-rice-machine.html', 'projects/industrial-plc-iot-integration.html', '404.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     for (const match of html.matchAll(/data-i18n-(?:text|aria-label|alt)="([^"]+)"/g)) {
       for (const key of match[1].split(' ')) if (key !== '-') assert.ok(dictionary[key]?.trim(), `${file}: ${key}`);
@@ -18,8 +18,8 @@ test('every public translation key has nonempty Malay copy', () => {
   }
 });
 
-test('all seven pages provide progressive language controls and a valid translation script path', () => {
-  for (const file of ['index.html', 'contact.html', 'notes.html', 'projects.html', 'projects/smart-iot-datalogger.html', 'projects/smart-rice-machine.html', '404.html']) {
+test('all eight pages provide progressive language controls and a valid translation script path', () => {
+  for (const file of ['index.html', 'contact.html', 'notes.html', 'projects.html', 'projects/smart-iot-datalogger.html', 'projects/smart-rice-machine.html', 'projects/industrial-plc-iot-integration.html', '404.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /data-language="en"/, file);
     assert.match(html, /data-language="ms"/, file);
