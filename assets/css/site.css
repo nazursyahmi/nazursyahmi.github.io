@@ -4752,6 +4752,33 @@ a:focus-visible, button:focus-visible {
 .onepage-home .management-tools h3 { font-size: 1.2rem; }
 
 /* Credentials retain the distinction between certification and training. */
+/* Source records remain usable without JavaScript; featured cards are derived. */
+#certifications [hidden] { display: none !important; }
+#certifications [data-featured-region] { margin-bottom: 38px; }
+#certifications [data-featured-region] > h3 { color: #fff; font-size: 1.2rem; margin-bottom: 18px; }
+#certifications .training-intro p, #certifications [data-certificate-error] { color: #d5e2f4; }
+#certifications .certificate-record { align-items: flex-start; }
+#certifications .certificate-record-copy { min-width: 0; flex: 1; }
+#certifications .certificate-record h4, #certifications .credential-body h3 { overflow-wrap: anywhere; }
+#certifications .certificate-record-id { color: #526176; font: 700 .75rem ui-monospace, monospace; }
+#certifications .certificate-featured-label { display: inline-block; margin: 0 0 8px 8px; color: #155eef; font-size: .75rem; }
+#certifications .certificate-record p { margin: 4px 0; }
+#certifications .certificate-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+#certifications .certificate-record > .certificate-actions { flex: 0 1 210px; }
+#certifications .certificate-actions a { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; min-height: 44px; padding: 6px 0; margin: 0; }
+#certifications .credential-body .certificate-actions { margin-top: auto; padding-top: 12px; }
+#certifications .credential-body .credential-type { margin: 0; }
+#certifications .credential-body [data-cert-capability] { color: #43536a; }
+#certifications summary > [data-i18n-text] { margin: 0; color: inherit; font: inherit; white-space: normal; }
+#certifications .cert-category-meta { display: inline-flex; flex-wrap: wrap; gap: .3em; }
+#certifications .cert-category-meta span { margin: 0; color: inherit; font: inherit; white-space: normal; }
+@media (max-width: 960px) {
+  #certifications .credential-grid { max-width: 640px; }
+}
+@media (max-width: 600px) {
+  #certifications .certificate-record > .certificate-actions { flex: initial; width: 100%; }
+  #certifications .certificate-actions { gap: 10px 20px; }
+}
 .credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .credential-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dce5f0; border-radius: 16px; background: #fff; }
 .credential-preview { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 16px; background: #eef3f9; }
