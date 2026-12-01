@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Smart IoT Datalogger case study covering ESP32 firmware, modular hardware, local logging, wireless communication, and backend dashboard integration.">
   <meta name="twitter:image" content="https://nazursyahmi.github.io/assets/images/nazursyahmi.jpg">
 </head>
-<body class="premium-site saas-home">
+<body class="premium-site saas-home datalogger-case">
   <a class="skip-link" href="#main-content" data-i18n-text="copy.002">Skip to content</a>
   <nav class="site-nav" aria-label="Main navigation" data-i18n-aria-label="copy.003">
     <div class="container nav-inner">
@@ -65,7 +65,7 @@
         <aside class="card toc reveal" aria-label="Project sections" data-i18n-aria-label="copy.250">
           <span class="kicker" data-i18n-text="copy.251">Case Study</span>
           <a href="#overview" data-i18n-text="copy.252"><i class="bi bi-1-circle" aria-hidden="true"></i>Overview</a>
-          <a href="#architecture" data-i18n-text="copy.253"><i class="bi bi-2-circle" aria-hidden="true"></i>Architecture</a>
+          <a href="#architecture" data-i18n-text="copy.253"><i class="bi bi-2-circle" aria-hidden="true"></i>System Architecture</a>
           <a href="#hardware" data-i18n-text="copy.162"><i class="bi bi-3-circle" aria-hidden="true"></i>Hardware</a>
           <a href="#communication" data-i18n-text="copy.254"><i class="bi bi-4-circle" aria-hidden="true"></i>Communication</a>
           <a href="#takeaway" data-i18n-text="copy.255"><i class="bi bi-5-circle" aria-hidden="true"></i>Takeaway</a>
@@ -90,9 +90,63 @@
 
           <section class="card case-section reveal" id="architecture">
             <span class="kicker" data-i18n-text="copy.267">02 Architecture</span>
-            <h2 data-i18n-text="copy.268">Layered system design.</h2>
+            <h2 data-i18n-text="copy.268">System Architecture</h2>
             <p data-i18n-text="copy.269">The datalogger separates sensing, processing, storage, communication, and backend components to simplify debugging and future extension.</p>
-            <div class="flow"><span data-i18n-text="copy.024">Sensors</span><span>ESP32 MCU</span><span data-i18n-text="copy.270">SD Card Storage</span><span data-i18n-text="copy.271">Wireless Communication</span><span data-i18n-text="copy.272">Server / Dashboard</span></div>
+            <figure class="plc-diagram system-diagram" aria-labelledby="datalogger-architecture-title">
+            <h3 id="datalogger-architecture-title" data-i18n-text="dl.arch.title">Smart IoT Datalogger System Architecture</h3>
+            <div class="plc-architecture">
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level1">Level 1 &mdash; Field Devices and Interfaces</span>
+            <strong  data-i18n-text="dl.arch.sensors">Field Devices and Sensors</strong>
+            <p  data-i18n-text="dl.arch.sensors.detail">Analog / digital inputs; I2C, UART, SPI and RS-485 Modbus RTU interface options.</p>
+            </div>
+            <div class="plc-arrow" aria-hidden="true">&#8595;</div>
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level2">Level 2 &mdash; Embedded Processing</span>
+            <strong  data-i18n-text="dl.arch.processor">ESP32 Microcontroller</strong>
+            </div>
+            <div class="plc-branches datalogger-branches">
+            <div class="plc-branch" data-datalogger-path="storage">
+            <div class="plc-arrow" aria-hidden="true">&#8595;</div>
+            <p class="plc-path-label" data-i18n-text="dl.arch.storage.path">Local logging path</p>
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level3">Level 3 &mdash; Storage, Control and Communication</span>
+            <strong  data-i18n-text="dl.arch.storage">SD Card Storage</strong>
+            </div>
+            </div>
+            <div class="plc-branch" data-datalogger-path="control">
+            <div class="plc-arrow" aria-hidden="true">&#8595;</div>
+            <p class="plc-path-label" data-i18n-text="dl.arch.control.path">Local control path</p>
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level3">Level 3 &mdash; Storage, Control and Communication</span>
+            <strong  data-i18n-text="dl.arch.outputs">Digital Outputs</strong>
+            <p  data-i18n-text="dl.arch.outputs.detail">Basic control actions and external triggering.</p>
+            </div>
+            </div>
+            <div class="plc-branch" data-datalogger-path="remote">
+            <div class="plc-arrow" aria-hidden="true">&#8595;</div>
+            <p class="plc-path-label" data-i18n-text="dl.arch.remote.path">Remote telemetry path</p>
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level3">Level 3 &mdash; Storage, Control and Communication</span>
+            <strong  data-i18n-text="dl.arch.wireless">Wi-Fi / GSM / LoRa</strong>
+            <p  data-i18n-text="dl.arch.wireless.detail">One wireless method active per configuration. HTTP POST and MQTT are documented telemetry options; the protocol-to-link mapping is not specified.</p>
+            </div>
+            <div class="plc-arrow" aria-hidden="true">&#8595;</div>
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level4">Level 4 &mdash; Remote Data Collection</span>
+            <strong  data-i18n-text="dl.arch.server">Server / API</strong>
+            </div>
+            <div class="plc-arrow" aria-hidden="true">&#8595;</div>
+            <div class="plc-node">
+            <span class="plc-level" data-i18n-text="dl.arch.level5">Level 5 &mdash; Data and Monitoring Applications</span>
+            <strong  data-i18n-text="dl.arch.applications">Database / Dashboard</strong>
+            </div>
+            </div>
+            </div>
+            </div>
+            <figcaption  data-i18n-text="dl.arch.flow">Data flow: field inputs → ESP32. Separate branches provide SD card logging, digital output actions, and remote telemetry → server/API → database/dashboard. Local storage and outputs are not intermediate stages in the remote path.</figcaption>
+            </figure>
+            <p  data-i18n-text="dl.arch.limit">This diagram summarizes the documented proof-of-concept interfaces and options, not simultaneous operation or measured performance. The original architecture image is retained below as a project reference.</p>
             <figure class="media-card wide"><img loading="lazy" class="case-image" src="../assets/images/smart-iot-datalogger/system_architecture.webp" alt="Smart IoT Datalogger system architecture diagram" width="1536" height="1024" data-i18n-alt="copy.273"><figcaption class="media-caption" data-i18n-text="copy.274">Layered system architecture diagram</figcaption></figure>
           </section>
 

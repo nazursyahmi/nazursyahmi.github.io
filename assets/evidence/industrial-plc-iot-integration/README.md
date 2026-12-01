@@ -2,45 +2,62 @@
 
 Engineering project status: **Completed**. Supporting portfolio documentation: **To be added**.
 
-This directory initially contains documentation only. E01-E18 are placeholders, not reviewed evidence or measured results.
+Destination for every entry: `assets/evidence/industrial-plc-iot-integration/` (relative to the repository root). All 18 website placeholders remain visible. A local file is not approved public evidence merely because it exists in this directory. No evidence links are enabled by this guide.
 
-| ID | Expected evidence | Suggested file | Section |
-|---|---|---|---|
-| E01 | Industrial sensor photograph | `E01-industrial-sensor-photograph.png` | `#overview` |
-| E02 | PLC hardware photograph | `E02-plc-hardware-photograph.png` | `#overview` |
-| E03 | Physical wiring and communication setup | `E03-physical-wiring-and-communication-setup.png` | `#architecture` |
-| E04 | Sensor datasheet and Modbus register table | `E04-sensor-datasheet-and-modbus-register-table.pdf` | `#register-mapping` |
-| E07 | Modbus register mapping document | `E07-modbus-register-mapping-document.pdf` | `#register-mapping` |
-| E05 | ModScan communication screenshot | `E05-modscan-communication-screenshot.png` | `#modbus-testing` |
-| E06 | Modpoll communication screenshot | `E06-modpoll-communication-screenshot.png` | `#modbus-testing` |
-| E08 | PLC configuration or programming screenshot | `E08-plc-configuration-or-programming-screenshot.png` | `#plc-integration` |
-| E09 | PLC online monitoring screenshot | `E09-plc-online-monitoring-screenshot.png` | `#plc-integration` |
-| E10 | Broker communication screenshot | `E10-broker-communication-screenshot.png` | `#broker-integration` |
-| E11 | Published data payload example | `E11-published-data-payload-example.txt` | `#broker-integration` |
-| E12 | Real-time dashboard screenshot | `E12-real-time-dashboard-screenshot.png` | `#dashboard` |
-| E13 | Backend data subscriber implementation | `E13-backend-data-subscriber-implementation.txt` | `#database-analytics` |
-| E14 | Database structure | `E14-database-structure.png` | `#database-analytics` |
-| E15 | Historical database records | `E15-historical-database-records.png` | `#database-analytics` |
-| E16 | Historical analytics and trend visualization | `E16-historical-analytics-and-trend-visualization.png` | `#database-analytics` |
-| E17 | End-to-end system verification report | `E17-end-to-end-system-verification-report.pdf` | `#outcome` |
-| E18 | Engineering troubleshooting and validation records | `E18-engineering-troubleshooting-and-validation-records.pdf` | `#outcome` |
+## Evidence preparation checklist
 
-## Recommended formats
+The lowercase ID-prefixed convention below is recommended. Formats are preferences, not mandatory conversions. Keep suitable existing extensions, especially the actual payload format. Availability is a local file inventory, not verification of authenticity, technical results, privacy, or publication approval.
 
-- Photographs: WebP, PNG, or JPEG. Preserve resolution needed to inspect technical details.
-- Screenshots and diagrams: PNG or lossless WebP, with readable labels.
-- Datasheet excerpts, mapping documents, and actual reports: PDF with a text summary for accessibility. Check redistribution rights.
-- Actual payloads and subscriber code: sanitized UTF-8 text or source excerpts. E14 may alternatively use a sanitized schema text file.
-- Suggested filenames are conventions, not existing files or required technologies.
+| ID | Evidence title | Expected content | Recommended filename | Preferred format; accepted alternatives | Case-study section | Engineering capability | Current availability |
+|---|---|---|---|---|---|---|---|
+| E01 | Industrial sensor photograph | A photograph of the industrial sensor used in the project. | `e01-modbus-sensor.jpg` | JPEG; PNG, WebP | `#overview` | Sensor identification and integration. | Present locally; review and publication approval pending: `e01-modbus-sensor.jpg` |
+| E02 | PLC hardware photograph | A photograph of the PLC hardware used in the integration. | `e02-plc-hardware.jpg` | JPEG; PNG, WebP | `#overview` | PLC hardware integration. | Present locally; review and publication approval pending: `e02-plc-hardware.jpg` |
+| E03 | Physical wiring and communication setup | A photograph or wiring reference showing sensor-to-PLC connections. | `e03-system-wiring.jpg` | JPEG; PNG, WebP | `#architecture` | Physical interfaces and industrial communication. | Present locally; review and publication approval pending: `e03-system-wiring.jpeg` |
+| E04 | Sensor datasheet and Modbus register table | Relevant datasheet excerpts defining communication requirements and registers. | `e04-sensor-datasheet.pdf` | PDF; accessible HTML, Markdown or text with supporting images | `#register-mapping` | Technical datasheet interpretation. | Present locally; review and publication approval pending: `e04-sensor-datasheet.pdf` |
+| E05 | ModScan communication screenshot | A redacted ModScan screenshot showing communication and returned register values. | `e05-modscan-reading.png` | PNG; lossless WebP, readable JPEG | `#modbus-testing` | Communication testing and register interpretation. | Present locally; review and publication approval pending: `e05-modscan-reading.png` |
+| E06 | Modpoll communication screenshot | A redacted Modpoll capture showing the command, settings, and register response. | `e06-modpoll-reading.png` | PNG; lossless WebP, readable JPEG | `#modbus-testing` | Command-line communication diagnostics. | Present locally; review and publication approval pending: `e06-modpoll-reading.png` |
+| E07 | Modbus register mapping document | A mapping of sensor registers to interpreted readings and PLC data points. | `e07-register-mapping.pdf` | PDF; accessible HTML, Markdown or text with supporting images | `#register-mapping` | Register mapping and data representation. | Present locally; review and publication approval pending: `e07-register-mapping.pdf` |
+| E08 | PLC configuration or programming screenshot | A redacted view of acquisition, register interpretation, or data preparation. | `e08-plc-configuration.png` | PNG; lossless WebP, readable JPEG | `#plc-integration` | PLC integration and data processing. | Not supplied; evidence to be added |
+| E09 | PLC online monitoring screenshot | An online monitoring view of acquired readings within the PLC. | `e09-plc-monitoring.png` | PNG; lossless WebP, readable JPEG | `#plc-integration` | Inspection of acquired sensor values. | Not supplied; evidence to be added |
+| E10 | Broker communication screenshot | A redacted communication view showing publication and subscriber reception. | `e10-broker-communication.png` | PNG; lossless WebP, readable JPEG | `#broker-integration` | Broker-based application integration. | Present locally; review and publication approval pending: `e10-broker-communication.png` |
+| E11 | Published data payload example | An actual sanitized payload with an explanation of fields and units. | `e11-broker-payload.json` | Original JSON if applicable; original text, CSV or documented native payload format | `#broker-integration` | Data preparation for subscribing applications. | Present locally; review and publication approval pending: `e11-broker-payload.json` |
+| E12 | Real-time dashboard screenshot | A redacted screenshot of the implemented dashboard showing sensor readings. | `e12-realtime-dashboard.png` | PNG; lossless WebP, readable JPEG | `#dashboard` | Real-time dashboard integration. | Present locally; review and publication approval pending: `e12-realtime-dashboard.png` |
+| E13 | Backend data subscriber implementation | Sanitized code excerpts showing broker-data reception and preparation for storage. | `e13-backend-subscriber.pdf` | PDF; sanitized source code, text or Markdown (preserve original code language) | `#database-analytics` | Backend subscription and processing. | Not supplied; evidence to be added |
+| E14 | Database structure | A sanitized schema showing how historical readings are organized. | `e14-database-schema.png` | PNG; lossless WebP, PDF, SQL/schema text or Markdown | `#database-analytics` | Database integration and data organization. | Not supplied; evidence to be added |
+| E15 | Historical database records | Redacted actual records demonstrating stored sensor readings. | `e15-historical-records.png` | PNG; lossless WebP, readable JPEG | `#database-analytics` | Historical data storage. | Not supplied; evidence to be added |
+| E16 | Historical analytics and trend visualization | An actual historical-data visualization with context and interpretation. | `e16-historical-analytics.png` | PNG; lossless WebP, readable JPEG | `#database-analytics` | Historical analysis and engineering interpretation. | Not supplied; evidence to be added |
+| E17 | End-to-end system verification report | An actual report of verification steps, observations, and limitations across the data path. | `e17-system-verification.pdf` | PDF; accessible HTML, Markdown or text with supporting images | `#outcome` | End-to-end system verification. | Not supplied; evidence to be added |
+| E18 | Engineering troubleshooting and validation records | Actual issue records describing symptoms, diagnostics, corrections, and verification observations. | `e18-troubleshooting-records.pdf` | PDF; accessible HTML, Markdown or text with supporting images | `#outcome` | Systematic troubleshooting and validation. | Not supplied; evidence to be added |
 
-## Preparation and replacement
+E03 currently uses `e03-system-wiring.jpeg`; this accepted JPEG extension needs no conversion or rename. E08, E09 and E13-E18 have not been supplied. E01-E07 and E10-E12 are present locally but remain unreviewed and unapproved for publication.
 
-1. Add only actual project artifacts. Remove credentials, personal data, customer identifiers, private network details, and confidential information first. Do not present simulated output as project evidence.
-2. Use the evidence ID in the filename and retain the corresponding `evidence-eXX` anchor and `data-evidence-id` in `projects/industrial-plc-iot-integration.html`.
-3. Add the image or document link using `../assets/evidence/industrial-plc-iot-integration/FILE`. Add descriptive alternative text, a caption, and image width/height where applicable. Never link a nonexistent file.
-4. Preserve or refine the expected-evidence description and capability explanation. Replace that card's pending status only after reviewing the artifact. Use an evidence-specific translation key: the current pending-status key is shared by all 18 entries.
-5. Add matching Bahasa Melayu text in `assets/js/i18n.js`. Preserve original technical identifiers and source documents.
-6. Update overall documentation status and inventory tests only when actual evidence coverage warrants it. Keep engineering project status Completed. Distinguish recorded observations from measured outcomes.
-7. Check links, readability, both languages, mobile layouts, and `node --test tests/*.test.cjs`.
+## Image and document quality (applies to every entry)
 
-Confirm personal responsibilities separately before updating "My Engineering Contribution." A component artifact alone does not establish sole ownership. Publication requires separate authorization.
+- Keep original photographs at their native resolution; prefer roughly 1600-2400 pixels on the long edge when the original supports it. Do not upscale low-resolution evidence or invent detail. Keep an unmodified original privately where required.
+- Capture screenshots at native resolution, preferably 1280 pixels or wider where available; use PNG or lossless WebP for register values, code, wiring labels and small text. Existing smaller files need a readability review, not automatic enlargement.
+- Preserve aspect ratios. Provide full-size access and appropriately sized previews only after approval. Check technical labels at desktop and mobile sizes; offer a text explanation for dense content.
+- PDFs should open correctly, have upright readable pages and selectable text where available. Preserve actual document content; never create empty reports. Source excerpts and payloads must remain faithful to their original formats and units.
+
+## Privacy and confidentiality (review every entry before publication)
+
+Inspect photographs, screens, PDF layers/metadata, payload fields and source code. Remove or redact credentials, tokens, account/customer identifiers, personal data, private network addresses, hostnames, device identifiers where confidential, proprietary code, customer/site details and confidential labels. Review background screens, faces, badges and location/EXIF metadata in photographs. Check datasheet redistribution rights. Confirm permission for employer/customer artifacts. Keep sensitive originals outside the public repository; hiding a website link does not prevent direct file or Git access. Check tracking and history separately. Do not change supplied files merely to mark this checklist complete.
+
+## Integrating approved actual evidence later
+
+1. Verify authenticity, relevance to this project, technical readability, privacy, redistribution rights and explicit publication approval. Record the real artifact's limitations; never substitute simulated output or inferred results.
+2. Retain the stable E01-E18 IDs, `evidence-eXX` anchors and associated case-study section. Keep the current placeholder until its actual artifact is approved. A local file's presence does not change the page status.
+3. Use the recommended base name with the suitable actual extension. For non-JSON payloads, preserve the original format and explain fields, types and engineering units without inventing values.
+4. Only after approval, add the real image/document link from `projects/industrial-plc-iot-integration.html` as `../assets/evidence/industrial-plc-iot-integration/ACTUAL-FILENAME`. Verify that the exact file exists. Add descriptive alt text, dimensions, a caption and full-size access. Do not create speculative links now.
+5. Preserve or refine the expected-content and capability explanation. Change only that evidence card's status using its own translation key; the existing pending key is shared by all 18 cards. Add matching English and BM descriptions without changing source artifacts.
+6. Update this availability inventory and tests to reflect approved evidence. Keep engineering project status Completed; overall supporting documentation remains pending until actual coverage warrants changing it.
+7. Run all tests, syntax/reference checks and both-language browser checks at 375px, 768px and 1280px. Recheck public assets, metadata and historical exposure before separately authorized publication.
+
+## Project information requiring owner confirmation
+
+- Personal engineering responsibilities and team/component ownership; artifacts alone do not establish sole responsibility.
+- Actual sensor identification/specifications, datasheet versions, register addressing conventions, function codes, data types, lengths, ordering, scaling and units.
+- PLC brand/model, configuration or programming details, acquisition timing and interpretation logic; supply E08 and E09.
+- Broker protocol/product, connectivity/security approach and payload field definitions. Preserve the actual supplied payload format; do not infer MQTT from generic broker terminology.
+- Dashboard platform and observed behavior, backend implementation and database technology/schema; supply E13-E16.
+- Actual validation procedure, observations, troubleshooting records and limitations; supply E17-E18. No performance figures, reliability claims, deployment scale or analytical results are inferred.
+- Ownership/permission, privacy clearance and publication approval for every supplied artifact, including the ten files already present locally.
