@@ -54,3 +54,21 @@ test('architecture preserves exact six connections and contribution boundaries',
   assert.deepEqual([...ot.matchAll(/data-case-node="([^"]+)"/g)].map(m=>m[1]),['sensors','plc','broker']);
   assert.match(source,/not infrastructure ownership/);assert.match(source,/does not imply broker administration/);
 });
+
+const completeInventory=()=>Array.from({length:18},(_,i)=>record({id:'E'+String(i+1).padStart(2,'0')}));
+test('F07 requires every expected ID and accepts reordered complete inventory',()=>{
+  assert.deepEqual(api().validate(completeInventory()),[]);
+  assert.deepEqual(api().validate(completeInventory().reverse()),[]);
+  for(const missing of ['E18','E04'])assert.ok(api().validate(completeInventory().filter(r=>r.id!==missing)).length,missing+' must be required');
+});
+test('F07 rejects duplicate, unknown, extra and malformed identities',()=>{
+  for(const id of ['E01','E19','invalid','E1']){
+    const rows=completeInventory();rows[17]={...rows[17],id};assert.ok(api().validate(rows).length,id);
+  }
+  assert.ok(api().validate([...completeInventory(),record({id:'E19'})]).length);
+});
+test('F07 complete identity does not override publication validation',()=>{
+  for(const extra of [{publication:'unknown'},{publication:'cleared'},{publication:'cleared',format:'exe',asset:'/fixtures/test.exe'},{publication:'cleared',format:'png',asset:'https://example.com/test.png'}]){
+    const rows=completeInventory();Object.assign(rows[0],extra);assert.ok(api().validate(rows).length);
+  }
+});

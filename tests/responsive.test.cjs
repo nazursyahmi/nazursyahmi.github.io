@@ -30,7 +30,144 @@ const server = http.createServer((req, res) => {
   });
 });
 let browser, ws, sequence = 0;
-const pending = new Map(), results = [], exceptions = [], evidenceRequests = [];
+const pending = new Map(), results = [], exceptions = [], evidenceRequests = [], fixtureRequests = [];
+
+// Focused Stage 4 regressions use only local, harmless fixture assets.
+async function remediationChecks(send, evaluate) {
+  const checks=[],contrast=[],selected=process.env.PORTFOLIO_REMEDIATION || 'all';
+  const run=async(id,fn)=>{if(selected!=='all'&&selected!==id)return;try{await fn();checks.push({id,passed:true});}catch(error){checks.push({id,passed:false,error:error.message});}};
+  const page=async(name,width=768,language='en')=>{
+    await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
+    await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+name});
+    for(let i=0;i<80;i++){await sleep(75);if(await evaluate('Boolean(window.PortfolioI18n)'))break;}
+    await evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelector('[data-language="+language+"]').click();document.fonts.ready");
+    await evaluate("(()=>{const style=document.createElement('style');style.textContent='*,*::before,*::after{transition:none!important;animation:none!important}';document.head.append(style)})()");
+    await sleep(180);
+  };
+  const industrial=()=>page('projects/industrial-plc-iot-integration.html');
+  const fixture=async(id,format)=>evaluate(`(()=>{const e=document.querySelector('[data-evidence-id=${id}]');Object.assign(e.dataset,{publication:'cleared',asset:'/fixtures/approved.${format}',format:'${format}'});window.portfolioEvidence.refresh();})()`);
+  const open=async(id)=>{await evaluate(`window.portfolioEvidence.open('${id}',document.querySelector('[data-language=en]'))`);await sleep(20);};
+  const close=()=>evaluate('window.portfolioEvidence.close()');
+  const state=()=>evaluate("({open:document.querySelector('[data-evidence-dialog]').open,status:document.querySelector('[data-viewer-status]').textContent,message:document.querySelector('[data-viewer-status]').dataset.message||'',selection:getSelection().toString(),focus:document.activeElement.tagName})");
+  const settle=async(index,denied=false)=>{await evaluate(`window.copyJobs[${index}].${denied?'reject':'resolve'}(${denied?"Error('Denied')":''})`);await sleep(25);};
+  const startCopy=()=>evaluate("document.querySelector('[data-copy-json]').click()");
+  // Hide glyphs for background sampling; exclude curved borders from the text region.
+  // WCAG ratios use screenshot sRGB pixels, with boundaries/focus checked separately.
+  async function measure(selector,pseudo=[]) {
+    await send('DOM.enable');await send('CSS.enable');const doc=await send('DOM.getDocument');const {nodeId}=await send('DOM.querySelector',{nodeId:doc.root.nodeId,selector});
+    await send('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:pseudo});
+    await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});e.classList.add('in-view');})()`);await sleep(180);
+    const before=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)}),s=getComputedStyle(e),r=e.getBoundingClientRect();return {fg:s.color,border:s.borderLeftColor,outline:s.outlineColor,outlineWidth:s.outlineWidth,rect:{x:r.x,y:r.y,width:r.width,height:r.height},inline:e.style.color};})()`);
+    await evaluate(`document.querySelector(${JSON.stringify(selector)}).style.setProperty('color','transparent','important')`);
+    await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+    const shot=await send('Page.captureScreenshot',{format:'png'});
+    const sampled=await evaluate(`(async()=>{const image=new Image();image.src='data:image/png;base64,${shot.data}';await image.decode();const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const ctx=c.getContext('2d');ctx.drawImage(image,0,0);const r=${JSON.stringify(before.rect)},fg=${JSON.stringify(before.fg)},border=${JSON.stringify(before.border)},outline=${JSON.stringify(before.outline)};const rgb=s=>s.match(/[\\d.]+/g).slice(0,3).map(Number);const lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};const ix=${selector.includes('.btn')?28:8},iy=${selector.includes('.btn')?15:5};let min=Infinity,bg;for(let y=Math.max(0,r.y+iy);y<Math.min(c.height,r.y+r.height-iy);y+=5)for(let x=Math.max(0,r.x+ix);x<Math.min(c.width,r.x+r.width-ix);x+=5){const b=[...ctx.getImageData(x,y,1,1).data].slice(0,3),v=ratio(rgb(fg),b);if(v<min){min=v;bg=b}}const adjacent=[...ctx.getImageData(Math.max(0,r.x-8),Math.min(c.height-1,r.y+r.height/2),1,1).data].slice(0,3);const inside=[...ctx.getImageData(r.x+r.width/2,r.y+r.height/2,1,1).data].slice(0,3),gap=[...ctx.getImageData(Math.max(0,r.x-2),Math.min(c.height-1,r.y+r.height/2),1,1).data].slice(0,3);return {ratio:min,lowestBackground:bg,boundaryRatio:Math.max(ratio(rgb(border),adjacent),ratio(rgb(border),inside),ratio(inside,adjacent)),focusRatio:ratio(rgb(outline),gap)};})()`);
+    await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.style.removeProperty('color');if(${JSON.stringify(before.inline)})e.style.color=${JSON.stringify(before.inline)};})()`);
+    await send('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]});return {...before,...sampled};
+  }
+  async function contrastCheck(id,items) {
+    const bad=[];
+    for(const item of items)for(const width of [375,768,1280])for(const language of ['en','ms']){
+      await page(item.page,width,language);
+      await evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in-view'))");
+      await evaluate(`document.querySelector(${JSON.stringify(item.selectors[0])}).scrollIntoView({block:'center',behavior:'instant'})`);
+      const png=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,`${id}-${item.page.replaceAll('/','-')}-${width}-${language}.png`),Buffer.from(png.data,'base64'));
+      for(const selector of item.selectors)for(const pseudo of item.states||[[]]){
+        const sample=await measure(selector,pseudo);contrast.push({id,page:item.page,width,language,selector,state:pseudo.join('+')||'default',...sample});
+        if(sample.ratio<4.5)bad.push({selector,width,language,state:pseudo,ratio:sample.ratio});
+        if(id==='F02'&&(sample.boundaryRatio<3||(pseudo.includes('focus-visible')&&sample.focusRatio<3)))bad.push({selector,width,language,state:pseudo,boundary:sample.boundaryRatio,focus:sample.focusRatio});
+      }
+    }
+    assert.deepEqual(bad,[],id+' WCAG AA contrast');
+  }
+  await run('F02',()=>contrastCheck('F02',[{page:'notes.html',selectors:['.note-card .btn'],states:[[],['hover'],['focus-visible'],['active']]},{page:'projects/smart-rice-machine.html',selectors:['.card .btn:not(.subtle)','.card .btn.subtle'],states:[[],['hover'],['focus-visible'],['active']]}]));
+  await run('F03',()=>contrastCheck('F03',[{page:'index.html',selectors:['.onepage-hero .lead']}]));
+  await run('F04',async()=>{
+    await industrial();await fixture('E01','png');await fixture('E11','json');await fixture('E10','json');
+    await evaluate("window.copyJobs=[];Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:value=>new Promise((resolve,reject)=>copyJobs.push({resolve,reject,value}))}})");
+    await open('E11');await startCopy();await settle(0);assert.equal((await state()).message,'copied');
+    await startCopy();await settle(1,true);assert.equal((await state()).message,'copy-failed');assert.ok((await state()).selection.includes('TEST FIXTURE ONLY'));
+    for(const denied of [false,true]){
+      await evaluate('getSelection().removeAllRanges()');await startCopy();const i=await evaluate('copyJobs.length-1');await open('E01');const before=await state();await settle(i,denied);assert.deepEqual(await state(),before,'stale clipboard must not affect image');await open('E11');
+    }
+    await startCopy();let i=await evaluate('copyJobs.length-1');await close();const closed=await state();await settle(i);assert.deepEqual(await state(),closed,'closed preview must ignore clipboard');
+    await open('E11');await startCopy();i=await evaluate('copyJobs.length-1');await close();await open('E11');const reopened=await state();await settle(i,true);assert.deepEqual(await state(),reopened,'reopened artifact is a new lifecycle');
+    await startCopy();i=await evaluate('copyJobs.length-1');await open('E10');const next=await state();await settle(i);assert.deepEqual(await state(),next,'another JSON preview is isolated');
+    await startCopy();const old=await evaluate('copyJobs.length-1');await startCopy();const newer=await evaluate('copyJobs.length-1');await settle(newer);const latest=await state();await settle(old,true);assert.deepEqual(await state(),latest,'older rejection cannot override newer success');
+    await startCopy();const oldSuccess=await evaluate('copyJobs.length-1');await startCopy();const newDenial=await evaluate('copyJobs.length-1');await settle(newDenial,true);const deniedLatest=await state();await settle(oldSuccess);assert.deepEqual(await state(),deniedLatest,'older success cannot override newer denial');
+    await startCopy();i=await evaluate('copyJobs.length-1');await evaluate("document.querySelector('[data-language=ms]').click()");await settle(i);assert.equal(await evaluate("document.querySelector('[data-viewer-status]').textContent===document.querySelector('[data-evidence-text=copied]').textContent.trim()"),true);
+    await startCopy();i=await evaluate('copyJobs.length-1');await close();const closedDenial=await state();await settle(i,true);assert.deepEqual(await state(),closedDenial,'closed preview must ignore denial');
+  });
+  await run('F05',async()=>{
+    await industrial();await fixture('E01','png');await evaluate("window.fixtureImage=document.querySelector('[data-evidence-id=E01] .evidence-thumbnail');fixtureImage.loading='eager';fixtureImage.scrollIntoView({behavior:'instant'});fixtureImage.decode()");
+    const beforeRequests=await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/fixtures/approved.png')).length");
+    for(const language of ['en','ms','en','ms','en']){
+      await evaluate(`document.querySelector('[data-language=${language}]').click()`);
+      assert.equal(await evaluate("fixtureImage.alt===document.querySelector('[data-evidence-id=E01] [data-evidence-title]').textContent.trim()"),true,'thumbnail must match canonical translated title');
+      assert.equal(await evaluate("fixtureImage===document.querySelector('[data-evidence-id=E01] .evidence-thumbnail')"),true);
+      assert.equal(await evaluate("document.querySelector('[data-evidence-view=E01] a').textContent.endsWith(fixtureImage.alt)"),true);
+    }
+    assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/fixtures/approved.png')).length"),beforeRequests);
+    await open('E01');await evaluate("document.querySelector('[data-zoom-in]').focus();window.beforeFocus=document.activeElement;window.beforeImage=document.querySelector('[data-dialog-body] img');document.querySelector('[data-language=ms]').click()");
+    assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open&&beforeFocus===document.activeElement&&beforeImage===document.querySelector('[data-dialog-body] img')&&beforeImage.alt===fixtureImage.alt"),true);
+    assert.equal(await evaluate("document.querySelector('[data-evidence-id=E02] img')===null"),true);await close();
+  });
+  await run('F06',async()=>{
+    await industrial();
+    const add=async(id)=>evaluate(`(()=>{const e=document.querySelector('[data-evidence-id=${id}]');Object.assign(e.dataset,{publication:'cleared',referencePublication:'cleared',asset:'/fixtures/approved.pdf',format:'pdf'});document.querySelector('[data-reference-family=${id}] [data-reference-content]').innerHTML='<button data-register-choice=a aria-pressed=true>SAFE A</button><button data-register-choice=b aria-pressed=false>SAFE B</button><p data-register-detail=a>SAFE DETAIL A</p><p data-register-detail=b hidden>SAFE DETAIL B</p>';window.portfolioEvidence.refresh();})()`);
+    await add('E04');
+    await evaluate("window.transitions=0;window.choice=document.querySelector('[data-reference-family=E04] [data-register-choice=b]');new MutationObserver(rows=>window.transitions+=rows.filter(r=>r.attributeName==='aria-pressed').length).observe(choice,{attributes:true});for(let i=0;i<5;i++)window.portfolioEvidence.refresh();choice.click()");await sleep(20);
+    assert.equal(await evaluate('window.transitions'),1,'refresh must not duplicate register transitions');
+    await evaluate("for(let i=0;i<3;i++){document.querySelector('[data-language=ms]').click();document.querySelector('[data-language=en]').click();window.portfolioEvidence.refresh()}");assert.equal(await evaluate("choice.getAttribute('aria-pressed')"),'true');
+    assert.equal(await evaluate("document.querySelector('[data-reference-family=E07] [data-reference-content]').children.length"),0);
+    await add('E07');await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='unknown'");assert.equal(await evaluate('window.portfolioEvidence.refresh()'),false);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-reference-content]')].every(e=>!e.children.length)"),true,'invalid inventory must remove reference controls');
+    await evaluate('window.transitions=0;choice.click()');await sleep(20);assert.equal(await evaluate('window.transitions'),0,'detached controls must be inert');
+    await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='pending'");assert.equal(await evaluate('window.portfolioEvidence.refresh()'),true);await add('E04');
+    await evaluate("document.querySelector('[data-reference-family=E04] [data-register-choice=b]').click()");assert.equal(await evaluate("document.querySelector('[data-reference-family=E04] [data-register-detail=a]').hidden"),true);
+    await add('E07');await evaluate("document.querySelector('[data-evidence-id=E04]').dataset.referencePublication='pending';window.portfolioEvidence.refresh()");
+    assert.equal(await evaluate("document.querySelector('[data-reference-family=E04] [data-reference-content]').children.length===0&&document.querySelector('[data-reference-family=E07] [data-reference-content]').children.length>0"),true,'families require separate clearance');
+    assert.equal(await evaluate("document.querySelector('[data-register-table] tbody').textContent.includes('No approved')"),true);
+  });
+  await run('F07',async()=>{
+    await industrial();await fixture('E01','png');
+    await evaluate("window.removedRecord=document.querySelector('[data-evidence-id=E18]');window.recordParent=removedRecord.parentNode;removedRecord.remove()");
+    assert.equal(await evaluate('window.portfolioEvidence.refresh()'),false,'missing record must fail closed');
+    assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated]').length"),0);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-evidence-count]')].every(e=>!/[0-9]/.test(e.textContent))"),true,'invalid inventory cannot display progress');
+    await open('E01');assert.equal((await state()).open,false);
+    await evaluate('recordParent.append(removedRecord)');assert.equal(await evaluate('window.portfolioEvidence.refresh()'),true);
+    assert.equal(await evaluate("document.querySelector('[data-evidence-count=total]').textContent"),'18');
+    const invalidCases=[
+      "document.querySelector('[data-evidence-id=E04]').remove()",
+      "document.querySelector('[data-evidence-id=E18]').dataset.evidenceId='E01'",
+      "document.querySelector('[data-evidence-id=E18]').dataset.evidenceId='E19'",
+      "document.querySelector('[data-evidence-id=E18]').dataset.evidenceId='invalid'",
+      "document.querySelector('[data-evidence-id=E18]').after(document.querySelector('[data-evidence-id=E18]').cloneNode(true))",
+      "document.querySelector('[data-evidence-id=E02]').dataset.publication='unknown'",
+      "document.querySelector('[data-evidence-id=E02]').dataset.publication='cleared'",
+      "Object.assign(document.querySelector('[data-evidence-id=E02]').dataset,{publication:'cleared',asset:'/fixtures/test.exe',format:'exe'})",
+      "Object.assign(document.querySelector('[data-evidence-id=E02]').dataset,{publication:'cleared',asset:'https://example.com/test.png',format:'png'})"
+    ];
+    for(const mutation of invalidCases){
+      await industrial();const before=fixtureRequests.length;
+      await evaluate("Object.assign(document.querySelector('[data-evidence-id=E01]').dataset,{publication:'cleared',asset:'/fixtures/approved.png',format:'png'});"+mutation);
+      assert.equal(await evaluate('window.portfolioEvidence.refresh()'),false,mutation);
+      await sleep(30);assert.equal(fixtureRequests.length,before,'invalid inventories must make no fixture asset requests');
+      assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated], [data-reference-content] > *').length"),0);
+      assert.equal(await evaluate("[...document.querySelectorAll('[data-evidence-count]')].every(e=>!/[0-9]/.test(e.textContent))"),true);
+      await open('E01');assert.equal((await state()).open,false);
+      await evaluate("document.querySelector('[data-language=ms]').click()");
+      assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated]').length"),0);
+    }
+  });
+  fs.writeFileSync(path.join(out,'remediation-results.json'),JSON.stringify({checks,contrast,exceptions,evidenceRequests},null,2));
+  console.log(JSON.stringify({remediation:checks,contrastSamples:contrast.length,report:out}));
+  assert.deepEqual(checks.filter(e=>!e.passed),[],'Stage 4 focused regressions');
+  assert.deepEqual(exceptions,[],'focused checks must not raise browser errors');
+  assert.deepEqual(evidenceRequests,[],'focused checks must not request original evidence');
+}
+
 async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   browser = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new','--disable-gpu','--in-process-gpu','--disable-background-networking','--disable-component-update','--disable-sync','--remote-debugging-port=19389',`--user-data-dir=${path.join(out,'profile')}`,'--no-first-run','--no-default-browser-check','about:blank'], { windowsHide: true, stdio: 'ignore' });
@@ -41,6 +178,7 @@ async function main() {
   await new Promise((resolve,reject) => { ws.onopen=resolve; ws.onerror=reject; });
   ws.onmessage = event => {
     const message=JSON.parse(event.data);if(message.method==='Runtime.consoleAPICalled'&&message.params.type==='error')exceptions.push(JSON.stringify(message.params.args.map(a=>a.value||a.description)));
+    if(message.method==='Network.requestWillBeSent'&&message.params.request.url.includes('/fixtures/'))fixtureRequests.push(message.params.request.url);
     if(message.method==='Network.requestWillBeSent'&&message.params.request.url.includes('/assets/evidence/industrial-plc-iot-integration/'))evidenceRequests.push(message.params.request.url);
     if (message.method==='Runtime.exceptionThrown') exceptions.push(message.params.exceptionDetails.text);
     const operation=pending.get(message.id);
@@ -51,6 +189,7 @@ async function main() {
   const evaluate=async expression=>{ const value=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true}); if(value.exceptionDetails) throw Error(JSON.stringify(value.exceptionDetails)); return value.result.value; };
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Emulation.setFocusEmulationEnabled',{enabled:true});
 
+  if(process.env.PORTFOLIO_REMEDIATION){await remediationChecks(send,evaluate);await send('Browser.close');return;}
   const failures=[];
   const pages=['index.html','projects.html','projects/smart-iot-datalogger.html','projects/industrial-plc-iot-integration.html','contact.html','notes.html','projects/smart-rice-machine.html','404.html'];
   const widths=process.env.PORTFOLIO_FOCUSED ? [375,768] : [375,768,1280];
@@ -197,6 +336,7 @@ async function main() {
   fs.writeFileSync(path.join(out,'responsive-results.json'),JSON.stringify({results,failures,exceptions},null,2));
   console.log(JSON.stringify({combinations:results.length,failures,exceptions,report:out}));
   assert.deepEqual(failures,[]);assert.deepEqual(exceptions,[]);
+  await remediationChecks(send,evaluate);
   await send('Browser.close');
 }
-test('portfolio layouts, languages and navigation boundaries in Edge',{timeout:180000,skip:!fs.existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')},async()=>{try{await main();}finally{ws?.close();browser?.kill();await new Promise(resolve=>server.close(resolve));}});
+test('portfolio layouts, languages and navigation boundaries in Edge',{timeout:360000,skip:!fs.existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')},async()=>{try{await main();}finally{ws?.close();browser?.kill();await new Promise(resolve=>server.close(resolve));}});

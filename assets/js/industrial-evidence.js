@@ -19,7 +19,9 @@
   const canReference = record => canPublish(record) && record.referencePublication === 'cleared' && record.classification === 'project-document';
   function validate(records) {
     const errors = [], ids = new Set();
+    if (!Array.isArray(records)) return ['Invalid evidence inventory'];
     for (const record of records) {
+      if (!record || typeof record !== 'object') { errors.push('Invalid evidence record'); continue; }
       if (ids.has(record.id) || !/^E(?:0[1-9]|1[0-8])$/.test(record.id)) errors.push('Invalid or duplicate evidence ID');
       ids.add(record.id);
       if (!classes.includes(record.classification) || !['collected', 'missing'].includes(record.collection)
@@ -28,6 +30,7 @@
       if (record.publication !== 'cleared' && (record.asset || record.format)) errors.push('Pending evidence must not contain asset configuration');
       if (record.referencePublication === 'cleared' && !canReference(record)) errors.push('Invalid register reference clearance');
     }
+    if (Array.from({ length: 18 }, (_, index) => 'E' + String(index + 1).padStart(2, '0')).some(id => !ids.has(id))) errors.push('Incomplete evidence inventory');
     return errors;
   }
   function summarize(records) {
@@ -51,7 +54,7 @@
     const status = dialog.querySelector('[data-viewer-status]');
     const toolbar = dialog.querySelector('[data-image-controls]');
     const copy = dialog.querySelector('[data-copy-json]');
-    let records = [], active = null, trigger = null, zoom = 1, jsonText = '', request = 0;
+    let records = [], active = null, trigger = null, zoom = 1, jsonText = '', request = 0, copyOperation = 0, inventoryValid = false;
     const text = key => root.querySelector('[data-evidence-text="' + key + '"]').textContent.trim();
     const name = record => record.element.querySelector('[data-evidence-title]').textContent.trim();
     const announce = key => { status.dataset.message = key; status.textContent = text(key); };
@@ -63,7 +66,7 @@
         container.append(a);
       }
     }
-    function cleanup() { request++; body.replaceChildren(); active = null; jsonText = ''; if (trigger?.isConnected) trigger.focus({ preventScroll: true }); }
+    function cleanup() { request++; copyOperation++; body.replaceChildren(); active = null; jsonText = ''; if (trigger?.isConnected) trigger.focus({ preventScroll: true }); }
     function close() { if (dialog.open) dialog.close(); cleanup(); }
     // A queued close event must not erase a newly opened preview.
     dialog.addEventListener('close', () => { if (!dialog.open) cleanup(); });
@@ -80,8 +83,18 @@
     dialog.querySelector('[data-zoom-out]').addEventListener('click', () => setZoom(zoom - .5));
     dialog.querySelector('[data-zoom-reset]').addEventListener('click', () => setZoom(1));
     copy.addEventListener('click', async () => {
-      try { await doc.defaultView.navigator.clipboard.writeText(jsonText); announce('copied'); }
-      catch (_) { announce('copy-failed'); const pre = body.querySelector('pre'); if (pre) { const range = doc.createRange(); range.selectNodeContents(pre); const selection = doc.defaultView.getSelection(); selection.removeAllRanges(); selection.addRange(range); pre.focus(); } }
+      if (!dialog.open || !active || active.format !== 'json' || copy.hidden) return;
+      const preview = request, operation = ++copyOperation, record = active, value = jsonText;
+      const current = () => dialog.open && preview === request && operation === copyOperation && active === record;
+      try {
+        await doc.defaultView.navigator.clipboard.writeText(value);
+        if (current()) announce('copied');
+      } catch (_) {
+        if (!current()) return;
+        announce('copy-failed');
+        const pre = body.querySelector('pre');
+        if (pre) { const range = doc.createRange(); range.selectNodeContents(pre); const selection = doc.defaultView.getSelection(); selection.removeAllRanges(); selection.addRange(range); pre.focus(); }
+      }
     });
     function highlight(value, pre) {
       const tokens = value.split(/("(?:\\.|[^"\\])*"\s*:|"(?:\\.|[^"\\])*"|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g);
@@ -111,7 +124,11 @@
       if (records.some(r => r.collection === 'collected' && (!r.element.querySelector('[data-evidence-classification]') || !r.element.querySelector('[data-evidence-publication]')))) errors.push('Incomplete collected metadata');
       const error = root.querySelector('[data-evidence-error]'); error.hidden = !errors.length;
       root.classList.toggle('evidence-enhanced', !errors.length);
-      if (errors.length) { close(); return false; }
+      inventoryValid = !errors.length;
+      if (!inventoryValid) {
+        root.querySelectorAll('[data-evidence-count]').forEach(element => { element.textContent = '—'; });
+        close(); return false;
+      }
       if (active && !canPublish(records.find(r => r.id === active.id) || {})) close();
       const summary = summarize(records);
       records.forEach(record => { const label = record.element.querySelector('[data-evidence-publication]'); if (label) label.textContent = text(record.publication === 'cleared' ? 'cleared' : 'pending'); });
@@ -120,7 +137,7 @@
         if (!canPublish(record)) continue;
         const actions = doc.createElement('div'); actions.dataset.evidenceGenerated = ''; actions.className = 'evidence-actions';
         actions.append(button('preview', event => open(record, event.currentTarget))); links(record, actions);
-        if (['png', 'jpg', 'jpeg', 'webp'].includes(record.format)) { const image = doc.createElement('img'); image.src = record.asset; image.alt = name(record); image.loading = 'lazy'; image.className = 'evidence-thumbnail'; actions.prepend(image); }
+        if (['png', 'jpg', 'jpeg', 'webp'].includes(record.format)) { const image = doc.createElement('img'); image.src = record.asset; image.alt = name(record); image.loading = 'lazy'; image.className = 'evidence-thumbnail'; image.dataset.evidenceThumbnail = record.id; actions.prepend(image); }
         record.element.append(actions);
       }
       root.querySelectorAll('[data-evidence-context]').forEach(slot => {
@@ -135,16 +152,21 @@
       });
       return true;
     }
+    // Delegate once per family: refreshed or replaced controls need no new handlers.
+    root.querySelectorAll('[data-reference-family]').forEach(family => {
+      family.addEventListener('click', event => {
+        const choice = event.target.closest('[data-register-choice]');
+        const record = readRecords(root).find(r => r.id === family.dataset.referenceFamily);
+        if (!choice || !family.contains(choice) || !inventoryValid || validate(readRecords(root)).length || !record || !canReference(record)) return;
+        family.querySelectorAll('[data-register-choice]').forEach(element => element.setAttribute('aria-pressed', String(element === choice)));
+        family.querySelectorAll('[data-register-detail]').forEach(element => { element.hidden = element.dataset.registerDetail !== choice.dataset.registerChoice; });
+      });
+    });
     function renderReferences() {
       root.querySelectorAll('[data-reference-family]').forEach(family => {
         const record = records.find(r => r.id === family.dataset.referenceFamily);
-        const content = family.querySelector('[data-reference-content]');
-        // Pending source content must not exist, even in hidden markup.
-        if (!record || !canReference(record)) { content.replaceChildren(); return; }
-        family.querySelectorAll('[data-register-choice]').forEach(choice => choice.addEventListener('click', () => {
-          family.querySelectorAll('[data-register-choice]').forEach(e => e.setAttribute('aria-pressed', String(e === choice)));
-          family.querySelectorAll('[data-register-detail]').forEach(e => { e.hidden = e.dataset.registerDetail !== choice.dataset.registerChoice; });
-        }));
+        // Invalid inventory and uncleared sources must not retain source-derived markup.
+        if (!inventoryValid || !record || !canReference(record)) family.querySelector('[data-reference-content]').replaceChildren();
       });
     }
     doc.addEventListener('portfolio:languagechange', () => {
@@ -155,6 +177,10 @@
         card.querySelector('a').textContent = record.id + ' â€” ' + name(record);
         card.querySelector('[data-evidence-classification]').textContent = record.element.querySelector('[data-evidence-classification]').textContent;
         card.querySelector('[data-evidence-publication]').textContent = record.element.querySelector('[data-evidence-publication]').textContent;
+      });
+      root.querySelectorAll('[data-evidence-thumbnail]').forEach(image => {
+        const record = records.find(r => r.id === image.dataset.evidenceThumbnail);
+        if (record) image.alt = name(record);
       });
       root.querySelectorAll('[data-viewer-label]').forEach(e => { e.textContent = text(e.dataset.viewerLabel); });
       if (active) {

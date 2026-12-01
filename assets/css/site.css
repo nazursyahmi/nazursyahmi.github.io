@@ -5100,3 +5100,31 @@ a:focus-visible, button:focus-visible {
   .plc-case .evidence-missing { columns: 1; }
   .plc-case .contribution-boundary { padding: 8px; }
 }
+
+/* Audit F02: retain readable controls on these light cards only. */
+.saas-home .note-card .btn,
+.saas-home .card.section > .btn {
+  color: #12315f;
+  background: #f1f6ff;
+  border-color: #365c9b;
+}
+.saas-home .note-card .btn:hover,
+.saas-home .card.section > .btn:hover {
+  color: #12315f;
+  background: #e2ecfc;
+  border-color: #12315f;
+}
+.saas-home .note-card .btn:active,
+.saas-home .card.section > .btn:active {
+  color: #12315f;
+  background: #d4e3fa;
+  border-color: #12315f;
+}
+.saas-home .note-card .btn:focus-visible,
+.saas-home .card.section > .btn:focus-visible {
+  outline: 3px solid #12315f;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #fff;
+}
+/* Audit F03: the hero retains its gradient and existing typography. */
+.onepage-home .onepage-hero .lead { color: #f7fbff; }
