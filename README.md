@@ -30,7 +30,7 @@ The site uses Bootstrap 5.3.3 CSS, Bootstrap Icons pinned to 1.11.3, and Google 
 
 ## Industrial integration evidence
 
-`projects/industrial-plc-iot-integration.html` documents the completed industrial integration. Supporting portfolio documentation remains pending. The 18 compact evidence placeholders map to the inventory and replacement instructions in `assets/evidence/industrial-plc-iot-integration/README.md`. No evidence assets are fabricated or linked before they exist.
+`projects/industrial-plc-iot-integration.html` documents the completed industrial integration. Supporting portfolio documentation remains pending. The canonical 18-ID evidence inventory, contextual metadata views, gallery and compact documentation status follow the maintenance guide in `assets/evidence/industrial-plc-iot-integration/README.md`. All ten collected artifacts initially remain publication-pending; no original media or payload is loaded by the interface. Conditional presentation does not protect existing direct URLs or historical Git exposure.
 
 `projects/smart-rice-machine.html` remains a bilingual retirement notice for existing links. It has `noindex,follow`, a self-referencing canonical URL, and no sitemap entry. It links to the separate industrial integration project without automatically redirecting.
 
@@ -49,3 +49,22 @@ Run `node --test tests/*.test.cjs` for language behavior, eight-page integration
 This is the root user site, using real `.html` paths without client-side routing. The custom 404 uses root-relative links so recovery works for nested missing URLs. No build system or routing rewrite is required.
 
 Repository Pages settings, deployment source, published revision, and live HTTP status must be checked in GitHub before release; they are not established by the local source. Deployment settings have not been changed. Commit, push, and deployment each require separate user authorization.
+
+## Asset folder convention
+
+- `assets/images/`: general website visual assets.
+- `assets/evidence/smart-iot-datalogger/`: Smart IoT Datalogger supporting images, including preserved PNG originals and WebP copies.
+- `assets/evidence/industrial-plc-iot-integration/`: industrial integration supporting artifacts; publication approval remains separate.
+- `assets/evidence/certifications/`: professional qualification supporting images and previews.
+- `doc/`: downloadable documents; document paths are unchanged.
+- `assets/css/`: website styling.
+- `assets/js/`: website functionality.
+
+Historical migration mapping (filenames and contents preserved):
+
+| Previous folder | Current folder |
+|---|---|
+| `assets/images/smart-iot-datalogger/` | `assets/evidence/smart-iot-datalogger/` |
+| `assets/images/certifications/` | `assets/evidence/certifications/` |
+
+These previous paths document the migration, not active asset locations. Existing external links to old asset URLs may stop working after publication; no duplicate assets or compatibility redirects are provided. Moving folders provides no privacy protection and does not resolve direct-access or historical Git exposure.

@@ -4,6 +4,24 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
+test('project and credential images use the evidence folders without duplicate source assets', () => {
+  const root = path.join(__dirname, '..');
+  const expected = {
+    'smart-iot-datalogger': ['circuit', 'dashboard', 'database', 'datalogger1', 'datalogger2', 'foundation', 'pcb', 'system_architecture'].flatMap(name => [name + '.png', name + '.webp']),
+    certifications: ['arduino.webp', 'easyeda.webp', 'favoriot-fundamentals.webp', 'smart-factory.webp']
+  };
+  for (const [group, names] of Object.entries(expected)) {
+    assert.equal(fs.existsSync(path.join(root, 'assets/images', group)), false, 'retired source folder');
+    assert.deepEqual(fs.readdirSync(path.join(root, 'assets/evidence', group)).sort(), names.sort());
+  }
+  for (const file of ['index.html', 'projects.html', 'projects/smart-iot-datalogger.html']) {
+    assert.doesNotMatch(read(file), /assets\/images\/(?:smart-iot-datalogger|certifications)\//);
+  }
+  const previews = [...read('index.html').matchAll(/data-preview="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(previews.length, 4);
+  previews.forEach(ref => assert.match(ref, /^assets\/evidence\/certifications\//));
+});
+
 test('datalogger architecture preserves its anchor, evidence image and independent ESP32 branches', () => {
   const page = read('projects/smart-iot-datalogger.html');
   const architecture = page.match(/<section[^>]*id="architecture"[\s\S]*?<\/section>/)[0];
@@ -34,7 +52,7 @@ test('evidence guide maps every placeholder without publishing unreviewed files'
     assert.match(guide, new RegExp(`e${String(n).padStart(2, '0')}-`));
     assert.match(page, new RegExp(`data-evidence-id="${id}"`));
   }
-  assert.match(guide, /Present locally; review and publication approval pending/);
+  assert.match(guide, /Collected; publication pending/);
   assert.match(guide, /e03-system-wiring\.jpeg/);
   assert.doesNotMatch(page, /href="[^"\n]*\/e\d\d-|src="[^"\n]*\/e\d\d-/);
 });

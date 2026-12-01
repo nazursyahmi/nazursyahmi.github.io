@@ -10,6 +10,17 @@ fs.mkdirSync(out, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(req.url.split('?')[0]);
+  // Harmless fixtures exist only in this local test server, never in public assets.
+  if (pathname === '/fixtures/approved.png') { res.setHeader('Content-Type','image/png'); return res.end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1kAAAAASUVORK5CYII=','base64')); }
+  if (pathname === '/fixtures/approved.json') { res.setHeader('Content-Type','application/json'); return res.end(JSON.stringify({label:'TEST FIXTURE ONLY',text:'<img src=x onerror=alert(1)>',value:12})); }
+  if (pathname === '/fixtures/broken.json') { res.setHeader('Content-Type','application/json'); return res.end('{invalid'); }
+  if (pathname === '/fixtures/slow.json') { res.setHeader('Content-Type','application/json'); return setTimeout(()=>res.end('{invalid'),300); }
+  if (pathname === '/fixtures/approved.pdf') {
+    const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>'];
+    let pdf='%PDF-1.4\n',offsets=[0];objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+    const xref=Buffer.byteLength(pdf);pdf+='xref\n0 4\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+    res.setHeader('Content-Type','application/pdf');return res.end(pdf);
+  }
   const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
   fs.readFile(file, (error, data) => {
@@ -19,7 +30,7 @@ const server = http.createServer((req, res) => {
   });
 });
 let browser, ws, sequence = 0;
-const pending = new Map(), results = [], exceptions = [];
+const pending = new Map(), results = [], exceptions = [], evidenceRequests = [];
 async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   browser = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new','--disable-gpu','--in-process-gpu','--disable-background-networking','--disable-component-update','--disable-sync','--remote-debugging-port=19389',`--user-data-dir=${path.join(out,'profile')}`,'--no-first-run','--no-default-browser-check','about:blank'], { windowsHide: true, stdio: 'ignore' });
@@ -30,6 +41,7 @@ async function main() {
   await new Promise((resolve,reject) => { ws.onopen=resolve; ws.onerror=reject; });
   ws.onmessage = event => {
     const message=JSON.parse(event.data);if(message.method==='Runtime.consoleAPICalled'&&message.params.type==='error')exceptions.push(JSON.stringify(message.params.args.map(a=>a.value||a.description)));
+    if(message.method==='Network.requestWillBeSent'&&message.params.request.url.includes('/assets/evidence/industrial-plc-iot-integration/'))evidenceRequests.push(message.params.request.url);
     if (message.method==='Runtime.exceptionThrown') exceptions.push(message.params.exceptionDetails.text);
     const operation=pending.get(message.id);
     if (operation) { clearTimeout(operation.timer); pending.delete(message.id); message.error ? operation.reject(message.error) : operation.resolve(message.result); }
@@ -37,7 +49,7 @@ async function main() {
   ws.onclose = () => { for (const operation of pending.values()) operation.reject(Error('Browser closed')); };
   const send=(method,params={})=>new Promise((resolve,reject)=>{ const id=++sequence; const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},15000); pending.set(id,{resolve,reject,timer}); ws.send(JSON.stringify({id,method,params})); });
   const evaluate=async expression=>{ const value=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true}); if(value.exceptionDetails) throw Error(JSON.stringify(value.exceptionDetails)); return value.result.value; };
-  await send('Page.enable'); await send('Runtime.enable');
+  await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Emulation.setFocusEmulationEnabled',{enabled:true});
 
   const failures=[];
   const pages=['index.html','projects.html','projects/smart-iot-datalogger.html','projects/industrial-plc-iot-integration.html','contact.html','notes.html','projects/smart-rice-machine.html','404.html'];
@@ -50,13 +62,121 @@ async function main() {
       await evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([...document.images].map(e=>e.decode().catch(()=>{})));document.fonts.ready");
       for(const language of ['en','ms']) {
         await evaluate("document.querySelectorAll('[data-language]')["+(language==='en'?0:1)+"].click();document.querySelectorAll('details').forEach(e=>e.open=true)");await sleep(300);
-        const state=await evaluate("(()=>{const visible=e=>e.getBoundingClientRect().width&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('template');return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,missing:[...document.images].filter(e=>visible(e)&&!e.naturalWidth).map(e=>e.getAttribute('src')),outside:[...document.querySelectorAll('main *,nav a,nav button')].filter(e=>visible(e)&&!e.closest('.skip-link')&&e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.tagName+'.'+e.className),sections:document.querySelectorAll('.plc-article .case-section').length,evidence:document.querySelectorAll('[data-evidence-id]').length};})()");
+        const state=await evaluate("(()=>{const visible=e=>e.getBoundingClientRect().width&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('template');return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,missing:[...document.images].filter(e=>visible(e)&&!e.naturalWidth).map(e=>e.getAttribute('src')),outside:[...document.querySelectorAll('main *,nav a,nav button')].filter(e=>visible(e)&&!e.closest('.skip-link')&&!(e.closest('[data-local-scroll]')&&e.closest('[data-local-scroll]')!==e&&['auto','scroll'].includes(getComputedStyle(e.closest('[data-local-scroll]')).overflowX))&&e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.tagName+'.'+e.className),sections:document.querySelectorAll('.plc-article .case-section').length,evidence:document.querySelectorAll('[data-evidence-id]').length};})()");
         results.push({page,width,language,...state});
         if(state.documentWidth>width||state.outside.length||state.missing.length||state.lang!==language)failures.push({page,width,language,...state});
-        if(page.includes('industrial')){assert.equal(state.sections,11);assert.equal(state.evidence,18);}
+        if(page.includes('industrial')){
+          assert.equal(state.sections,11);assert.equal(state.evidence,18);
+          await evaluate("document.querySelectorAll('details').forEach(d=>d.open=false)");
+          const initial=await evaluate("(()=>{const root=document.querySelector('[data-industrial-case]');const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let words=0,n;while(n=w.nextNode()){const closed=n.parentElement.closest('details:not([open])');if(n.parentElement.closest('[hidden]')||(closed&&!closed.querySelector('summary').contains(n)))continue;const r=document.createRange();r.selectNodeContents(n);if(r.getClientRects().length&&getComputedStyle(n.parentElement).visibility!=='hidden')words+=(n.textContent.trim().match(/\\S+/g)||[]).length;}return {enhanced:root.classList.contains('case-enhanced'),words,width:document.documentElement.scrollWidth};})()");
+          assert.equal(initial.enhanced,true);assert.ok(initial.width<=width);
+          console.log(JSON.stringify({industrialDefault:{width,language,...initial}}));
+          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-record]').length"),18);
+          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-view]').length"),10);
+          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img,[data-evidence-generated] iframe').length"),0);
+          for(const id of ['overview','architecture','register-mapping','plc-integration']) {
+            const clip=await evaluate("(()=>{const r=document.querySelector('#"+id+"').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:Math.min(r.height,1900),scale:1}})()");
+            const shot=await send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});fs.writeFileSync(path.join(out,id+'-'+width+'-'+language+'.png'),Buffer.from(shot.data,'base64'));
+          }
+          const metrics=await send('Page.getLayoutMetrics');const full=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:metrics.cssContentSize.width,height:metrics.cssContentSize.height,scale:1}});fs.writeFileSync(path.join(out,'industrial-full-'+width+'-'+language+'.png'),Buffer.from(full.data,'base64'));
+          for(const component of ['sensors','plc','broker','dashboard','subscriber','database','analytics']) {
+            const check=await evaluate("(()=>{const button=document.querySelector('[data-case-node=\""+component+"\"]');button.focus({preventScroll:true});button.click();return {pressed:button.getAttribute('aria-pressed'),panel:document.querySelector('[data-node-panel=\""+component+"\"]').hidden,visibleNodes:[...document.querySelectorAll('[data-case-node]')].filter(e=>!e.hidden).length,panels:[...document.querySelectorAll('[data-node-panel]')].filter(e=>!e.hidden).length,focus:document.activeElement===button,outline:getComputedStyle(button).outlineStyle};})()");
+            assert.equal(check.pressed,'true');assert.equal(check.panel,false);assert.equal(check.visibleNodes,7);assert.equal(check.panels,1);assert.equal(check.focus,true);
+          }
+          for(const [variant,fields] of Object.entries({ascii:['start','address','function','data','lrc','end'],rtu:['address','function','data','crc'],tcp:['transaction','protocol','length','unit','function','data']})) {
+            await evaluate("document.querySelector('[name=modbus-reference][value="+variant+"]').click()");
+            for(const field of fields) {
+              const check=await evaluate("(()=>{const button=document.querySelector('[data-case-field=\""+field+"\"][data-variant="+variant+"]');button.focus({preventScroll:true});button.click();return {pressed:button.getAttribute('aria-pressed'),panel:document.querySelector('#frame-"+variant+"-"+field+"-detail').hidden,variants:[...document.querySelectorAll('[data-frame]')].filter(e=>!e.hidden).map(e=>e.dataset.frame),focus:document.activeElement===button};})()");
+              assert.equal(check.pressed,'true');assert.equal(check.panel,false);assert.deepEqual(check.variants,[variant]);assert.equal(check.focus,true);
+            }
+            const scroll=await evaluate("(()=>{const e=document.querySelector('[data-frame="+variant+"] [data-local-scroll]');e.scrollLeft=e.scrollWidth;return {right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left,scroll:e.scrollLeft,required:e.scrollWidth>e.clientWidth};})()");
+            assert.ok(scroll.left>=0&&scroll.right<=width+1);if(scroll.required)assert.ok(scroll.scroll>0);
+          }
+          await evaluate("document.querySelector('[name=modbus-reference][value=ascii]').click()");
+          assert.equal(await evaluate("document.querySelector('[data-case-field=end][data-variant=ascii]').getAttribute('aria-pressed')"),'true');
+          const other=language==='en'?'ms':'en';
+          await evaluate("document.querySelector('[data-language="+other+"]').click()");
+          assert.equal(await evaluate("document.querySelector('[data-case-field=end][data-variant=ascii]').getAttribute('aria-pressed')"),'true');
+          assert.equal(await evaluate("document.querySelector('[data-case-node=analytics]').getAttribute('aria-pressed')"),'true');
+          await evaluate("document.querySelector('[data-language="+language+"]').click()");
+          // Real keyboard activation, not only synthetic click handlers.
+          await evaluate("document.querySelector('[data-case-node=plc]').focus({preventScroll:true})");
+          await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+          assert.equal(await evaluate("document.querySelector('[data-case-node=plc]').getAttribute('aria-pressed')"),'true');
+          await evaluate("document.querySelector('[data-case-field=lrc][data-variant=ascii]').focus({preventScroll:true})");
+          await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+          assert.equal(await evaluate("document.querySelector('[data-case-field=lrc][data-variant=ascii]').getAttribute('aria-pressed')"),'true');
+          const ax=await send('Accessibility.getFullAXTree');assert.deepEqual(ax.nodes.filter(n=>!n.ignored&&['button','radio'].includes(n.role?.value)&&!n.name?.value).map(n=>n.role.value),[]);
+          await evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)");
+          assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
+        }
       }
     }
   }
+
+  await send('Emulation.setDeviceMetricsOverride',{width:375,height:1000,deviceScaleFactor:1,mobile:false});
+  await send('Emulation.setScriptExecutionDisabled',{value:true});await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});await sleep(700);
+  const fallback=await evaluate("({lang:document.documentElement.lang,enhanced:document.querySelector('[data-industrial-case]').classList.contains('case-enhanced'),frames:[...document.querySelectorAll('[data-frame]')].filter(e=>e.getBoundingClientRect().height).length,nodes:[...document.querySelectorAll('[data-node-panel]')].filter(e=>e.getBoundingClientRect().height).length,fields:[...document.querySelectorAll('[data-field-panel]')].filter(e=>e.getBoundingClientRect().height).length,evidence:document.querySelectorAll('[data-evidence-id]').length,width:document.documentElement.scrollWidth})");
+  assert.equal(fallback.lang,'en');assert.equal(fallback.enhanced,false);assert.equal(fallback.frames,3);assert.equal(fallback.nodes,7);assert.equal(fallback.fields,16);assert.equal(fallback.evidence,18);assert.ok(fallback.width<=375);
+  await send('Emulation.setScriptExecutionDisabled',{value:false});await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});await sleep(500);
+  const motion=await evaluate("({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,transition:getComputedStyle(document.querySelector('[data-case-node]')).transitionDuration,animation:getComputedStyle(document.querySelector('[data-case-field]')).animationName})");
+  assert.equal(motion.reduced,true);assert.equal(motion.transition,'0s');assert.equal(motion.animation,'none');
+  console.log(JSON.stringify({industrialFallback:fallback,reducedMotion:motion}));
+  await send('Emulation.setEmulatedMedia',{features:[]});
+  // Exercise cleared-state interactions using only in-memory server fixtures.
+  const viewerChecks=[];
+  for(const width of [375,768,1280]) for(const language of ['en','ms']) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
+    await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});await sleep(450);
+    await evaluate("document.querySelector('[data-language="+language+"]').click()");
+    assert.equal(await evaluate("window.portfolioEvidence!==null"),true);
+    await evaluate("window.portfolioEvidence.open('E02',document.querySelector('[data-language=en]'))");
+    assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open"),false);
+    await evaluate("(()=>{const r=document.querySelector('[data-evidence-id=E01]');Object.assign(r.dataset,{publication:'cleared',asset:'/fixtures/approved.png',format:'png'});window.portfolioEvidence.refresh();})()");
+    await evaluate("document.querySelector('[data-evidence-id=E01] button').focus();document.querySelector('[data-evidence-id=E01] button').click()");await sleep(100);
+    assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open&&document.querySelector('[data-dialog-body] img').naturalWidth===1"),true);
+    await evaluate("document.querySelector('[data-zoom-in]').click()");assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').style.width"),'150%');
+    await evaluate("document.querySelector('[data-zoom-out]').click();document.querySelector('[data-zoom-reset]').click()");assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').style.width"),'100%');
+    const opposite=language==='en'?'ms':'en';await evaluate("document.querySelector('[data-language="+opposite+"]').click()");assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open"),true);
+    assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').alt===document.querySelector('[data-evidence-id=E01] [data-evidence-title]').textContent.trim()"),true);
+    await evaluate("document.querySelector('[data-language="+language+"]').click();document.querySelector('[data-viewer-close]').focus()");
+    for(let i=0;i<9;i++){await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});const focus=await evaluate("({inside:document.querySelector('[data-evidence-dialog]').contains(document.activeElement),tag:document.activeElement.tagName,label:document.activeElement.textContent.slice(0,60)})");assert.equal(focus.inside,true,JSON.stringify({i,...focus}));}
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await sleep(50);
+    assert.equal(await evaluate("!document.querySelector('[data-evidence-dialog]').open&&document.activeElement===document.querySelector('[data-evidence-id=E01] button')"),true);
+    await evaluate("(()=>{const r=document.querySelector('[data-evidence-id=E04]');Object.assign(r.dataset,{publication:'cleared',asset:'/fixtures/approved.pdf',format:'pdf'});window.portfolioEvidence.refresh();document.querySelector('[data-evidence-id=E04] button').click();})()");
+    assert.equal(await evaluate("document.querySelector('[data-dialog-body] iframe').getAttribute('src')"),'/fixtures/approved.pdf');
+    assert.equal(await evaluate("document.querySelector('[data-dialog-body] a[download]').getAttribute('href')"),'/fixtures/approved.pdf');
+    assert.equal(await evaluate("document.querySelector('[data-dialog-body] a[target=_blank]').getAttribute('href')"),'/fixtures/approved.pdf');
+    await evaluate("document.querySelector('[data-dialog-body] iframe').remove();document.querySelector('[data-viewer-close]').click()");
+    await evaluate("(()=>{const r=document.querySelector('[data-evidence-id=E11]');Object.assign(r.dataset,{publication:'cleared',asset:'/fixtures/approved.json',format:'json'});window.portfolioEvidence.refresh();document.querySelector('[data-evidence-id=E11] button').click();})()");await sleep(150);
+    assert.equal(await evaluate("document.querySelector('[data-dialog-body] pre').textContent.includes('TEST FIXTURE ONLY')&&document.querySelectorAll('[data-dialog-body] img').length===0&&document.querySelectorAll('[data-dialog-body] .json-key').length>0"),true);
+    await evaluate("window.fixtureCopied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.fixtureCopied=value;}}});document.querySelector('[data-copy-json]').click()");await sleep(30);
+    assert.equal(await evaluate("JSON.parse(window.fixtureCopied).value"),12);
+    await evaluate("navigator.clipboard.writeText=async()=>{throw Error('Denied')};document.querySelector('[data-copy-json]').click()");await sleep(30);
+    assert.equal(await evaluate("document.activeElement===document.querySelector('[data-dialog-body] pre')&&getSelection().toString().includes('TEST FIXTURE ONLY')"),true);
+    await evaluate("document.querySelector('[data-language="+opposite+"]').click()");
+    assert.equal(await evaluate("document.querySelector('[data-viewer-status]').textContent===document.querySelector('[data-evidence-text=copy-failed]').textContent.trim()"),true);
+    await evaluate("document.querySelector('[data-viewer-close]').click();document.querySelector('[data-evidence-id=E11]').dataset.asset='/fixtures/broken.json';window.portfolioEvidence.refresh();document.querySelector('[data-evidence-id=E11] button').click()");await sleep(100);
+    assert.equal(await evaluate("document.querySelector('[data-copy-json]').hidden"),true);
+    await evaluate("document.querySelector('[data-viewer-close]').click()");
+    await evaluate("document.querySelector('[data-evidence-id=E11]').dataset.asset='/fixtures/slow.json';window.portfolioEvidence.refresh();document.querySelector('[data-evidence-id=E11] button').click();document.querySelector('[data-viewer-close]').click()");await sleep(400);
+    assert.equal(await evaluate("!document.querySelector('[data-evidence-dialog]').open&&document.querySelector('[data-dialog-body]').children.length===0"),true,'late JSON failure must not reopen the viewer');
+    await evaluate("document.querySelector('[data-evidence-id=E11] button').click();document.querySelector('[data-viewer-close]').click();document.querySelector('[data-evidence-id=E01] button').click()");await sleep(400);
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-dialog-body] a')].map(e=>e.getAttribute('href'))"),['/fixtures/approved.png','/fixtures/approved.png'],'late JSON links must not contaminate a new image preview');
+    await evaluate("document.querySelector('[data-viewer-close]').click()");
+    for(const id of ['E04','E07']) {
+      await evaluate("(()=>{const r=document.querySelector('[data-evidence-id="+id+"]');Object.assign(r.dataset,{publication:'cleared',referencePublication:'cleared',asset:'/fixtures/approved.pdf',format:'pdf'});const c=document.querySelector('[data-reference-family="+id+"] [data-reference-content]');c.innerHTML='<button type=button data-register-choice=a aria-pressed=false>TEST A</button><button type=button data-register-choice=b aria-pressed=false>TEST B</button><dl data-register-detail=a><dt>Test parameter</dt><dd>Fixture only</dd></dl><dl data-register-detail=b><dt>Verification status</dt><dd>Unverified test fixture</dd></dl>';window.portfolioEvidence.refresh();document.querySelector('[data-reference-family="+id+"] [data-register-choice=b]').click();})()");
+      assert.equal(await evaluate("document.querySelector('[data-reference-family="+id+"] [data-register-choice=b]').getAttribute('aria-pressed')==='true'&&document.querySelector('[data-reference-family="+id+"] [data-register-detail=a]').hidden"),true);
+    }
+    await evaluate("document.querySelector('[data-language="+opposite+"]').click()");assert.equal(await evaluate("document.querySelector('[data-reference-family=E07] [data-register-choice=b]').getAttribute('aria-pressed')"),'true');
+    await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='unknown'");assert.equal(await evaluate("window.portfolioEvidence.refresh()"),false);
+    await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='cleared';document.querySelector('[data-evidence-id=E08]').dataset.collection='collected'");assert.equal(await evaluate("window.portfolioEvidence.refresh()"),false,'incomplete newly collected markup must fail closed');
+    assert.equal(await evaluate("document.documentElement.scrollWidth<=innerWidth"),true);
+    viewerChecks.push({width,language,image:true,pdfFallback:true,json:true,registerFamilies:2});
+  }
+  assert.deepEqual(evidenceRequests,[],'pending industrial originals must never be requested');
+  console.log(JSON.stringify({viewerChecks,unauthorizedEvidenceRequests:evidenceRequests.length}));
   if(!process.env.PORTFOLIO_FOCUSED) {
     for(const width of [719,720,721,722,959,960,961,962]) {
       await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/index.html'});await sleep(450);

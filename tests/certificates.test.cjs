@@ -5,7 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const api = () => require('../assets/js/certificates.js');
-const fixture = () => ['C19', 'C01', 'C03'].map((id, index) => ({ id, category: 'hardware', hidden: false, featuredOrder: String(index + 1), displayOrder: String(index), href: `doc/certifications/public/${id}.pdf`, downloadHref: `doc/certifications/public/${id}.pdf`, format: 'pdf', preview: `assets/images/certifications/${id}.webp` }));
+const fixture = () => ['C19', 'C01', 'C03'].map((id, index) => ({ id, category: 'hardware', hidden: false, featuredOrder: String(index + 1), displayOrder: String(index), href: `doc/certifications/public/${id}.pdf`, downloadHref: `doc/certifications/public/${id}.pdf`, format: 'pdf', preview: `assets/evidence/certifications/${id}.webp` }));
 
 test('manual featured positions determine order and hidden ordinary records do not inflate counts', () => {
   const records = fixture().reverse();

@@ -4952,3 +4952,151 @@ a:focus-visible, button:focus-visible {
   .datalogger-case .datalogger-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .datalogger-case .datalogger-branches::before { left: 16.6667%; right: 16.6667%; }
 }
+
+/* Industrial case study enhancement; shared datalogger components are unchanged. */
+.plc-case [hidden] { display: none !important; }
+.plc-case .case-section > p:first-of-type { margin-bottom: 20px; }
+.plc-case .case-disclosure, .plc-case .case-evidence-detail { margin: 16px 0; border-top: 1px solid #d6e3f2; }
+.plc-case .case-disclosure > summary, .plc-case .case-evidence-detail > summary { padding: 12px 0; color: #12315f; font-weight: 700; cursor: pointer; min-height: 44px; }
+.plc-case .case-disclosure[open] > summary { margin-bottom: 10px; }
+.plc-case .case-evidence-detail { margin: 8px 0 0; }
+.plc-case .case-evidence-detail > summary { font-size: .78rem; padding: 8px 0; }
+.plc-case .case-evidence-detail dl { margin-top: 4px; }
+.plc-case .case-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.plc-case .case-summary-grid.case-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plc-case .case-summary-card { padding: 18px; border: 1px solid #d6e3f2; border-radius: 10px; background: #f6f9fd; min-width: 0; }
+.plc-case .case-summary-card > .bi, .plc-case .case-workflow .bi, .plc-case .case-capability-grid .bi { display: block; font-size: 1.5rem; color: #155eef; line-height: 1; margin-bottom: 12px; }
+.plc-case .case-summary-card h3 { font-size: .95rem; line-height: 1.45; margin: 0; }
+.plc-case .case-summary-card p { font-size: .82rem; margin: 8px 0 0; }
+.plc-case .case-notice { padding: 12px 14px; border-left: 3px solid #155eef; background: #eef4ff; font-size: .85rem; }
+.plc-case .case-hint { font-size: .8rem; color: #43536a; margin: 10px 0; }
+.plc-case .case-workflow { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); list-style: none; padding: 0; margin: 20px 0; gap: 18px; counter-reset: workflow; }
+.plc-case .case-workflow li { counter-increment: workflow; position: relative; min-width: 0; padding: 16px 12px; border: 1px solid #bacde5; border-radius: 8px; background: #f6f9fd; text-align: center; font-size: .8rem; font-weight: 700; line-height: 1.5; }
+.plc-case .case-workflow li::before { content: counter(workflow, decimal-leading-zero); display: block; margin-bottom: 8px; color: #43536a; font-size: .7rem; }
+.plc-case .case-workflow li:not(:last-child)::after { content: '\2192'; position: absolute; right: -17px; top: 45%; color: #155eef; font-size: 1.2rem; }
+.plc-case .case-workflow .bi { margin: 0 0 10px; }
+.plc-case .case-architecture-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(210px, 1fr); gap: 16px; align-items: start; }
+.plc-case .case-architecture-layout .plc-diagram { margin: 0; }
+.plc-case .case-component-panels { min-width: 0; }
+.plc-case .case-component-detail { border: 1px solid #bacde5; border-radius: 10px; padding: 18px; background: #eef4ff; margin-bottom: 12px; }
+.plc-case .case-component-detail h4 { display: flex; gap: 10px; align-items: flex-start; color: #12315f; font-size: 1rem; }
+.plc-case .case-component-detail h4 .bi { color: #155eef; font-size: 1.5rem; }
+.plc-case .case-component-detail dl { margin: 16px 0; font-size: .85rem; }
+.plc-case .case-component-detail dt { color: #43536a; font-size: .75rem; margin-top: 12px; }
+.plc-case .case-component-detail dd { color: #12315f; margin: 4px 0 12px; }
+.plc-case .case-evidence-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.plc-case .case-evidence-badges span { border: 1px solid #bacde5; border-radius: 4px; padding: 4px 6px; font: 700 .72rem ui-monospace, monospace; color: #43536a; }
+.plc-case .plc-node { position: relative; }
+.plc-case .plc-node > .bi { display: block; font-size: 1.5rem; color: #155eef; margin: 8px auto; }
+.plc-case .plc-node button { display: block; width: 100%; min-height: 44px; border: 0; border-radius: 4px; padding: 7px 4px; color: #12315f; background: transparent; font: 700 .92rem/1.4 Inter, sans-serif; cursor: pointer; }
+.plc-case .case-enhanced .case-node-label, .plc-case .case-enhanced .case-field-label { display: none; }
+.plc-case .plc-node.is-selected { border: 2px solid #155eef; background: #eaf2ff; }
+.plc-case .plc-node.is-selected button { color: #0b49bd; text-decoration: underline; text-underline-offset: 4px; }
+.plc-case .plc-level { font-size: .72rem; }
+.plc-case .case-protocol-reference { margin: 22px 0; padding: 18px; background: #f6f9fd; border: 1px solid #d6e3f2; border-radius: 10px; }
+.plc-case .case-protocol-reference > h3 { font-size: 1.1rem; }
+.plc-case .case-variant-controls { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 16px 0; padding: 0; }
+.plc-case .case-variant-controls legend { font-size: .85rem; font-weight: 700; margin-bottom: 8px; }
+.plc-case .case-variant-controls label { display: inline-flex; gap: 8px; align-items: center; padding: 10px 14px; min-height: 44px; border: 1px solid #bacde5; border-radius: 6px; color: #12315f; cursor: pointer; }
+.plc-case .case-variant-controls label:has(input:checked) { border: 2px solid #155eef; background: #eaf2ff; font-weight: 800; }
+.plc-case .case-reference-variant { margin: 22px 0; }
+.plc-case .case-reference-variant h4 { color: #12315f; font-size: 1rem; margin: 12px 0; }
+.plc-case .case-frame-scroll, .plc-case .case-table-scroll { max-width: 100%; overflow-x: auto; padding: 8px 2px 14px; scrollbar-color: #7b9bc5 #eaf2ff; scrollbar-width: auto; }
+.plc-case .case-frame { display: flex; width: max-content; min-width: 100%; align-items: stretch; }
+.plc-case .case-frame-segment { border: 1px solid #7b9bc5; background: #fff; min-width: 110px; flex: 1; }
+.plc-case .case-frame-segment + .case-frame-segment { border-left: 0; }
+.plc-case .case-frame-segment button, .plc-case .case-field-label { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 88px; width: 100%; padding: 12px 10px; border: 0; color: #12315f; background: #fff; font: 700 .8rem/1.5 Inter, sans-serif; cursor: pointer; }
+.plc-case .case-field-label { cursor: default; }
+.plc-case .case-frame-segment small { display: block; font-size: .7rem; color: #43536a; font-weight: 500; }
+.plc-case .case-frame-segment button[aria-pressed="true"] { background: #155eef; color: #fff; box-shadow: inset 0 -4px #071e63; }
+.plc-case .case-frame-segment button[aria-pressed="true"] small { color: #fff; }
+.plc-case .case-frame-group { position: relative; display: flex; padding-top: 26px; }
+.plc-case .case-frame-group-name { position: absolute; left: 0; right: 0; top: 0; text-align: center; color: #43536a; font-size: .72rem; font-weight: 700; }
+.plc-case .case-frame-group + .case-frame-group { margin-left: 8px; }
+.plc-case .case-field-detail { border-left: 3px solid #155eef; padding: 12px 16px; background: #eef4ff; margin: 12px 0; }
+.plc-case .case-field-detail h5 { color: #12315f; font-size: .95rem; }
+.plc-case .case-field-detail p { font-size: .85rem; margin: 6px 0; }
+.plc-case [data-register-table] { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .78rem; color: #12315f; }
+.plc-case [data-register-table] caption { color: #43536a; caption-side: top; }
+.plc-case [data-register-table] th, .plc-case [data-register-table] td { border: 1px solid #bacde5; padding: 12px; text-align: left; }
+.plc-case [data-register-table] th { background: #eef4ff; }
+.plc-case .case-pending-preview { display: grid; place-items: center; padding: 26px 18px; border: 1px dashed #7b9bc5; border-radius: 10px; background: #f6f9fd; text-align: center; }
+.plc-case .case-pending-preview > .bi { color: #155eef; font-size: 2rem; }
+.plc-case .case-pending-preview h3 { font-size: 1rem; margin: 12px 0; }
+.plc-case .case-pending-preview p { font-size: .8rem; }
+.plc-case .case-capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 20px 0; padding: 0; }
+.plc-case .case-capability-grid a { display: flex; min-height: 64px; gap: 12px; padding: 14px; align-items: center; border: 1px solid #d6e3f2; border-radius: 8px; background: #f6f9fd; color: #12315f; font-size: .85rem; text-decoration: none; }
+.plc-case .case-capability-grid .bi { margin: 0; flex-shrink: 0; }
+.plc-case [data-case-node]:focus-visible, .plc-case [data-case-field]:focus-visible, .plc-case [data-local-scroll]:focus-visible, .plc-case summary:focus-visible { outline: 3px solid #12315f; outline-offset: 3px; }
+.plc-case .case-variant-controls label:focus-within { outline: 3px solid #12315f; outline-offset: 3px; }
+@media (max-width: 1100px) { .plc-case .case-architecture-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .plc-case .case-summary-grid, .plc-case .case-summary-grid.case-two, .plc-case .case-capability-grid { grid-template-columns: minmax(0, 1fr); }
+  .plc-case .case-workflow { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .plc-case .case-workflow li { padding: 10px 14px; }
+  .plc-case .case-workflow .bi { display: inline-block; margin: 0 8px 0 0; }
+  .plc-case .case-workflow li::before { display: inline; margin-right: 8px; }
+  .plc-case .case-workflow li:not(:last-child)::after { content: '\2193'; top: auto; right: 48%; bottom: -22px; }
+  .plc-case .case-protocol-reference { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .plc-case [data-industrial-case] * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* Compact icon/name rows keep all seven components legible on small screens. */
+.plc-case .case-enhanced .plc-node { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; padding: 10px; gap: 4px 6px; cursor: pointer; }
+.plc-case .case-enhanced .plc-node .plc-level { grid-column: 1 / -1; margin: 0; }
+.plc-case .case-enhanced .plc-node > .bi { margin: 0; }
+.plc-case .case-enhanced .plc-node button { padding: 4px; }
+.plc-case .plc-node button[aria-pressed="true"]::after { content: '\2713'; margin-left: 6px; }
+.plc-case .case-broker-graphic > .case-workflow { grid-template-columns: minmax(0, 1fr); max-width: 300px; margin-inline: auto; gap: 22px; }
+.plc-case .case-broker-graphic > .case-workflow li:not(:last-child)::after { content: '\2193'; top: auto; right: 48%; bottom: -22px; }
+.plc-case .case-broker-graphic > .case-summary-grid { position: relative; padding-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plc-case .case-broker-graphic > .case-summary-grid::before { content: ''; position: absolute; top: 0; left: 25%; right: 25%; border-top: 2px solid #155eef; }
+.plc-case .case-broker-graphic > .case-summary-grid::after { content: ''; position: absolute; top: -20px; left: 50%; height: 20px; border-left: 2px solid #155eef; }
+.plc-case .case-broker-graphic .case-summary-card { position: relative; }
+.plc-case .case-broker-graphic .case-summary-card::before { content: '\2193'; position: absolute; top: -24px; left: 45%; color: #155eef; }
+/* Keep native radio hit areas compact without inheriting full-width form inputs. */
+.plc-case .case-variant-controls label { white-space: nowrap; overflow-wrap: normal; flex: 0 0 auto; padding: 10px 8px; gap: 6px; }
+.plc-case .case-variant-controls input { width: 1rem; height: 1rem; flex: 0 0 1rem; margin: 0; }
+
+/* Contribution and documentation components are confined to this case study. */
+.plc-case .technical-summary, .plc-case .documentation-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 16px; margin: 18px 0; }
+.plc-case .technical-summary > div, .plc-case .documentation-summary > div { min-width: 0; padding: 10px 12px; background: #f6f9fd; border: 1px solid #d6e3f2; border-radius: 8px; }
+.plc-case .technical-summary dt, .plc-case .documentation-summary dt { font-size: .75rem; color: #43536a; font-weight: 500; }
+.plc-case .technical-summary dd, .plc-case .documentation-summary dd { margin: 3px 0 0; font-size: .85rem; color: #12315f; font-weight: 700; }
+.plc-case .contribution-boundary { min-width: 0; border: 1px dashed #7b9bc5; border-radius: 10px; padding: 12px; margin: 8px 0; }
+.plc-case .contribution-boundary > h4 { font-size: .8rem; line-height: 1.5; text-align: center; color: #12315f; margin: 0 0 12px; }
+.plc-case .it-boundary { background: #f6f9fd; }
+.plc-case .ot-boundary > .plc-node { margin-inline: auto; }
+.plc-case .responsibility-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.plc-case .responsibility-grid li, .plc-case .achievement-grid li { font-size: .85rem; margin-bottom: 8px; }
+.plc-case .achievement-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
+.plc-case .achievement-grid summary { font-size: .9rem; }
+.plc-case .evidence-gallery, .plc-case .evidence-context-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 16px 0; }
+.plc-case [data-evidence-record][data-collection="collected"], .plc-case .evidence-context-card, .plc-case .register-family { min-width: 0; padding: 12px; border: 1px solid #d6e3f2; border-radius: 8px; background: #f6f9fd; }
+.plc-case [data-evidence-title] { font-size: .85rem; line-height: 1.5; margin: 4px 0; color: #12315f; }
+.plc-case [data-evidence-classification], .plc-case [data-evidence-publication] { display: block; font-size: .72rem; line-height: 1.5; margin: 5px 0 0; color: #43536a; }
+.plc-case .evidence-id { color: #155eef; font: 700 .75rem ui-monospace,monospace; }
+.plc-case .evidence-context-card a { font-size: .8rem; }
+.plc-case .evidence-enhanced .evidence-context-fallback { display: none; }
+.plc-case .evidence-missing { columns: 2; padding-left: 22px; }
+.plc-case .evidence-missing li { break-inside: avoid; font-size: .8rem; margin-bottom: 8px; }
+.plc-case .evidence-context-cards + *, .plc-case .register-family { margin-top: 12px; }
+.plc-case .evidence-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.plc-case .evidence-actions a, .plc-case .evidence-actions button, .plc-case .evidence-dialog button { min-height: 44px; padding: 10px 12px; border: 1px solid #7b9bc5; border-radius: 6px; background: #f6f9fd; color: #12315f; font: 700 .8rem/1.5 Inter,sans-serif; cursor: pointer; }
+.plc-case .evidence-thumbnail { max-width: 100%; max-height: 180px; object-fit: contain; }
+.plc-case .evidence-dialog { width: calc(100vw - 24px); max-width: none; height: calc(100dvh - 24px); max-height: none; margin: auto; padding: 18px; border: 1px solid #7b9bc5; border-radius: 10px; background: #fff; color: #12315f; }
+.plc-case .evidence-dialog::backdrop { background: rgb(9 23 45 / 80%); }
+.plc-case .evidence-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.plc-case .evidence-dialog h2 { font-size: 1.1rem; margin: 0; }
+.plc-case .evidence-viewer-body { max-width: 100%; height: calc(100% - 180px); min-height: 180px; overflow: auto; padding: 8px; }
+.plc-case .evidence-viewer-body img { display: block; width: 100%; max-width: none; height: auto; }
+.plc-case .evidence-viewer-body iframe { width: 100%; height: 75%; min-height: 250px; border: 1px solid #d6e3f2; }
+.plc-case .evidence-viewer-body pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: #f6f9fd; color: #12315f; }
+.plc-case .json-key { color: #0645a5; font-weight: 700; }
+.plc-case .json-string { color: #23613c; }
+.plc-case .json-value { color: #743a00; }
+.plc-case .evidence-dialog :focus-visible, .plc-case [data-register-choice]:focus-visible { outline: 3px solid #155eef; outline-offset: 2px; }
+@media(max-width:720px) {
+  .plc-case .technical-summary, .plc-case .documentation-summary, .plc-case .responsibility-grid, .plc-case .achievement-grid, .plc-case .evidence-gallery, .plc-case .evidence-context-cards { grid-template-columns: minmax(0,1fr); }
+  .plc-case .evidence-missing { columns: 1; }
+  .plc-case .contribution-boundary { padding: 8px; }
+}

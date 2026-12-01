@@ -56,119 +56,723 @@
 <h3 data-i18n-text="plc.status.project.label">Engineering project status</h3>
 <p class="plc-completed" data-i18n-text="plc.status.completed">Completed</p>
 <h3 data-i18n-text="plc.status.docs.label">Supporting portfolio documentation</h3>
-<p data-i18n-text="plc.status.pending">To be added</p>
+<p data-i18n-text="plc.status.pending">In progress</p>
 </aside>
 </header>
 <div class="case-layout">
 <aside class="card toc" aria-label="Project sections" data-i18n-aria-label="copy.250"><a href="#overview" data-i18n-text="plc.toc.overview">01 Overview</a><a href="#problem" data-i18n-text="plc.toc.problem">02 Problem</a><a href="#architecture" data-i18n-text="plc.toc.architecture">03 Architecture</a><a href="#register-mapping" data-i18n-text="plc.toc.register-mapping">04 Register mapping</a><a href="#modbus-testing" data-i18n-text="plc.toc.modbus-testing">05 Modbus testing</a><a href="#plc-integration" data-i18n-text="plc.toc.plc-integration">06 PLC integration</a><a href="#broker-integration" data-i18n-text="plc.toc.broker-integration">07 Broker integration</a><a href="#dashboard" data-i18n-text="plc.toc.dashboard">08 Dashboard</a><a href="#database-analytics" data-i18n-text="plc.toc.database-analytics">09 Database and analytics</a><a href="#capabilities" data-i18n-text="plc.toc.capabilities">10 Capabilities</a><a href="#outcome" data-i18n-text="plc.toc.outcome">11 Outcome and limitations</a>
 </aside>
-<div class="plc-article">
-<section class="card case-section" id="overview"><span class="kicker" data-i18n-text="plc.overview.number">01 / Case Study</span>
+<div class="plc-article" data-industrial-case>
+<section class="card case-section" id="overview">
+<span class="kicker" data-i18n-text="plc.overview.number">01 / Case Study</span>
 <h2 data-i18n-text="plc.overview.title">Project Overview</h2>
+<p  data-i18n-text="plc.ui.overview.lead">Industrial sensor readings connected to live monitoring and historical data applications.</p>
+<h3  data-i18n-text="plc.s2.summary">Technical summary</h3><dl class="technical-summary"><div data-technical-field="0"><dt  data-i18n-text="plc.s2.summary.0.label">My role</dt><dd  data-i18n-text="plc.s2.summary.0.value">OT Engineering</dd></div><div data-technical-field="1"><dt  data-i18n-text="plc.s2.summary.1.label">Controller</dt><dd  data-i18n-text="plc.s2.summary.1.value">WAGO Compact Controller 100, 751-9301</dd></div><div data-technical-field="2"><dt  data-i18n-text="plc.s2.summary.2.label">Field communication</dt><dd  data-i18n-text="plc.s2.summary.2.value">Modbus</dd></div><div data-technical-field="3"><dt  data-i18n-text="plc.s2.summary.3.label">IoT communication</dt><dd  data-i18n-text="plc.s2.summary.3.value">MQTT</dd></div><div data-technical-field="4"><dt  data-i18n-text="plc.s2.summary.4.label">Data format</dt><dd  data-i18n-text="plc.s2.summary.4.value">JSON</dd></div><div data-technical-field="5"><dt  data-i18n-text="plc.s2.summary.5.label">Testing tools</dt><dd  data-i18n-text="plc.s2.summary.5.value">ModScan and Modbus Poll</dd></div><div data-technical-field="6"><dt  data-i18n-text="plc.s2.summary.6.label">Deployment</dt><dd  data-i18n-text="plc.s2.summary.6.value">Operational site</dd></div><div data-technical-field="7"><dt  data-i18n-text="plc.s2.summary.7.label">Project handover</dt><dd  data-i18n-text="plc.s2.summary.7.value">Completed</dd></div></dl><a href="#contribution" data-i18n-text="plc.s2.role.link">My Role &amp; Responsibilities</a><div class="case-summary-grid">
+<div class="case-summary-card">
+<i class="bi bi-thermometer-half" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.overview.field">Industrial sensing</h3>
+</div>
+<div class="case-summary-card">
+<i class="bi bi-diagram-3" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.overview.integration">PLC-to-IoT integration</h3>
+</div>
+<div class="case-summary-card">
+<i class="bi bi-display" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.overview.apps">Monitoring and history</h3>
+</div>
+</div>
+
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.overview.summary">This completed project integrated locally connected industrial Modbus sensors and a PLC with an IoT platform. Readings were made available to a live dashboard and a backend subscriber, with database storage supporting historical analysis.</p>
 <p data-i18n-text="plc.overview.scope">The system scope spans field devices, industrial communication, PLC data handling, broker communication, backend services, storage, and monitoring applications.</p>
-<div id="contribution" class="evidence-note">
-<h3 data-i18n-text="plc.contribution.title">My Engineering Contribution</h3>
-<p data-i18n-text="plc.contribution.pending">The individual responsibility breakdown remains to be documented. The system scope described here represents the overall project; it does not establish sole ownership of every component or activity. Specific personal responsibilities will be added after confirmation.</p>
-</div>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e01" data-evidence-id="E01"><span class="plc-evidence-id">E01</span>
-<h3 data-i18n-text="plc.evidence.E01.title">Industrial sensor photograph</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E01.description">A photograph of the industrial sensor used in the project.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E01.capability">Sensor identification and integration.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e02" data-evidence-id="E02"><span class="plc-evidence-id">E02</span>
-<h3 data-i18n-text="plc.evidence.E02.title">PLC hardware photograph</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E02.description">A photograph of the PLC hardware used in the integration.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E02.capability">PLC hardware integration.</dd>
-</div>
-</dl>
-</article>
-</div>
+
+</details>
 </section>
-<section class="card case-section" id="problem"><span class="kicker" data-i18n-text="plc.problem.number">02 / Case Study</span>
+<section class="card case-section" id="problem">
+<span class="kicker" data-i18n-text="plc.problem.number">02 / Case Study</span>
 <h2 data-i18n-text="plc.problem.title">Problem Statement</h2>
+<p  data-i18n-text="plc.ui.problem.lead">Make locally held industrial readings accessible to monitoring and analytical applications.</p>
+<ol class="case-workflow">
+<li>
+<i class="bi bi-hdd-network" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.problem.step0">Local equipment data</span>
+</li>
+<li>
+<i class="bi bi-diagram-3" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.problem.step1">Integration path</span>
+</li>
+<li>
+<i class="bi bi-display" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.problem.step2">Remote monitoring and history</span>
+</li>
+</ol>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.problem.text">Readings that remain within local sensors, equipment interfaces, or PLC systems are difficult to access from remote monitoring and analytical applications. An integration path is needed to acquire and interpret those readings, make them available to applications, and retain them for historical investigation.</p>
 <p data-i18n-text="plc.problem.limit">This case study addresses that engineering integration need. Customer-specific operational problems, financial outcomes, and measured improvements have not been provided.</p>
+</details>
 </section>
-<section class="card case-section" id="architecture"><span class="kicker" data-i18n-text="plc.architecture.number">03 / Case Study</span>
+<section class="card case-section" id="architecture">
+<span class="kicker" data-i18n-text="plc.architecture.number">03 / Case Study</span>
 <h2 data-i18n-text="plc.architecture.title">System Architecture</h2>
-<p data-i18n-text="plc.architecture.intro">The architecture connects field devices to monitoring and analytical applications through industrial communication, PLC processing, IoT infrastructure, and backend services. Level labels identify each component’s responsibility; the two broker subscriptions separate live monitoring from historical storage.</p>
+<p  data-i18n-text="plc.ui.architecture.lead">Follow the readings from field devices to live and historical applications.</p>
+<p class="case-hint" data-enhancement-only hidden data-i18n-text="plc.ui.architecture.instructions">Select a component to inspect its role. The full operational diagram remains visible.</p>
+<div class="case-architecture-layout">
 <figure class="plc-diagram" aria-labelledby="architecture-diagram-title">
 <h3 id="architecture-diagram-title" data-i18n-text="plc.architecture.diagram">End-to-End System Architecture</h3>
-<div class="plc-architecture">
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.1">Level 1 — Field Devices and Sensors</span><strong data-i18n-text="plc.node.sensors">Industrial Modbus Sensors</strong>
+<div class="plc-architecture"><div class="contribution-boundary ot-boundary" role="group" aria-labelledby="ot-contribution-title"><h4 id="ot-contribution-title" data-i18n-text="plc.s2.ot">OT - Direct contribution</h4>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.1">Level 1 — Field Devices and Sensors</span>
+<i class="bi bi-thermometer-half" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.sensors">Industrial Modbus Sensors</strong>
+<button type="button" hidden data-case-node="sensors" aria-pressed="false" aria-controls="component-sensors">
+<span data-i18n-text="plc.node.sensors">Industrial Modbus Sensors</span>
+</button>
 </div>
-<div class="plc-arrow" aria-hidden="true">↓</div>
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.2">Level 2 — PLC and Industrial Communication</span><strong data-i18n-text="plc.node.plc">PLC</strong>
+<div data-connection="sensors:plc" class="plc-arrow" aria-hidden="true">↓</div>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.2">Level 2 — PLC and Industrial Communication</span>
+<i class="bi bi-cpu" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.plc">PLC Controller</strong>
+<button type="button" hidden data-case-node="plc" aria-pressed="false" aria-controls="component-plc">
+<span data-i18n-text="plc.node.plc">PLC Controller</span>
+</button>
 </div>
-<div class="plc-arrow" aria-hidden="true">↓</div>
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.3">Level 3 — IoT Communication and Broker</span><strong data-i18n-text="plc.node.broker">IoT Broker</strong>
+<div data-connection="plc:broker" class="plc-arrow" aria-hidden="true">↓</div>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.3">Level 3 — IoT Communication and Broker</span>
+<i class="bi bi-diagram-3" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.broker">MQTT Broker</strong>
+<button type="button" hidden data-case-node="broker" aria-pressed="false" aria-controls="component-broker">
+<span data-i18n-text="plc.node.broker">MQTT Broker</span>
+</button>
 </div>
-<div class="plc-branches">
+</div><div class="contribution-boundary it-boundary" role="group" aria-labelledby="it-contribution-title"><h4 id="it-contribution-title" data-i18n-text="plc.s2.it">IT - Supporting contribution</h4><div class="plc-branches">
 <div class="plc-branch">
-<div class="plc-arrow" aria-hidden="true">↓</div>
+<div data-connection="broker:dashboard" class="plc-arrow" aria-hidden="true">↓</div>
 <p class="plc-path-label" data-i18n-text="plc.path.live">Real-time monitoring path</p>
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.5">Level 5 — Dashboard and Analytics</span><strong data-i18n-text="plc.node.live">Live Dashboard</strong>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.5">Level 5 — Dashboard and Analytics</span>
+<i class="bi bi-display" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.live">Live Dashboard</strong>
+<button type="button" hidden data-case-node="dashboard" aria-pressed="false" aria-controls="component-dashboard">
+<span data-i18n-text="plc.node.live">Live Dashboard</span>
+</button>
 </div>
 </div>
 <div class="plc-branch">
-<div class="plc-arrow" aria-hidden="true">↓</div>
+<div data-connection="broker:subscriber" class="plc-arrow" aria-hidden="true">↓</div>
 <p class="plc-path-label" data-i18n-text="plc.path.history">Historical storage and analysis path</p>
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.4">Level 4 — Backend and Data Storage</span><strong data-i18n-text="plc.node.subscriber">Backend Data Subscriber</strong>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.4">Level 4 — Backend and Data Storage</span>
+<i class="bi bi-server" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.subscriber">Backend Data Subscriber</strong>
+<button type="button" hidden data-case-node="subscriber" aria-pressed="false" aria-controls="component-subscriber">
+<span data-i18n-text="plc.node.subscriber">Backend Data Subscriber</span>
+</button>
 </div>
-<div class="plc-arrow" aria-hidden="true">↓</div>
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.4">Level 4 — Backend and Data Storage</span><strong data-i18n-text="plc.node.database">Database</strong>
+<div data-connection="subscriber:database" class="plc-arrow" aria-hidden="true">↓</div>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.4">Level 4 — Backend and Data Storage</span>
+<i class="bi bi-database" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.database">Database</strong>
+<button type="button" hidden data-case-node="database" aria-pressed="false" aria-controls="component-database">
+<span data-i18n-text="plc.node.database">Database</span>
+</button>
 </div>
-<div class="plc-arrow" aria-hidden="true">↓</div>
-<div class="plc-node"><span class="plc-level" data-i18n-text="plc.level.5">Level 5 — Dashboard and Analytics</span><strong data-i18n-text="plc.node.analytics">Historical Analytics</strong>
+<div data-connection="database:analytics" class="plc-arrow" aria-hidden="true">↓</div>
+<div class="plc-node">
+<span class="plc-level" data-i18n-text="plc.level.5">Level 5 — Dashboard and Analytics</span>
+<i class="bi bi-graph-up" aria-hidden="true">
+</i>
+<strong class="case-node-label" data-i18n-text="plc.node.analytics">Historical Analytics</strong>
+<button type="button" hidden data-case-node="analytics" aria-pressed="false" aria-controls="component-analytics">
+<span data-i18n-text="plc.node.analytics">Historical Analytics</span>
+</button>
 </div>
 </div>
 </div>
 </div>
-<figcaption data-i18n-text="plc.architecture.flow">Operational data flow: industrial Modbus sensors → PLC → IoT broker. The broker supplies the live dashboard directly and separately supplies a backend data subscriber → database → historical analytics.</figcaption>
+</div><figcaption data-i18n-text="plc.architecture.flow">Operational flow: sensors to PLC to MQTT broker; separate live-dashboard and backend-subscriber branches, with database storage and historical analytics on the backend path.</figcaption>
 </figure>
+<div class="case-component-panels">
+<article data-node-panel="sensors" id="component-sensors" class="case-component-detail" aria-labelledby="component-sensors-title">
+<h4 id="component-sensors-title">
+<i class="bi bi-thermometer-half" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.sensors">Industrial Modbus Sensors</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.sensors.function">Acquire industrial measurements.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.sensors.activity">Datasheet interpretation and sensor integration.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E01</span>
+<span>E03</span>
+<span>E04</span>
+<span>E07</span>
+</div>
+</article>
+<article data-node-panel="plc" id="component-plc" class="case-component-detail" aria-labelledby="component-plc-title">
+<h4 id="component-plc-title">
+<i class="bi bi-cpu" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.plc">PLC Controller</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.plc.function">Acquire, interpret and prepare sensor readings.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.plc.activity">Register processing and PLC integration.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E02</span>
+<span>E03</span>
+<span>E08</span>
+<span>E09</span>
+</div>
+</article>
+<article data-node-panel="broker" id="component-broker" class="case-component-detail" aria-labelledby="component-broker-title">
+<h4 id="component-broker-title">
+<i class="bi bi-diagram-3" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.broker">MQTT Broker</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.broker.function">Distribute published readings to subscribing applications.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.broker.activity">Publication and subscriber integration.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E10</span>
+<span>E11</span>
+</div>
+</article>
+<article data-node-panel="dashboard" id="component-dashboard" class="case-component-detail" aria-labelledby="component-dashboard-title">
+<h4 id="component-dashboard-title">
+<i class="bi bi-display" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.live">Live Dashboard</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.dashboard.function">Present broker readings for live monitoring.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.dashboard.activity">Dashboard integration.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E12</span>
+</div>
+</article>
+<article data-node-panel="subscriber" id="component-subscriber" class="case-component-detail" aria-labelledby="component-subscriber-title">
+<h4 id="component-subscriber-title">
+<i class="bi bi-server" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.subscriber">Backend Data Subscriber</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.subscriber.function">Receive broker readings for historical storage.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.subscriber.activity">Backend data reception and storage preparation.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E13</span>
+</div>
+</article>
+<article data-node-panel="database" id="component-database" class="case-component-detail" aria-labelledby="component-database-title">
+<h4 id="component-database-title">
+<i class="bi bi-database" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.database">Database</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.database.function">Store historical sensor readings.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.database.activity">Database integration and data organization.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E14</span>
+<span>E15</span>
+</div>
+</article>
+<article data-node-panel="analytics" id="component-analytics" class="case-component-detail" aria-labelledby="component-analytics-title">
+<h4 id="component-analytics-title">
+<i class="bi bi-graph-up" aria-hidden="true">
+</i>
+<span data-i18n-text="plc.node.analytics">Historical Analytics</span>
+</h4>
+<dl>
+<dt>
+<span  data-i18n-text="plc.ui.function">Primary function</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.analytics.function">Use stored readings for historical investigation.</span>
+</dd>
+<dt>
+<span  data-i18n-text="plc.ui.activity">Project engineering activity</span>
+</dt>
+<dd>
+<span  data-i18n-text="plc.ui.node.analytics.activity">Trend interpretation, reporting and engineering investigation.</span>
+</dd>
+</dl>
+<p class="case-hint" data-i18n-text="plc.ui.related.evidence">Associated evidence IDs</p>
+<div class="case-evidence-badges">
+<span>E16</span>
+</div>
+</article>
+</div>
+</div>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.resources">Engineering and commissioning resources</summary>
 <aside class="commissioning-resources">
 <h3 data-i18n-text="plc.resources.title">Engineering configuration, commissioning, and diagnostic resources</h3>
 <ul>
 <li data-i18n-text="plc.resources.datasheets">Sensor datasheets: define communication requirements and register interpretation.</li>
 <li data-i18n-text="plc.resources.modscan">ModScan: inspect register responses and diagnose communication.</li>
-<li data-i18n-text="plc.resources.modpoll">Modpoll: read registers and check communication using command-line diagnostics.</li>
+<li data-i18n-text="plc.resources.modpoll">Modbus Poll: inspect register responses and communication settings.</li>
 </ul>
-<p data-i18n-text="plc.resources.separate">These resources support engineering configuration and testing. ModScan and Modpoll are not permanent components of the operational data path.</p>
+<p data-i18n-text="plc.resources.separate">Datasheets, ModScan and Modbus Poll support commissioning; they are not permanent operational components.</p>
 </aside>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e03" data-evidence-id="E03"><span class="plc-evidence-id">E03</span>
-<h3 data-i18n-text="plc.evidence.E03.title">Physical wiring and communication setup</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E03.description">A photograph or wiring reference showing sensor-to-PLC connections.</dd>
+</details>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
+<p data-i18n-text="plc.architecture.intro">The architecture connects field devices to monitoring and analytical applications through industrial communication, PLC processing, IoT infrastructure, and backend services. Level labels identify each component’s responsibility; the two broker subscriptions separate live monitoring from historical storage.</p>
+
+
+</details>
+<p class="case-hint" data-i18n-text="plc.s2.boundary.note">Boundaries describe my engineering involvement, not infrastructure ownership. MQTT broker integration does not imply broker administration.</p>
+<div data-evidence-context="architecture"><p class="evidence-context-fallback"><span  data-i18n-text="plc.s2.context">Evidence metadata</span>: <a href="#evidence-e01">E01</a> &middot; <a href="#evidence-e02">E02</a> &middot; <a href="#evidence-e03">E03</a></p></div>
+</section>
+<section class="card case-section" id="register-mapping">
+<span class="kicker" data-i18n-text="plc.register-mapping.number">04 / Case Study</span>
+<h2 data-i18n-text="plc.register-mapping.title">Sensor Datasheet and Register Mapping</h2>
+<p  data-i18n-text="plc.ui.mapping.lead">Turn documented register definitions into meaningful sensor readings.</p>
+<div class="case-protocol-reference">
+<h3  data-i18n-text="plc.ui.education">Educational protocol reference</h3>
+<p class="case-notice" data-i18n-text="plc.ui.education.limit">The actual project communication variant remains unconfirmed. These three references do not claim project implementation.</p>
+<fieldset class="case-variant-controls" data-protocol-controls hidden>
+<legend  data-i18n-text="plc.ui.variant.choose">Choose a reference</legend>
+<label>
+<input type="radio" name="modbus-reference" value="ascii" checked aria-controls="reference-ascii"> ASCII</label>
+<label>
+<input type="radio" name="modbus-reference" value="rtu" aria-controls="reference-rtu"> RTU</label>
+<label>
+<input type="radio" name="modbus-reference" value="tcp" aria-controls="reference-tcp"> TCP</label>
+</fieldset>
+<div data-frame="ascii" id="reference-ascii" class="case-reference-variant">
+<h4>Modbus ASCII</h4>
+<p class="case-hint" data-enhancement-only hidden data-i18n-text="plc.ui.frame.instructions">Select a field to inspect its purpose. Field widths are schematic, not to scale.</p>
+<div class="case-frame-scroll" data-local-scroll tabindex="0" role="region" aria-label="ASCII frame, scroll horizontally" data-i18n-aria-label="plc.ui.scroll.ascii">
+<div class="case-frame">
+<div class="case-frame-segment" data-frame-field="start">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.start">Start colon</span>
+<small  data-i18n-text="plc.ui.size.ascii.start">1 character</small>
+</span>
+<button type="button" hidden data-case-field="start" data-variant="ascii" aria-pressed="false" aria-controls="frame-ascii-start-detail">
+<span  data-i18n-text="plc.ui.field.start">Start colon</span>
+<small  data-i18n-text="plc.ui.size.ascii.start">1 character</small>
+</button>
 </div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E03.capability">Physical interfaces and industrial communication.</dd>
+<div class="case-frame-segment" data-frame-field="address">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.address">Address</span>
+<small  data-i18n-text="plc.ui.size.ascii.address">2 characters</small>
+</span>
+<button type="button" hidden data-case-field="address" data-variant="ascii" aria-pressed="false" aria-controls="frame-ascii-address-detail">
+<span  data-i18n-text="plc.ui.field.address">Address</span>
+<small  data-i18n-text="plc.ui.size.ascii.address">2 characters</small>
+</button>
 </div>
-</dl>
+<div class="case-frame-segment" data-frame-field="function">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.function">Function code</span>
+<small  data-i18n-text="plc.ui.size.ascii.function">2 characters</small>
+</span>
+<button type="button" hidden data-case-field="function" data-variant="ascii" aria-pressed="false" aria-controls="frame-ascii-function-detail">
+<span  data-i18n-text="plc.ui.field.function">Function code</span>
+<small  data-i18n-text="plc.ui.size.ascii.function">2 characters</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="data">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.data">Data</span>
+<small  data-i18n-text="plc.ui.size.ascii.data">0-504 characters</small>
+</span>
+<button type="button" hidden data-case-field="data" data-variant="ascii" aria-pressed="false" aria-controls="frame-ascii-data-detail">
+<span  data-i18n-text="plc.ui.field.data">Data</span>
+<small  data-i18n-text="plc.ui.size.ascii.data">0-504 characters</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="lrc">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.lrc">LRC</span>
+<small  data-i18n-text="plc.ui.size.ascii.lrc">2 characters</small>
+</span>
+<button type="button" hidden data-case-field="lrc" data-variant="ascii" aria-pressed="false" aria-controls="frame-ascii-lrc-detail">
+<span  data-i18n-text="plc.ui.field.lrc">LRC</span>
+<small  data-i18n-text="plc.ui.size.ascii.lrc">2 characters</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="end">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.end">CR/LF</span>
+<small  data-i18n-text="plc.ui.size.ascii.end">2 characters</small>
+</span>
+<button type="button" hidden data-case-field="end" data-variant="ascii" aria-pressed="false" aria-controls="frame-ascii-end-detail">
+<span  data-i18n-text="plc.ui.field.end">CR/LF</span>
+<small  data-i18n-text="plc.ui.size.ascii.end">2 characters</small>
+</button>
+</div>
+</div>
+</div>
+<p class="case-hint" data-i18n-text="plc.ui.frame.scrollhint">Scroll horizontally to see all fields.</p>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.framing">Framing and timing</summary>
+<p  data-i18n-text="plc.ui.framing.ascii">Framing: colon begins the message; CR/LF ends it. Each encoded byte uses two hexadecimal characters. A gap exceeding one second is normally an error unless a longer timeout is configured.</p>
+</details>
+<article class="case-field-detail" id="frame-ascii-start-detail" data-field-panel="start" data-variant="ascii" aria-labelledby="frame-ascii-start-title">
+<h5 id="frame-ascii-start-title" data-i18n-text="plc.ui.field.start">Start colon</h5>
+<p  data-i18n-text="plc.ui.explain.start">The colon marks the beginning of an ASCII message. It is a delimiter, not an encoded project value.</p>
+</article>
+<article class="case-field-detail" id="frame-ascii-address-detail" data-field-panel="address" data-variant="ascii" aria-labelledby="frame-ascii-address-title">
+<h5 id="frame-ascii-address-title" data-i18n-text="plc.ui.field.address">Address</h5>
+<p  data-i18n-text="plc.ui.explain.address">Identifies the addressed serial device. ASCII represents its one-byte value using two hexadecimal characters; RTU sends one binary byte. No project device address is supplied here.</p>
+</article>
+<article class="case-field-detail" id="frame-ascii-function-detail" data-field-panel="function" data-variant="ascii" aria-labelledby="frame-ascii-function-title">
+<h5 id="frame-ascii-function-title" data-i18n-text="plc.ui.field.function">Function code</h5>
+<p  data-i18n-text="plc.ui.explain.function">Identifies the operation. Its definition determines how the request or response data must be interpreted. No actual project function code is shown.</p>
+</article>
+<article class="case-field-detail" id="frame-ascii-data-detail" data-field-panel="data" data-variant="ascii" aria-labelledby="frame-ascii-data-title">
+<h5 id="frame-ascii-data-title" data-i18n-text="plc.ui.field.data">Data</h5>
+<p  data-i18n-text="plc.ui.explain.data">Function-dependent request or response content. The displayed length is a protocol limit or variable field size, not an actual project payload. ASCII uses two hexadecimal characters per decoded byte.</p>
+</article>
+<article class="case-field-detail" id="frame-ascii-lrc-detail" data-field-panel="lrc" data-variant="ascii" aria-labelledby="frame-ascii-lrc-title">
+<h5 id="frame-ascii-lrc-title" data-i18n-text="plc.ui.field.lrc">LRC</h5>
+<p  data-i18n-text="plc.ui.explain.lrc">An eight-bit longitudinal redundancy check encoded as two hexadecimal characters. It covers the decoded address, function and data bytes, excluding the delimiters and LRC itself. No checksum is calculated here.</p>
+</article>
+<article class="case-field-detail" id="frame-ascii-end-detail" data-field-panel="end" data-variant="ascii" aria-labelledby="frame-ascii-end-title">
+<h5 id="frame-ascii-end-title" data-i18n-text="plc.ui.field.end">CR/LF</h5>
+<p  data-i18n-text="plc.ui.explain.end">Carriage return followed by line feed terminates the ASCII message. These are framing characters, not register data.</p>
 </article>
 </div>
-</section>
-<section class="card case-section" id="register-mapping"><span class="kicker" data-i18n-text="plc.register-mapping.number">04 / Case Study</span>
-<h2 data-i18n-text="plc.register-mapping.title">Sensor Datasheet and Register Mapping</h2>
+<!-- end-frame-ascii -->
+<div data-frame="rtu" id="reference-rtu" class="case-reference-variant">
+<h4>Modbus RTU</h4>
+<p class="case-hint" data-enhancement-only hidden data-i18n-text="plc.ui.frame.instructions">Select a field to inspect its purpose. Field widths are schematic, not to scale.</p>
+<div class="case-frame-scroll" data-local-scroll tabindex="0" role="region" aria-label="RTU frame, scroll horizontally" data-i18n-aria-label="plc.ui.scroll.rtu">
+<div class="case-frame">
+<div class="case-frame-segment" data-frame-field="address">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.address">Address</span>
+<small  data-i18n-text="plc.ui.size.rtu.address">1 byte</small>
+</span>
+<button type="button" hidden data-case-field="address" data-variant="rtu" aria-pressed="false" aria-controls="frame-rtu-address-detail">
+<span  data-i18n-text="plc.ui.field.address">Address</span>
+<small  data-i18n-text="plc.ui.size.rtu.address">1 byte</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="function">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.function">Function code</span>
+<small  data-i18n-text="plc.ui.size.rtu.function">1 byte</small>
+</span>
+<button type="button" hidden data-case-field="function" data-variant="rtu" aria-pressed="false" aria-controls="frame-rtu-function-detail">
+<span  data-i18n-text="plc.ui.field.function">Function code</span>
+<small  data-i18n-text="plc.ui.size.rtu.function">1 byte</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="data">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.data">Data</span>
+<small  data-i18n-text="plc.ui.size.rtu.data">0-252 bytes</small>
+</span>
+<button type="button" hidden data-case-field="data" data-variant="rtu" aria-pressed="false" aria-controls="frame-rtu-data-detail">
+<span  data-i18n-text="plc.ui.field.data">Data</span>
+<small  data-i18n-text="plc.ui.size.rtu.data">0-252 bytes</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="crc">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.crc">CRC</span>
+<small  data-i18n-text="plc.ui.size.rtu.crc">2 bytes</small>
+</span>
+<button type="button" hidden data-case-field="crc" data-variant="rtu" aria-pressed="false" aria-controls="frame-rtu-crc-detail">
+<span  data-i18n-text="plc.ui.field.crc">CRC</span>
+<small  data-i18n-text="plc.ui.size.rtu.crc">2 bytes</small>
+</button>
+</div>
+</div>
+</div>
+<p class="case-hint" data-i18n-text="plc.ui.frame.scrollhint">Scroll horizontally to see all fields.</p>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.framing">Framing and timing</summary>
+<p  data-i18n-text="plc.ui.framing.rtu">Framing: messages use silent intervals, not colon or CR/LF delimiters. At baud rates up to 19200, allow at least 3.5 character times between frames; an intra-frame gap over 1.5 character times invalidates the frame. Above 19200, the guide recommends fixed 1.750 ms inter-frame and 750 microsecond inter-character timers.</p>
+</details>
+<article class="case-field-detail" id="frame-rtu-address-detail" data-field-panel="address" data-variant="rtu" aria-labelledby="frame-rtu-address-title">
+<h5 id="frame-rtu-address-title" data-i18n-text="plc.ui.field.address">Address</h5>
+<p  data-i18n-text="plc.ui.explain.address">Identifies the addressed serial device. ASCII represents its one-byte value using two hexadecimal characters; RTU sends one binary byte. No project device address is supplied here.</p>
+</article>
+<article class="case-field-detail" id="frame-rtu-function-detail" data-field-panel="function" data-variant="rtu" aria-labelledby="frame-rtu-function-title">
+<h5 id="frame-rtu-function-title" data-i18n-text="plc.ui.field.function">Function code</h5>
+<p  data-i18n-text="plc.ui.explain.function">Identifies the operation. Its definition determines how the request or response data must be interpreted. No actual project function code is shown.</p>
+</article>
+<article class="case-field-detail" id="frame-rtu-data-detail" data-field-panel="data" data-variant="rtu" aria-labelledby="frame-rtu-data-title">
+<h5 id="frame-rtu-data-title" data-i18n-text="plc.ui.field.data">Data</h5>
+<p  data-i18n-text="plc.ui.explain.data">Function-dependent request or response content. The displayed length is a protocol limit or variable field size, not an actual project payload. ASCII uses two hexadecimal characters per decoded byte.</p>
+</article>
+<article class="case-field-detail" id="frame-rtu-crc-detail" data-field-panel="crc" data-variant="rtu" aria-labelledby="frame-rtu-crc-title">
+<h5 id="frame-rtu-crc-title" data-i18n-text="plc.ui.field.crc">CRC</h5>
+<p  data-i18n-text="plc.ui.explain.crc">A 16-bit cyclic redundancy check carried in two bytes, with the low-order byte transmitted first. It checks the preceding message bytes. No example checksum is generated.</p>
+</article>
+</div>
+<!-- end-frame-rtu -->
+<div data-frame="tcp" id="reference-tcp" class="case-reference-variant">
+<h4>Modbus TCP</h4>
+<p class="case-hint" data-enhancement-only hidden data-i18n-text="plc.ui.frame.instructions">Select a field to inspect its purpose. Field widths are schematic, not to scale.</p>
+<div class="case-frame-scroll" data-local-scroll tabindex="0" role="region" aria-label="TCP frame, scroll horizontally" data-i18n-aria-label="plc.ui.scroll.tcp">
+<div class="case-frame">
+<div class="case-frame-group">
+<span class="case-frame-group-name" data-i18n-text="plc.ui.group.0">MBAP header</span>
+<div class="case-frame-segment" data-frame-field="transaction">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.transaction">Transaction ID</span>
+<small  data-i18n-text="plc.ui.size.tcp.transaction">2 bytes</small>
+</span>
+<button type="button" hidden data-case-field="transaction" data-variant="tcp" aria-pressed="false" aria-controls="frame-tcp-transaction-detail">
+<span  data-i18n-text="plc.ui.field.transaction">Transaction ID</span>
+<small  data-i18n-text="plc.ui.size.tcp.transaction">2 bytes</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="protocol">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.protocol">Protocol ID</span>
+<small  data-i18n-text="plc.ui.size.tcp.protocol">2 bytes</small>
+</span>
+<button type="button" hidden data-case-field="protocol" data-variant="tcp" aria-pressed="false" aria-controls="frame-tcp-protocol-detail">
+<span  data-i18n-text="plc.ui.field.protocol">Protocol ID</span>
+<small  data-i18n-text="plc.ui.size.tcp.protocol">2 bytes</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="length">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.length">Length</span>
+<small  data-i18n-text="plc.ui.size.tcp.length">2 bytes</small>
+</span>
+<button type="button" hidden data-case-field="length" data-variant="tcp" aria-pressed="false" aria-controls="frame-tcp-length-detail">
+<span  data-i18n-text="plc.ui.field.length">Length</span>
+<small  data-i18n-text="plc.ui.size.tcp.length">2 bytes</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="unit">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.unit">Unit ID</span>
+<small  data-i18n-text="plc.ui.size.tcp.unit">1 byte</small>
+</span>
+<button type="button" hidden data-case-field="unit" data-variant="tcp" aria-pressed="false" aria-controls="frame-tcp-unit-detail">
+<span  data-i18n-text="plc.ui.field.unit">Unit ID</span>
+<small  data-i18n-text="plc.ui.size.tcp.unit">1 byte</small>
+</button>
+</div>
+</div>
+<div class="case-frame-group">
+<span class="case-frame-group-name" data-i18n-text="plc.ui.group.4">PDU</span>
+<div class="case-frame-segment" data-frame-field="function">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.function">Function code</span>
+<small  data-i18n-text="plc.ui.size.tcp.function">1 byte</small>
+</span>
+<button type="button" hidden data-case-field="function" data-variant="tcp" aria-pressed="false" aria-controls="frame-tcp-function-detail">
+<span  data-i18n-text="plc.ui.field.function">Function code</span>
+<small  data-i18n-text="plc.ui.size.tcp.function">1 byte</small>
+</button>
+</div>
+<div class="case-frame-segment" data-frame-field="data">
+<span class="case-field-label">
+<span  data-i18n-text="plc.ui.field.data">Data</span>
+<small  data-i18n-text="plc.ui.size.tcp.data">Variable bytes</small>
+</span>
+<button type="button" hidden data-case-field="data" data-variant="tcp" aria-pressed="false" aria-controls="frame-tcp-data-detail">
+<span  data-i18n-text="plc.ui.field.data">Data</span>
+<small  data-i18n-text="plc.ui.size.tcp.data">Variable bytes</small>
+</button>
+</div>
+</div>
+</div>
+</div>
+<p class="case-hint" data-i18n-text="plc.ui.frame.scrollhint">Scroll horizontally to see all fields.</p>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.framing">Framing and timing</summary>
+<p  data-i18n-text="plc.ui.framing.tcp">Framing: MBAP is seven bytes; the PDU contains function code and data. Length includes Unit ID and the PDU. TCP packet boundaries do not define Modbus message boundaries. Modbus TCP adds no serial CRC or LRC field.</p>
+</details>
+<article class="case-field-detail" id="frame-tcp-transaction-detail" data-field-panel="transaction" data-variant="tcp" aria-labelledby="frame-tcp-transaction-title">
+<h5 id="frame-tcp-transaction-title" data-i18n-text="plc.ui.field.transaction">Transaction ID</h5>
+<p  data-i18n-text="plc.ui.explain.transaction">Pairs a Modbus TCP response with its request. The server returns the transaction identifier supplied by the client.</p>
+</article>
+<article class="case-field-detail" id="frame-tcp-protocol-detail" data-field-panel="protocol" data-variant="tcp" aria-labelledby="frame-tcp-protocol-title">
+<h5 id="frame-tcp-protocol-title" data-i18n-text="plc.ui.field.protocol">Protocol ID</h5>
+<p  data-i18n-text="plc.ui.explain.protocol">Identifies the protocol carried by the MBAP header. The standard Modbus protocol identifier is zero; this is a specification constant, not an observed project value.</p>
+</article>
+<article class="case-field-detail" id="frame-tcp-length-detail" data-field-panel="length" data-variant="tcp" aria-labelledby="frame-tcp-length-title">
+<h5 id="frame-tcp-length-title" data-i18n-text="plc.ui.field.length">Length</h5>
+<p  data-i18n-text="plc.ui.explain.length">Counts the following bytes, including Unit ID and the PDU. It excludes the preceding header bytes and the Length field itself. The receiver uses this information to reconstruct complete messages from the TCP byte stream.</p>
+</article>
+<article class="case-field-detail" id="frame-tcp-unit-detail" data-field-panel="unit" data-variant="tcp" aria-labelledby="frame-tcp-unit-title">
+<h5 id="frame-tcp-unit-title" data-i18n-text="plc.ui.field.unit">Unit ID</h5>
+<p  data-i18n-text="plc.ui.explain.unit">Supports routing to a device, including through a gateway. Its meaning depends on the device and topology; no gateway or unit identifier is asserted for this project.</p>
+</article>
+<article class="case-field-detail" id="frame-tcp-function-detail" data-field-panel="function" data-variant="tcp" aria-labelledby="frame-tcp-function-title">
+<h5 id="frame-tcp-function-title" data-i18n-text="plc.ui.field.function">Function code</h5>
+<p  data-i18n-text="plc.ui.explain.function">Identifies the operation. Its definition determines how the request or response data must be interpreted. No actual project function code is shown.</p>
+</article>
+<article class="case-field-detail" id="frame-tcp-data-detail" data-field-panel="data" data-variant="tcp" aria-labelledby="frame-tcp-data-title">
+<h5 id="frame-tcp-data-title" data-i18n-text="plc.ui.field.data">Data</h5>
+<p  data-i18n-text="plc.ui.explain.data">Function-dependent request or response content. The displayed length is a protocol limit or variable field size, not an actual project payload. ASCII uses two hexadecimal characters per decoded byte.</p>
+</article>
+</div>
+<!-- end-frame-tcp -->
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.sources">Official protocol specifications</summary>
+<ul>
+<li>
+<a href="https://www.modbus.org/file/secure/modbusoverserial.pdf" target="_blank" rel="noopener">Modbus over Serial Line V1.02, 2.5.1-2.5.2</a>
+</li>
+<li>
+<a href="https://www.modbus.org/file/secure/messagingimplementationguide.pdf" target="_blank" rel="noopener">Modbus Messaging on TCP/IP V1.0b, 3.1.2-3.1.3</a>
+</li>
+</ul>
+</details>
+</div>
+<h3  data-i18n-text="plc.ui.mapping.workflow">Register mapping workflow</h3>
+<ol class="case-workflow">
+<li>
+<i class="bi bi-file-earmark-text" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.mapping.step0">Sensor datasheet</span>
+</li>
+<li>
+<i class="bi bi-signpost" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.mapping.step1">Register address</span>
+</li>
+<li>
+<i class="bi bi-code-square" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.mapping.step2">Function code</span>
+</li>
+<li>
+<i class="bi bi-braces" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.mapping.step3">Data interpretation</span>
+</li>
+<li>
+<i class="bi bi-rulers" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.mapping.step4">Scaling and unit</span>
+</li>
+<li>
+<i class="bi bi-clipboard-check" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.mapping.step5">Validated reading</span>
+</li>
+</ol>
+<p class="case-hint" data-i18n-text="plc.ui.mapping.validation">Validation is a workflow step, not an asserted project test result.</p>
+<div class="case-table-scroll" data-local-scroll tabindex="0" role="region" aria-label="Register mapping table, scroll horizontally" data-i18n-aria-label="plc.ui.scroll.table">
+<table data-register-table>
+<caption  data-i18n-text="plc.ui.table.caption">Actual PLC register configuration: awaiting verification</caption>
+<thead>
+<tr>
+<th scope="col" data-i18n-text="plc.ui.table.0">Parameter</th>
+<th scope="col" data-i18n-text="plc.ui.table.1">Register address</th>
+<th scope="col" data-i18n-text="plc.ui.table.2">Function code</th>
+<th scope="col" data-i18n-text="plc.ui.table.3">Register count</th>
+<th scope="col" data-i18n-text="plc.ui.table.4">Data type</th>
+<th scope="col" data-i18n-text="plc.ui.table.5">Byte / word order</th>
+<th scope="col" data-i18n-text="plc.ui.table.6">Scaling</th>
+<th scope="col" data-i18n-text="plc.ui.table.7">Engineering unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="8" data-i18n-text="plc.ui.table.empty">No approved register mapping rows available.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.mapping.intro">Sensor integration begins with the datasheet. The register map links each required measurement to the communication request and the interpretation needed by the PLC. Actual register addresses and device specifications are not supplied in this case study.</p>
 <dl class="project-evidence">
 <div>
@@ -197,38 +801,39 @@
 </div>
 </dl>
 <p data-i18n-text="plc.mapping.process">The engineering workflow is to extract documented definitions, verify returned values with diagnostic tools, and apply the same interpretation in the PLC. A readable response alone does not establish a correctly interpreted engineering reading.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e04" data-evidence-id="E04"><span class="plc-evidence-id">E04</span>
-<h3 data-i18n-text="plc.evidence.E04.title">Sensor datasheet and Modbus register table</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E04.description">Relevant datasheet excerpts defining communication requirements and registers.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E04.capability">Technical datasheet interpretation.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e07" data-evidence-id="E07"><span class="plc-evidence-id">E07</span>
-<h3 data-i18n-text="plc.evidence.E07.title">Modbus register mapping document</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E07.description">A mapping of sensor registers to interpreted readings and PLC data points.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E07.capability">Register mapping and data representation.</dd>
-</div>
-</dl>
-</article>
-</div>
+</details>
+<div data-evidence-context="register-mapping"><p class="evidence-context-fallback"><span  data-i18n-text="plc.s2.context">Evidence metadata</span>: <a href="#evidence-e04">E04</a> &middot; <a href="#evidence-e07">E07</a></p></div>
+<h3  data-i18n-text="plc.s2.references">Document-derived register references</h3><p class="case-notice" data-i18n-text="plc.s2.references.limit">Technical reference only, not verified PLC configuration. Source values remain withheld pending publication clearance.</p><div class="register-family" data-reference-family="E04"><h4  data-i18n-text="plc.s2.family.E04">E04 - Transmitter family</h4><p  data-i18n-text="plc.s2.reference.pending">Source review complete; publication pending.</p><div data-reference-content></div></div><div class="register-family" data-reference-family="E07"><h4  data-i18n-text="plc.s2.family.E07">E07 - Flow-meter family</h4><p  data-i18n-text="plc.s2.reference.pending">Source review complete; publication pending.</p><div data-reference-content></div></div>
 </section>
-<section class="card case-section" id="modbus-testing"><span class="kicker" data-i18n-text="plc.modbus-testing.number">05 / Case Study</span>
+<section class="card case-section" id="modbus-testing">
+<span class="kicker" data-i18n-text="plc.modbus-testing.number">05 / Case Study</span>
 <h2 data-i18n-text="plc.modbus-testing.title">Modbus Communication Testing</h2>
-<p data-i18n-text="plc.testing.intro">ModScan and Modpoll support direct checks of Modbus communication before PLC integration. They help separate device or connection issues from PLC acquisition and interpretation issues.</p>
+<p  data-i18n-text="plc.ui.testing.lead">Check device communication and register interpretation before PLC integration.</p>
+<div class="case-summary-grid case-two">
+<div class="case-summary-card">
+<i class="bi bi-plug" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.testing.modscan">ModScan</h3>
+<p  data-i18n-text="plc.ui.testing.modscan.body">Inspect register responses.</p>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.testing.workflow">Tool workflow</summary>
+<p  data-i18n-text="plc.ui.testing.scan.details">Inspect communication settings and interpret returned register values against the datasheet.</p>
+</details>
+</div>
+<div class="case-summary-card">
+<i class="bi bi-terminal" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.testing.modpoll">Modbus Poll</h3>
+<p  data-i18n-text="plc.ui.testing.modpoll.body">Inspect communication and register values.</p>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.testing.workflow">Tool workflow</summary>
+<p  data-i18n-text="plc.ui.testing.poll.details">Read documented registers using device parameters and verify returned values before PLC integration.</p>
+</details>
+</div>
+</div>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
+<p data-i18n-text="plc.testing.intro">ModScan and Modbus Poll supported communication testing before PLC integration. Reference images illustrate the tools; they do not document project test results.</p>
 <ol>
 <li data-i18n-text="plc.testing.connect">Establish communication using documented device and connection parameters.</li>
 <li data-i18n-text="plc.testing.read">Read the required sensor registers using the documented function and register length.</li>
@@ -236,248 +841,193 @@
 <li data-i18n-text="plc.testing.diagnose">Troubleshoot connection settings, addressing conventions, and unexpected responses against the datasheet.</li>
 <li data-i18n-text="plc.testing.map">Verify register mapping before reproducing acquisition and interpretation in the PLC.</li>
 </ol>
-<p data-i18n-text="plc.testing.limit">Communication screenshots and validation records are pending. No actual register values, pass rates, or test measurements are claimed here.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e05" data-evidence-id="E05"><span class="plc-evidence-id">E05</span>
-<h3 data-i18n-text="plc.evidence.E05.title">ModScan communication screenshot</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E05.description">A redacted ModScan screenshot showing communication and returned register values.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E05.capability">Communication testing and register interpretation.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e06" data-evidence-id="E06"><span class="plc-evidence-id">E06</span>
-<h3 data-i18n-text="plc.evidence.E06.title">Modpoll communication screenshot</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E06.description">A redacted Modpoll capture showing the command, settings, and register response.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E06.capability">Command-line communication diagnostics.</dd>
-</div>
-</dl>
-</article>
-</div>
+<p data-i18n-text="plc.testing.limit">Project testing and troubleshooting were completed. Detailed verification records remain uncollected; no numerical test results are claimed.</p>
+</details>
+<div data-evidence-context="modbus-testing"><p class="evidence-context-fallback"><span  data-i18n-text="plc.s2.context">Evidence metadata</span>: <a href="#evidence-e05">E05</a> &middot; <a href="#evidence-e06">E06</a></p></div>
 </section>
-<section class="card case-section" id="plc-integration"><span class="kicker" data-i18n-text="plc.plc-integration.number">06 / Case Study</span>
+<section class="card case-section" id="plc-integration">
+<span class="kicker" data-i18n-text="plc.plc-integration.number">06 / Case Study</span>
 <h2 data-i18n-text="plc.plc-integration.title">PLC Integration</h2>
+<p  data-i18n-text="plc.ui.plc.lead">Acquire raw register values and prepare meaningful readings for transmission.</p>
+<ol class="case-workflow">
+<li>
+<i class="bi bi-plug" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.plc.step0">Acquire</span>
+</li>
+<li>
+<i class="bi bi-braces" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.plc.step1">Interpret</span>
+</li>
+<li>
+<i class="bi bi-rulers" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.plc.step2">Scale and assign units</span>
+</li>
+<li>
+<i class="bi bi-send" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.plc.step3">Prepare readings</span>
+</li>
+</ol>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.plc.acquire">The PLC acquires industrial sensor data through Modbus communication. Register mapping links the received register values to the measurements required by the applications.</p>
 <p data-i18n-text="plc.plc.process">The integration process interprets register lengths, data types, and byte or word ordering, then applies documented scaling and engineering units. The PLC prepares readings for transmission to the IoT broker so downstream applications can consume meaningful sensor data.</p>
-<p data-i18n-text="plc.plc.limit">PLC brand, model, programming language, acquisition timing, and detailed configuration have not been provided. These details will be documented with the corresponding evidence.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e08" data-evidence-id="E08"><span class="plc-evidence-id">E08</span>
-<h3 data-i18n-text="plc.evidence.E08.title">PLC configuration or programming screenshot</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E08.description">A redacted view of acquisition, register interpretation, or data preparation.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E08.capability">PLC integration and data processing.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e09" data-evidence-id="E09"><span class="plc-evidence-id">E09</span>
-<h3 data-i18n-text="plc.evidence.E09.title">PLC online monitoring screenshot</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E09.description">An online monitoring view of acquired readings within the PLC.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E09.capability">Inspection of acquired sensor values.</dd>
-</div>
-</dl>
-</article>
-</div>
+<p data-i18n-text="plc.plc.limit">The controller was a WAGO Compact Controller 100, 751-9301. Programming language, acquisition timing and actual PLC register configuration are not provided.</p>
+</details>
+<a href="#documentation-status" class="case-hint" data-i18n-text="plc.s2.collection.plc-integration">Documentation pending collection: E08, E09</a>
 </section>
-<section class="card case-section" id="broker-integration"><span class="kicker" data-i18n-text="plc.broker-integration.number">07 / Case Study</span>
-<h2 data-i18n-text="plc.broker-integration.title">IoT Broker Integration</h2>
+<section class="card case-section" id="broker-integration">
+<span class="kicker" data-i18n-text="plc.broker-integration.number">07 / Case Study</span>
+<h2 data-i18n-text="plc.broker-integration.title">MQTT Broker Integration</h2>
+<p  data-i18n-text="plc.ui.broker.lead">One publication path serves two independent subscribing applications.</p>
+<div class="case-broker-graphic">
+<ol class="case-workflow">
+<li>
+<i class="bi bi-cpu" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.broker.step0">PLC publisher</span>
+</li>
+<li>
+<i class="bi bi-diagram-3" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.broker.step1">IoT broker</span>
+</li>
+</ol>
+<div class="case-two case-summary-grid">
+<div class="case-summary-card">
+<i class="bi bi-display" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.broker.live">Live dashboard subscriber</h3>
+</div>
+<div class="case-summary-card">
+<i class="bi bi-server" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.broker.history">Backend data subscriber</h3>
+</div>
+</div>
+</div>
+<p class="case-notice" data-i18n-text="plc.ui.broker.limit">MQTT and JSON are confirmed; broker platform and security settings are not specified.</p>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.broker.publish">Readings from the PLC are published to an IoT broker. The broker makes data available to multiple subscribing applications, allowing the live dashboard and backend data subscriber to receive readings for different purposes.</p>
 <p data-i18n-text="plc.broker.split">The dashboard uses broker data for real-time monitoring. The backend subscriber receives broker data separately and writes readings to the database for historical use. The live dashboard is not shown as depending on a database read.</p>
-<p data-i18n-text="plc.broker.protocol">The broker protocol, product, message format, delivery behavior, and security configuration have not been specified. Broker terminology is therefore protocol-neutral.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e10" data-evidence-id="E10"><span class="plc-evidence-id">E10</span>
-<h3 data-i18n-text="plc.evidence.E10.title">Broker communication screenshot</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E10.description">A redacted communication view showing publication and subscriber reception.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E10.capability">Broker-based application integration.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e11" data-evidence-id="E11"><span class="plc-evidence-id">E11</span>
-<h3 data-i18n-text="plc.evidence.E11.title">Published data payload example</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E11.description">An actual sanitized payload with an explanation of fields and units.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E11.capability">Data preparation for subscribing applications.</dd>
-</div>
-</dl>
-</article>
-</div>
+<p data-i18n-text="plc.broker.protocol">PLC readings used MQTT communication and JSON measurement payloads. Broker product, security configuration and delivery settings are not provided.</p>
+</details>
+<div data-evidence-context="broker-integration"><p class="evidence-context-fallback"><span  data-i18n-text="plc.s2.context">Evidence metadata</span>: <a href="#evidence-e10">E10</a> &middot; <a href="#evidence-e11">E11</a></p></div>
 </section>
-<section class="card case-section" id="dashboard"><span class="kicker" data-i18n-text="plc.dashboard.number">08 / Case Study</span>
+<section class="card case-section" id="dashboard">
+<span class="kicker" data-i18n-text="plc.dashboard.number">08 / Case Study</span>
 <h2 data-i18n-text="plc.dashboard.title">Real-Time Dashboard</h2>
+<p  data-i18n-text="plc.ui.dashboard.lead">Present broker readings for real-time monitoring.</p>
+<div class="case-pending-preview">
+<i class="bi bi-display" aria-hidden="true">
+</i>
+<h3  data-i18n-text="plc.ui.dashboard.pending">Dashboard evidence collected</h3>
+<p  data-i18n-text="plc.ui.dashboard.nopreview">Publication pending; no screenshot is loaded.</p>
+</div>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.dashboard.body">The live dashboard receives industrial sensor readings from the broker and presents them for monitoring. This provides an application view of readings acquired through the PLC integration.</p>
-<p data-i18n-text="plc.dashboard.limit">The dashboard platform, visual features, refresh interval, and measured latency have not been provided. The placeholder below reserves space for an actual project screenshot.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e12" data-evidence-id="E12"><span class="plc-evidence-id">E12</span>
-<h3 data-i18n-text="plc.evidence.E12.title">Real-time dashboard screenshot</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E12.description">A redacted screenshot of the implemented dashboard showing sensor readings.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E12.capability">Real-time dashboard integration.</dd>
-</div>
-</dl>
-</article>
-</div>
+<p data-i18n-text="plc.dashboard.limit">The project displayed real-time readings. Platform, refresh interval and measured latency are not specified; the collected screenshot awaits publication clearance.</p>
+</details>
+<div data-evidence-context="dashboard"><p class="evidence-context-fallback"><span  data-i18n-text="plc.s2.context">Evidence metadata</span>: <a href="#evidence-e12">E12</a></p></div>
 </section>
-<section class="card case-section" id="database-analytics"><span class="kicker" data-i18n-text="plc.database-analytics.number">09 / Case Study</span>
+<section class="card case-section" id="database-analytics">
+<span class="kicker" data-i18n-text="plc.database-analytics.number">09 / Case Study</span>
 <h2 data-i18n-text="plc.database-analytics.title">Database and Analytics</h2>
+<p  data-i18n-text="plc.ui.database.lead">Store broker readings for historical analysis and engineering investigation.</p>
+<ol class="case-workflow">
+<li>
+<i class="bi bi-server" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.database.step0">Receive readings</span>
+</li>
+<li>
+<i class="bi bi-database" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.database.step1">Store records</span>
+</li>
+<li>
+<i class="bi bi-graph-up" aria-hidden="true">
+</i>
+<span  data-i18n-text="plc.ui.database.step2">Examine history</span>
+</li>
+</ol>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
 <p data-i18n-text="plc.database.subscriber">A backend data subscriber receives readings from the broker and stores them in a database. This creates a historical data path alongside the direct real-time monitoring path.</p>
 <p data-i18n-text="plc.database.use">Stored readings support examination of changes over time, trend analysis, reporting, and engineering investigation. Historical analytics uses stored data rather than relying only on the latest live reading.</p>
 <p data-i18n-text="plc.database.limit">Database technology, schema details, retention periods, data volume, and analytical findings have not been provided. No throughput or performance measurements are claimed.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e13" data-evidence-id="E13"><span class="plc-evidence-id">E13</span>
-<h3 data-i18n-text="plc.evidence.E13.title">Backend data subscriber implementation</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E13.description">Sanitized code excerpts showing broker-data reception and preparation for storage.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E13.capability">Backend subscription and processing.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e14" data-evidence-id="E14"><span class="plc-evidence-id">E14</span>
-<h3 data-i18n-text="plc.evidence.E14.title">Database structure</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E14.description">A sanitized schema showing how historical readings are organized.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E14.capability">Database integration and data organization.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e15" data-evidence-id="E15"><span class="plc-evidence-id">E15</span>
-<h3 data-i18n-text="plc.evidence.E15.title">Historical database records</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E15.description">Redacted actual records demonstrating stored sensor readings.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E15.capability">Historical data storage.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e16" data-evidence-id="E16"><span class="plc-evidence-id">E16</span>
-<h3 data-i18n-text="plc.evidence.E16.title">Historical analytics and trend visualization</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E16.description">An actual historical-data visualization with context and interpretation.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E16.capability">Historical analysis and engineering interpretation.</dd>
-</div>
-</dl>
-</article>
-</div>
+</details>
+<a href="#documentation-status" class="case-hint" data-i18n-text="plc.s2.collection.database-analytics">Documentation pending collection: E13-E16</a>
 </section>
-<section class="card case-section" id="capabilities"><span class="kicker" data-i18n-text="plc.capabilities.number">10 / Case Study</span>
+<section class="card case-section" id="capabilities">
+<span class="kicker" data-i18n-text="plc.capabilities.number">10 / Case Study</span>
 <h2 data-i18n-text="plc.capabilities.title">Engineering Capabilities Demonstrated</h2>
-<p data-i18n-text="plc.capabilities.intro">The completed system scope demonstrates the following engineering capabilities. These links identify relevant technical explanations; individual responsibilities and supporting artifacts remain subject to confirmation and documentation.</p>
-<ul class="plc-capabilities">
-<li><a href="#register-mapping" data-i18n-text="plc.capability.0">Technical datasheet interpretation</a>
+<p  data-i18n-text="plc.ui.capabilities.lead">Direct OT engineering contributions, supported by collaboration with the IT team.</p>
+<div id="contribution"><h3  data-i18n-text="plc.s2.role.title">My Role &amp; Responsibilities</h3><p  data-i18n-text="plc.s2.role.intro">OT Engineering: direct delivery across industrial sensing, PLC and MQTT integration; supporting collaboration with the IT team.</p><div class="responsibility-grid"><details class="case-disclosure"><summary><span  data-i18n-text="plc.s2.role.direct">Direct contributions (10)</span></summary><ol><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.0">System architecture and solution design</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.1">Sensor selection and datasheet interpretation</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.2">Modbus register mapping</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.3">Modbus communication testing</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.4">PLC programming and configuration</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.5">MQTT broker integration</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.6">JSON payload design</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.7">Project coordination</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.8">Technical documentation</li><li data-responsibility="direct" data-i18n-text="plc.s2.role.direct.9">System testing and troubleshooting</li></ol></details><details class="case-disclosure"><summary><span  data-i18n-text="plc.s2.role.support">Supporting the IT team (4)</span></summary><ul><li data-responsibility="support" data-i18n-text="plc.s2.role.support.0">Dashboard development and integration</li><li data-responsibility="support" data-i18n-text="plc.s2.role.support.1">Backend development and integration</li><li data-responsibility="support" data-i18n-text="plc.s2.role.support.2">Database configuration and integration</li><li data-responsibility="support" data-i18n-text="plc.s2.role.support.3">Historical data analytics</li></ul></details></div></div><ul class="case-capability-grid">
+<li>
+<a href="#register-mapping" data-i18n-text="plc.capability.0">
+<i class="bi bi-file-earmark-text" aria-hidden="true">
+</i>Technical datasheet interpretation</a>
 </li>
-<li><a href="#modbus-testing" data-i18n-text="plc.capability.1">Industrial communication protocols</a>
+<li>
+<a href="#modbus-testing" data-i18n-text="plc.capability.1">
+<i class="bi bi-plug" aria-hidden="true">
+</i>Industrial communication protocols</a>
 </li>
-<li><a href="#register-mapping" data-i18n-text="plc.capability.2">Sensor integration</a>
+<li>
+<a href="#register-mapping" data-i18n-text="plc.capability.2">
+<i class="bi bi-thermometer-half" aria-hidden="true">
+</i>Sensor integration</a>
 </li>
-<li><a href="#plc-integration" data-i18n-text="plc.capability.3">PLC integration</a>
+<li>
+<a href="#plc-integration" data-i18n-text="plc.capability.3">
+<i class="bi bi-cpu" aria-hidden="true">
+</i>PLC integration</a>
 </li>
-<li><a href="#modbus-testing" data-i18n-text="plc.capability.4">Communication troubleshooting</a>
+<li>
+<a href="#modbus-testing" data-i18n-text="plc.capability.4">
+<i class="bi bi-tools" aria-hidden="true">
+</i>Communication troubleshooting</a>
 </li>
-<li><a href="#architecture" data-i18n-text="plc.capability.5">IoT architecture</a>
+<li>
+<a href="#architecture" data-i18n-text="plc.capability.5">
+<i class="bi bi-diagram-3" aria-hidden="true">
+</i>IoT architecture</a>
 </li>
-<li><a href="#database-analytics" data-i18n-text="plc.capability.6">Backend integration</a>
+<li>
+<a href="#database-analytics" data-i18n-text="plc.capability.6">
+<i class="bi bi-server" aria-hidden="true">
+</i>Backend integration</a>
 </li>
-<li><a href="#database-analytics" data-i18n-text="plc.capability.7">Database integration</a>
+<li>
+<a href="#database-analytics" data-i18n-text="plc.capability.7">
+<i class="bi bi-database" aria-hidden="true">
+</i>Database integration</a>
 </li>
-<li><a href="#dashboard" data-i18n-text="plc.capability.8">Dashboard integration</a>
+<li>
+<a href="#dashboard" data-i18n-text="plc.capability.8">
+<i class="bi bi-display" aria-hidden="true">
+</i>Dashboard integration</a>
 </li>
-<li><a href="#architecture" data-i18n-text="plc.capability.9">End-to-end engineering system design</a>
+<li>
+<a href="#architecture" data-i18n-text="plc.capability.9">
+<i class="bi bi-bounding-box" aria-hidden="true">
+</i>End-to-end engineering system design</a>
 </li>
 </ul>
+<details class="case-disclosure">
+<summary  data-i18n-text="plc.ui.details">Engineering details</summary>
+<p data-i18n-text="plc.capabilities.intro">The capability links describe the completed project scope. Direct OT responsibilities and supporting IT involvement are distinguished above.</p>
+
+</details>
 </section>
-<section class="card case-section" id="outcome"><span class="kicker" data-i18n-text="plc.outcome.number">11 / Case Study</span>
-<h2 data-i18n-text="plc.outcome.title">Project Outcome and Limitations</h2>
-<h3 data-i18n-text="plc.outcome.confirmed">Confirmed project scope</h3>
-<p data-i18n-text="plc.outcome.complete">The engineering project was completed. The implemented integration connects industrial Modbus sensors through the PLC and IoT broker to a live dashboard and a backend data subscriber, with database storage supporting historical analytics.</p>
-<h3 data-i18n-text="plc.outcome.documentation">Supporting portfolio documentation: To be added</h3>
-<p data-i18n-text="plc.outcome.pending">All 18 evidence entries are placeholders for future project artifacts. They are not photographs, screenshots, test reports, or proof of measured performance. Detailed personal responsibilities are also awaiting confirmation.</p>
-<h3 data-i18n-text="plc.outcome.limits">Technical details and measurements not provided</h3>
-<p data-i18n-text="plc.outcome.limits.body">Actual sensor specifications and register maps, PLC details, broker protocol, application platforms, database implementation, and verification records remain to be supplied. No quantitative achievements, reliability figures, latency results, or deployment scale are stated.</p>
-<div class="plc-evidence-grid">
-<article class="plc-evidence" id="evidence-e17" data-evidence-id="E17"><span class="plc-evidence-id">E17</span>
-<h3 data-i18n-text="plc.evidence.E17.title">End-to-end system verification report</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E17.description">An actual report of verification steps, observations, and limitations across the data path.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E17.capability">End-to-end system verification.</dd>
-</div>
-</dl>
-</article>
-<article class="plc-evidence" id="evidence-e18" data-evidence-id="E18"><span class="plc-evidence-id">E18</span>
-<h3 data-i18n-text="plc.evidence.E18.title">Engineering troubleshooting and validation records</h3><span class="plc-evidence-status" data-i18n-text="plc.evidence.status">Evidence to be added</span>
-<dl>
-<div>
-<dt data-i18n-text="plc.evidence.expected">Expected evidence</dt>
-<dd data-i18n-text="plc.evidence.E18.description">Actual issue records describing symptoms, diagnostics, corrections, and verification observations.</dd>
-</div>
-<div>
-<dt data-i18n-text="plc.evidence.capability">Engineering capability</dt>
-<dd data-i18n-text="plc.evidence.E18.capability">Systematic troubleshooting and validation.</dd>
-</div>
-</dl>
-</article>
-</div>
-</section>
-</div>
+<section class="card case-section" id="outcome"><span class="kicker" data-i18n-text="plc.outcome.number">11 / Case Study</span><h2  data-i18n-text="plc.outcome.title">Project Achievements &amp; Documentation</h2><p class="case-hint" data-i18n-text="plc.s2.achievements.note">Owner-confirmed overall project outcomes; supporting documentary verification remains in progress. These are not claims of sole individual delivery or measured performance.</p><div class="achievement-grid"><details class="case-disclosure" data-achievement-group="0"><summary><span  data-i18n-text="plc.s2.achievement.group.0">Industrial Communication</span></summary><ul><li data-achievement="0" data-i18n-text="plc.s2.achievement.0">Established sensor-to-PLC Modbus communication</li><li data-achievement="1" data-i18n-text="plc.s2.achievement.1">Interpreted and scaled sensor registers</li></ul></details><details class="case-disclosure" data-achievement-group="1"><summary><span  data-i18n-text="plc.s2.achievement.group.1">PLC &amp; IoT Integration</span></summary><ul><li data-achievement="2" data-i18n-text="plc.s2.achievement.2">Configured PLC data acquisition</li><li data-achievement="3" data-i18n-text="plc.s2.achievement.3">Transmitted PLC data to MQTT broker</li><li data-achievement="4" data-i18n-text="plc.s2.achievement.4">Structured measurements in JSON</li></ul></details><details class="case-disclosure" data-achievement-group="2"><summary><span  data-i18n-text="plc.s2.achievement.group.2">Monitoring &amp; Analytics</span></summary><ul><li data-achievement="5" data-i18n-text="plc.s2.achievement.5">Displayed real-time sensor readings</li><li data-achievement="6" data-i18n-text="plc.s2.achievement.6">Stored historical database records</li><li data-achievement="7" data-i18n-text="plc.s2.achievement.7">Displayed historical data and analytics</li></ul></details><details class="case-disclosure" data-achievement-group="3"><summary><span  data-i18n-text="plc.s2.achievement.group.3">System Verification</span></summary><ul><li data-achievement="8" data-i18n-text="plc.s2.achievement.8">Completed end-to-end integration</li><li data-achievement="9" data-i18n-text="plc.s2.achievement.9">Completed testing and troubleshooting</li></ul></details><details class="case-disclosure" data-achievement-group="4"><summary><span  data-i18n-text="plc.s2.achievement.group.4">Project Delivery</span></summary><ul><li data-achievement="10" data-i18n-text="plc.s2.achievement.10">Deployed at an operational site</li><li data-achievement="11" data-i18n-text="plc.s2.achievement.11">Completed project handover</li></ul></details></div><p class="case-notice" data-i18n-text="plc.s2.limits">Sensor model, actual PLC settings, broker platform/security, database technology and numerical performance remain unspecified. Site deployment and handover are completed; no location or quantitative results are claimed.</p><div id="evidence-gallery"><h3  data-i18n-text="plc.s2.gallery">Evidence gallery</h3><p class="case-hint" data-i18n-text="plc.s2.gallery.note">Collected artifacts include project evidence and reference material. Publication clearance is pending for every collected artifact.</p><div class="evidence-gallery"><article id="evidence-e01" data-evidence-record data-evidence-id="E01" data-classification="product-reference" data-context="architecture" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E01</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E01.title">Flow sensor product reference</h4><p data-evidence-classification data-i18n-text="plc.s2.class.product-reference">Product reference</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E01.capability">Sensor selection</p></article><article id="evidence-e02" data-evidence-record data-evidence-id="E02" data-classification="product-reference" data-context="architecture" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E02</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E02.title">WAGO 751-9301 product reference</h4><p data-evidence-classification data-i18n-text="plc.s2.class.product-reference">Product reference</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E02.capability">PLC integration</p></article><article id="evidence-e03" data-evidence-record data-evidence-id="E03" data-classification="general-technical-reference" data-context="architecture" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E03</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E03.title">General wiring reference</h4><p data-evidence-classification data-i18n-text="plc.s2.class.general-technical-reference">General technical reference</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E03.capability">Wiring interpretation</p></article><article id="evidence-e04" data-evidence-record data-evidence-id="E04" data-classification="project-document" data-context="register-mapping" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E04</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E04.title">Transmitter technical document</h4><p data-evidence-classification data-i18n-text="plc.s2.class.project-document">Actual project technical document</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E04.capability">Datasheet interpretation</p></article><article id="evidence-e05" data-evidence-record data-evidence-id="E05" data-classification="software-reference" data-context="modbus-testing" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E05</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E05.title">ModScan software reference</h4><p data-evidence-classification data-i18n-text="plc.s2.class.software-reference">Software reference</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E05.capability">Communication testing tools</p></article><article id="evidence-e06" data-evidence-record data-evidence-id="E06" data-classification="software-reference" data-context="modbus-testing" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E06</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E06.title">Modbus Poll software reference</h4><p data-evidence-classification data-i18n-text="plc.s2.class.software-reference">Software reference</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E06.capability">Communication testing tools</p></article><article id="evidence-e07" data-evidence-record data-evidence-id="E07" data-classification="project-document" data-context="register-mapping" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E07</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E07.title">Flow-meter technical document</h4><p data-evidence-classification data-i18n-text="plc.s2.class.project-document">Actual project technical document</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E07.capability">Register interpretation</p></article><article id="evidence-e10" data-evidence-record data-evidence-id="E10" data-classification="project-evidence" data-context="broker-integration" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E10</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E10.title">MQTT broker communication</h4><p data-evidence-classification data-i18n-text="plc.s2.class.project-evidence">Actual project evidence</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E10.capability">MQTT integration</p></article><article id="evidence-e11" data-evidence-record data-evidence-id="E11" data-classification="project-evidence" data-context="broker-integration" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E11</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E11.title">Project JSON payload</h4><p data-evidence-classification data-i18n-text="plc.s2.class.project-evidence">Actual project evidence</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E11.capability">JSON payload design</p></article><article id="evidence-e12" data-evidence-record data-evidence-id="E12" data-classification="project-evidence" data-context="dashboard" data-collection="collected" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E12</span><h4 data-evidence-title data-i18n-text="plc.s2.evidence.E12.title">Real-time dashboard</h4><p data-evidence-classification data-i18n-text="plc.s2.class.project-evidence">Actual project evidence</p><p data-evidence-publication data-i18n-text="plc.s2.publication.pending">Publication pending</p><p data-evidence-capability class="case-hint" data-i18n-text="plc.s2.evidence.E12.capability">Dashboard integration</p></article></div></div><div id="documentation-status"><h3  data-i18n-text="plc.s2.docs">Documentation status</h3><dl class="documentation-summary"><div><dt  data-i18n-text="plc.s2.docs.engineering-project">Engineering project</dt><dd><span  data-i18n-text="plc.status.completed">Completed</span></dd></div><div><dt  data-i18n-text="plc.s2.docs.supporting-documentation">Supporting documentation</dt><dd><span  data-i18n-text="plc.status.pending">In progress</span></dd></div><div><dt  data-i18n-text="plc.s2.docs.artifacts-collected">Artifacts collected</dt><dd><span data-evidence-count="collected">10</span> / <span data-evidence-count="total">18</span></dd></div><div><dt  data-i18n-text="plc.s2.docs.pending-collection">Pending collection</dt><dd><span data-evidence-count="missing">8</span> / <span data-evidence-count="total">18</span></dd></div><div><dt  data-i18n-text="plc.s2.docs.collection-progress">Collection progress</dt><dd><span data-evidence-count="progress">55.6%</span></dd></div><div><dt  data-i18n-text="plc.s2.docs.cleared-for-publication">Cleared for publication</dt><dd><span data-evidence-count="cleared">0</span> / <span data-evidence-count="collected">10</span></dd></div></dl><p class="case-hint" data-i18n-text="plc.s2.progress.note">Collection progress describes documentation, not engineering project completion.</p><details class="case-disclosure"><summary><span  data-i18n-text="plc.s2.missing">Pending collection: E08, E09, E13-E18</span></summary><ul class="evidence-missing"><li id="evidence-e08" data-evidence-record data-evidence-id="E08" data-classification="project-evidence" data-context="plc-integration" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E08</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E08.title">PLC configuration</span></li><li id="evidence-e09" data-evidence-record data-evidence-id="E09" data-classification="project-evidence" data-context="plc-integration" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E09</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E09.title">PLC monitoring</span></li><li id="evidence-e13" data-evidence-record data-evidence-id="E13" data-classification="project-evidence" data-context="database-analytics" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E13</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E13.title">Backend subscriber</span></li><li id="evidence-e14" data-evidence-record data-evidence-id="E14" data-classification="project-evidence" data-context="database-analytics" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E14</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E14.title">Database schema</span></li><li id="evidence-e15" data-evidence-record data-evidence-id="E15" data-classification="project-evidence" data-context="database-analytics" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E15</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E15.title">Historical records</span></li><li id="evidence-e16" data-evidence-record data-evidence-id="E16" data-classification="project-evidence" data-context="database-analytics" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E16</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E16.title">Historical analytics</span></li><li id="evidence-e17" data-evidence-record data-evidence-id="E17" data-classification="project-evidence" data-context="outcome" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E17</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E17.title">System verification</span></li><li id="evidence-e18" data-evidence-record data-evidence-id="E18" data-classification="project-evidence" data-context="outcome" data-collection="missing" data-publication="pending" data-reference-publication="pending"><span class="evidence-id">E18</span><span data-evidence-title data-i18n-text="plc.s2.evidence.E18.title">Troubleshooting records</span></li></ul></details><p class="case-hint" data-i18n-text="plc.s2.exposure">Publication controls hide pending artifacts from this interface; they do not prevent direct file access. Existing public and historical exposure remains unresolved.</p></div><p data-evidence-error hidden role="alert" data-i18n-text="plc.s2.error">Evidence configuration is invalid; media loading is disabled.</p></section>
+<div hidden><span data-evidence-text="cleared" data-i18n-text="plc.s2.viewer.cleared">Publication cleared</span><span data-evidence-text="pending" data-i18n-text="plc.s2.viewer.pending">Publication pending</span><span data-evidence-text="preview" data-i18n-text="plc.s2.viewer.preview">Preview</span><span data-evidence-text="open" data-i18n-text="plc.s2.viewer.open">Open in new tab</span><span data-evidence-text="download" data-i18n-text="plc.s2.viewer.download">Download</span><span data-evidence-text="loading" data-i18n-text="plc.s2.viewer.loading">Loading approved content...</span><span data-evidence-text="unavailable" data-i18n-text="plc.s2.viewer.unavailable">Preview unavailable. Use the open or download action.</span><span data-evidence-text="copied" data-i18n-text="plc.s2.viewer.copied">JSON copied.</span><span data-evidence-text="copy-failed" data-i18n-text="plc.s2.viewer.copy-failed">Copy unavailable. Select the JSON and copy manually.</span><span data-evidence-text="close" data-i18n-text="plc.s2.viewer.close">Close viewer</span><span data-evidence-text="zoom-in" data-i18n-text="plc.s2.viewer.zoom-in">Zoom in</span><span data-evidence-text="zoom-out" data-i18n-text="plc.s2.viewer.zoom-out">Zoom out</span><span data-evidence-text="zoom-reset" data-i18n-text="plc.s2.viewer.zoom-reset">Reset zoom</span><span data-evidence-text="copy" data-i18n-text="plc.s2.viewer.copy">Copy JSON</span></div><dialog data-evidence-dialog class="evidence-dialog" aria-labelledby="evidence-viewer-title"><header><h2 id="evidence-viewer-title" data-dialog-title></h2><button type="button" data-viewer-close data-i18n-text="plc.s2.viewer.close">Close viewer</button></header><div data-image-controls hidden class="evidence-actions"><button type="button" data-zoom-in data-i18n-text="plc.s2.viewer.zoom-in">Zoom in</button><button type="button" data-zoom-out data-i18n-text="plc.s2.viewer.zoom-out">Zoom out</button><button type="button" data-zoom-reset data-i18n-text="plc.s2.viewer.zoom-reset">Reset zoom</button></div><button type="button" data-copy-json hidden data-i18n-text="plc.s2.viewer.copy">Copy JSON</button><p data-viewer-status role="status" aria-live="polite"></p><div data-dialog-body class="evidence-viewer-body" tabindex="0"></div></dialog><span data-selection-prefix="component" hidden data-i18n-text="plc.ui.selected.component">Selected component:</span><span data-selection-prefix="field" hidden data-i18n-text="plc.ui.selected.field">Selected field:</span><span class="language-status" role="status" aria-live="polite" aria-atomic="true" data-case-status></span></div>
 </div>
 <nav class="case-next" aria-label="More project work" data-i18n-aria-label="copy.312"><span data-i18n-text="plc.related">Related case study</span><a href="smart-iot-datalogger.html">Smart IoT Datalogger →</a>
 </nav>
@@ -488,7 +1038,9 @@
 </div>
   </footer>
   <span class="language-status" role="status" aria-live="polite" aria-atomic="true" data-language-status></span>
+  <script src="../assets/js/industrial-case.js"></script>
   <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/industrial-evidence.js"></script>
   <script src="../assets/js/site.js"></script>
 </body>
 </html>
