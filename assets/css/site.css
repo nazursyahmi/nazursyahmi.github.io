@@ -5174,3 +5174,77 @@ a:focus-visible, button:focus-visible {
 .plc-case .dashboard-evidence [data-evidence-classification][hidden] { display: none; }
 
 .plc-case .dashboard-evidence { grid-template-columns: minmax(0, 1fr); }
+
+/* Measured layout repairs: shared sizing, intrinsic-width constraints and card balance. */
+.saas-home :is(.page-intro, .page-intro-grid, .page-hero) h1 {
+  font-size: clamp(1.75rem, 4.2vw, 4rem); line-height: 1.12;
+  overflow-wrap: normal; word-break: normal;
+}
+.saas-home :is(.page-hero, .page-intro-grid, .case-layout, .contact-shell) > * { min-width: 0; }
+.saas-home .page-hero { gap: clamp(22px, 3vw, 40px); margin-bottom: 28px; }
+.saas-home .page-hero .lead { font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.65; }
+.saas-home .project-hero-cover { width: 100%; }
+.saas-home .project-hero-cover figcaption { line-height: 1.5; }
+.onepage-home .shot, .saas-home .project-card .project-media {
+  position: relative; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 10;
+}
+.onepage-home .shot img, .saas-home .project-card .project-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 14px;
+}
+.saas-home .project-card { display: flex; flex-direction: column; }
+.saas-home .project-card .project-body { flex: 1; display: flex; flex-direction: column; }
+.saas-home .project-body .project-status-label {
+  align-self: flex-start; margin: 0 0 12px; padding: 5px 10px; font-size: .78rem;
+  line-height: 1.4; background: #eef6ff; border-color: #bacde5; color: #12315f;
+}
+.saas-home .project-body h2 { margin: 0 0 12px; line-height: 1.2; }
+.saas-home .project-body .tag-list { margin-top: auto; padding-top: 16px; }
+.plc-case .evidence-context-cards { align-items: start; }
+.plc-case .inline-project-json pre { max-height: 420px; }
+:is(.plc-case, .datalogger-case) .case-section h2 { font-size: clamp(1.45rem, 3.2vw, 2.6rem); line-height: 1.18; overflow-wrap: normal; word-break: normal; }
+.saas-home .contact-shell h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.2; overflow-wrap: normal; word-break: normal; }
+.saas-home .page-main > .container > .card.section { padding: clamp(24px, 4vw, 46px); gap: 12px; }
+.saas-home .page-main > .container > .card.section > .btn { align-self: flex-start; max-width: 100%; }
+#certifications .credential-preview { aspect-ratio: auto; height: clamp(180px, 22vw, 240px); }
+#certifications .credential-body .credential-type { min-height: 3em; line-height: 1.5; }
+@media (min-width: 981px) {
+  .saas-home .page-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .onepage-home .cases { grid-auto-rows: 1fr; }
+  .onepage-home .case > .row { height: 100%; align-items: stretch !important; }
+  .onepage-home .case .row > :has(> .shot) { align-self: center; }
+  .onepage-home .case .row > .order-lg-2 { order: 0 !important; }
+  .onepage-home .case .row > .order-lg-1 { order: 1 !important; }
+  .onepage-home .case .copy { display: flex; flex-direction: column; height: 100%; }
+  .onepage-home .case .copy .more { margin-top: auto; padding-top: 16px; }
+  .onepage-home .case .cat { line-height: 1.4; }
+  .onepage-home .case h3 { line-height: 1.2; }
+}
+@media (max-width: 980px) {
+  .saas-home .case-layout .toc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 16px; }
+  .saas-home .case-layout .toc a { min-height: 44px; padding: 6px 0; }
+  .saas-home .case-layout .toc > .kicker { flex-basis: 100%; }
+}
+@media (max-width: 720px) {
+  .saas-home .contact-shell { padding: 14px; gap: 18px; }
+  .saas-home .contact-shell > .card { padding: 18px; }
+  .saas-home .contact-method { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .saas-home .contact-method span { text-align: left; overflow-wrap: anywhere; }
+  .saas-home .contact-shell h2 { font-size: clamp(1.3rem, 5vw, 1.7rem); }
+  .saas-home .page-hero { padding: 22px; }
+  .plc-case .case-section { padding: 20px; }
+  #certifications .credential-body .credential-type { min-height: 0; }
+}
+
+@media (max-width: 1199px) {
+  .plc-case .case-workflow { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .plc-case .case-workflow li { padding: 10px 14px; }
+  .plc-case .case-workflow .bi { display: inline-block; margin: 0 8px 0 0; }
+  .plc-case .case-workflow li::before { display: inline; margin-right: 8px; }
+  .plc-case .case-workflow li:not(:last-child)::after { content: '\2193'; top: auto; right: 48%; bottom: -22px; }
+}
+
+.saas-home .page-hero h1 .keep-together { white-space: nowrap; }
+
+.saas-home .page-main > .container > .card.section h1 {
+  font-size: clamp(1.75rem, 4.2vw, 3rem); line-height: 1.15; overflow-wrap: normal; word-break: normal;
+}

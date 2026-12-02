@@ -172,6 +172,28 @@ async function remediationChecks(send, evaluate) {
 
 
 // D26 exercises approved real assets only; excluded and superseded source URLs are never requested.
+async function layoutRepairs(send,evaluate) {
+ const issues=[],checks=[];
+ const visit=async(page,width,language)=>{await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+page});for(let i=0;i<100;i++){await sleep(40);if(await evaluate('Boolean(window.PortfolioI18n)'))break;}await evaluate(`document.querySelector('[data-language=${language}]').click();document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in-view'));document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([document.fonts.ready,...[...document.images].map(e=>e.decode().catch(()=>{}))])`);await sleep(1000);};
+ for(const page of ['index.html','projects.html','projects/smart-iot-datalogger.html','projects/industrial-plc-iot-integration.html','contact.html','notes.html','projects/smart-rice-machine.html','404.html']) for(const width of [320,768,1024,1280]) for(const language of ['en','ms']) {
+  await visit(page,width,language);
+  const m=await evaluate(`(()=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};const headings=[...document.querySelectorAll('main h1,.contact-shell h2')];const breaks=[];for(const h of headings){const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())for(const m of n.textContent.matchAll(/\\p{L}[\\p{L}-]{5,}/gu)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size>1)breaks.push(m[0]);}}return {width:innerWidth,doc:document.documentElement.scrollWidth,breaks,projectHeadings:[...document.querySelectorAll('.project-body h2')].map(rect),covers:[...document.querySelectorAll('#portfolio .shot,.project-card .project-media')].map(rect),broker:[...document.querySelectorAll('#broker-integration .evidence-context-card')].map(rect),code:document.querySelector('#broker-integration pre')?rect(document.querySelector('#broker-integration pre')):null};})()`);
+  if(m.doc>width)issues.push({page,width,language,defect:'page overflow',value:m.doc});
+  if(m.breaks.length)issues.push({page,width,language,defect:'split heading word',values:m.breaks});
+  if(page==='projects.html'&&width>=1024&&Math.abs(m.projectHeadings[0].y-m.projectHeadings[1].y)>1)issues.push({page,width,language,defect:'heading alignment'});
+  if(page.includes('industrial')&&width>=768&&m.broker[0].h>=m.broker[1].h-50)issues.push({page,width,language,defect:'stretched screenshot card'});
+  if(m.code&&m.code.h>430)issues.push({page,width,language,defect:'oversized code container',height:m.code.h});
+  checks.push({page,width,language,...m});
+ }
+ await visit('projects/industrial-plc-iot-integration.html',1280,'ms');
+ for(const width of [320,350,390,479,480,600,719,720,767,768,900,979,980,981,1024,1100,1200,1280,1440,1920]) {await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});await sleep(35);assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'live resize '+width);}
+ for(const width of [320,375,390,480,768,1024,1280,1440,1920]) for(const language of ['en','ms']) {
+  await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});await evaluate(`document.querySelector('[data-language=${language}]').click()`);await evaluate("window.portfolioEvidence.open('E02',document.querySelector('[data-evidence-id=E02] button'))");await evaluate("document.querySelector('[data-dialog-body] img').decode()");
+  const viewer=await evaluate("(()=>{const e=document.querySelector('[data-evidence-dialog]'),r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth,scroll:e.scrollWidth,client:e.clientWidth}})()");assert.ok(viewer.left>=0&&viewer.right<=width+1,'viewer width '+width);assert.ok(viewer.scroll<=viewer.client+1,'viewer overflow '+width);await evaluate("document.querySelector('[data-zoom-in]').click();document.querySelector('[data-zoom-reset]').click();window.portfolioEvidence.close()");
+ }
+ fs.writeFileSync(path.join(out,'layout-repair-results.json'),JSON.stringify({checks,issues},null,2));console.log(JSON.stringify({layoutRepairCombinations:checks.length,resizeWidths:20,issues}));assert.deepEqual(issues,[]);
+}
+
 async function approvedEvidenceChecks(send,evaluate) {
   const ids=['E01','E02','E03','E05','E06','E10','E11','E12'],images=ids.filter(id=>id!=='E11'),checks=[];
   for(const width of [375,768,1280])for(const language of ['en','ms']){
@@ -274,6 +296,7 @@ async function main() {
   const evaluate=async expression=>{ const value=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true}); if(value.exceptionDetails) throw Error(JSON.stringify(value.exceptionDetails)); return value.result.value; };
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Emulation.setFocusEmulationEnabled',{enabled:true});
 
+  if(process.env.PORTFOLIO_LAYOUT){await layoutRepairs(send,evaluate);await send('Browser.close');return;}
   if(process.env.PORTFOLIO_APPROVED_EVIDENCE){await approvedEvidenceChecks(send,evaluate);await send('Browser.close');return;}
   if(process.env.PORTFOLIO_REMEDIATION){await remediationChecks(send,evaluate);await send('Browser.close');return;}
   await approvedEvidenceChecks(send,evaluate);
@@ -285,7 +308,7 @@ async function main() {
       await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
       await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+page});
       for(let i=0;i<80;i++){await sleep(100);if(await evaluate('Boolean(window.PortfolioI18n)'))break;}
-      await evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([...document.images].map(e=>e.decode().catch(()=>{})));document.fonts.ready");
+      await evaluate("document.documentElement.style.scrollBehavior='auto';document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([document.fonts.ready,...[...document.images].map(e=>e.decode().catch(()=>{}))])");
       for(const language of ['en','ms']) {
         await evaluate("document.querySelectorAll('[data-language]')["+(language==='en'?0:1)+"].click();document.querySelectorAll('details').forEach(e=>e.open=true)");await sleep(300);
         const state=await evaluate("(()=>{const visible=e=>e.getBoundingClientRect().width&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('template');return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,missing:[...document.images].filter(e=>visible(e)&&!e.naturalWidth).map(e=>e.getAttribute('src')),outside:[...document.querySelectorAll('main *,nav a,nav button')].filter(e=>visible(e)&&!e.closest('.skip-link')&&!(e.closest('[data-local-scroll]')&&e.closest('[data-local-scroll]')!==e&&['auto','scroll'].includes(getComputedStyle(e.closest('[data-local-scroll]')).overflowX))&&e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.tagName+'.'+e.className),sections:document.querySelectorAll('.plc-article .case-section').length,evidence:document.querySelectorAll('[data-evidence-id]').length};})()");
@@ -388,7 +411,7 @@ async function main() {
     await evaluate("window.portfolioEvidence.open('E07',document.querySelector('[data-language=en]'))");
     assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open"),false);
     await evaluate("(()=>{const r=document.querySelector('[data-evidence-id=E01]');Object.assign(r.dataset,{publication:'cleared',asset:'/fixtures/approved.png',format:'png'});window.portfolioEvidence.refresh();})()");
-    await evaluate("document.querySelector('[data-evidence-id=E01] button').focus();document.querySelector('[data-evidence-id=E01] button').click()");await sleep(100);
+    await evaluate("document.querySelector('[data-evidence-id=E01] button').focus();document.querySelector('[data-evidence-id=E01] button').click();document.querySelector('[data-dialog-body] img').decode()");
     assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open&&document.querySelector('[data-dialog-body] img').naturalWidth===1"),true);
     await evaluate("document.querySelector('[data-zoom-in]').click()");assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').style.width"),'150%');
     await evaluate("document.querySelector('[data-zoom-out]').click();document.querySelector('[data-zoom-reset]').click()");assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').style.width"),'100%');
@@ -451,6 +474,7 @@ async function main() {
   fs.writeFileSync(path.join(out,'responsive-results.json'),JSON.stringify({results,failures,exceptions},null,2));
   console.log(JSON.stringify({combinations:results.length,failures,exceptions,report:out}));
   assert.deepEqual(failures,[]);assert.deepEqual(exceptions,[]);
+  await layoutRepairs(send,evaluate);
   await remediationChecks(send,evaluate);
   await send('Browser.close');
 }
