@@ -14,14 +14,17 @@ test('evidence publication fails closed for pending, missing, unknown and malfor
 });
 test('unique evidence collection and publication counts are independent',()=>{
   const rows=Array.from({length:18},(_,i)=>record({id:'E'+String(i+1).padStart(2,'0'),collection:[7,8,12,13,14,15,16,17].includes(i)?'missing':'collected'}));
-  assert.deepEqual(api().summarize(rows),{total:18,collected:10,missing:8,cleared:0,progress:'55.6'});
+  assert.deepEqual(api().summarize(rows),{total:18,collected:10,missing:8,cleared:0,excluded:0,progress:'55.6'});
 });
 test('canonical production inventory has eighteen records and no pending asset sources',()=>{
   const source=html();const tags=[...source.matchAll(/<(?:article|li)[^>]*data-evidence-record[^>]*>/g)].map(m=>m[0]);
   assert.equal(tags.length,18);assert.equal(new Set(tags.map(t=>t.match(/data-evidence-id="(E\d{2})"/)[1])).size,18);
   assert.equal(tags.filter(t=>t.includes('data-collection="collected"')).length,10);
-  assert.equal(tags.filter(t=>t.includes('data-publication="pending"')).length,18);
-  assert.doesNotMatch(source,/(?:href|src|data-asset|data-preview)="[^"\n]*e\d\d-[^"\n]+\.(?:png|jpe?g|pdf|json)/i);
+  assert.equal(tags.filter(t=>t.includes('data-publication="pending"')).length,8);
+  assert.equal(tags.filter(t=>t.includes('data-publication="cleared"')).length,8);
+  assert.equal(tags.filter(t=>t.includes('data-publication="excluded"')).length,2);
+  for(const tag of tags.filter(t=>!t.includes('data-publication="cleared"'))) assert.doesNotMatch(tag,/data-(?:asset|format)=/);
+  assert.doesNotMatch(source,/(?:href|src|data-asset)="[^"\n]*(?:e03-system-wiring|e04-sensor-datasheet|e07-register-mapping|e10-broker-communication|e11-broker-payload\.json|e12-realtime-dashboard)/i);
   assert.doesNotMatch(source,/data-register-reference="(?:E04|E07)"[\s\S]*?data-register-address/);
   assert.match(source,/data-evidence-context="architecture"/);assert.match(source,/id="documentation-status"/);
 });
@@ -71,4 +74,45 @@ test('F07 complete identity does not override publication validation',()=>{
   for(const extra of [{publication:'unknown'},{publication:'cleared'},{publication:'cleared',format:'exe',asset:'/fixtures/test.exe'},{publication:'cleared',format:'png',asset:'https://example.com/test.png'}]){
     const rows=completeInventory();Object.assign(rows[0],extra);assert.ok(api().validate(rows).length);
   }
+});
+
+
+test('D26 excluded records remain collected but never publish or enable register references',()=>{
+  const rows=completeInventory();rows.forEach((r,i)=>r.collection=[7,8,12,13,14,15,16,17].includes(i)?'missing':'collected');
+  for(const id of ['E04','E07']) Object.assign(rows.find(r=>r.id===id),{publication:'excluded'});
+  for(const r of rows.filter(r=>r.collection==='collected'&&r.publication!=='excluded')) Object.assign(r,{publication:'cleared',asset:'/fixtures/approved.png',format:'png'});
+  assert.deepEqual(api().validate(rows),[]);
+  assert.deepEqual(api().summarize(rows),{total:18,collected:10,missing:8,cleared:8,excluded:2,progress:'55.6'});
+  for(const r of rows.filter(r=>r.publication==='excluded')) {
+    assert.equal(api().canPublish(r),false);assert.equal(api().canReference(r),false);
+    assert.ok(api().validate(rows.map(x=>x===r?{...x,asset:'/fixtures/approved.pdf',format:'pdf'}:x)).length);
+    assert.ok(api().validate(rows.map(x=>x===r?{...x,referencePublication:'cleared'}:x)).length);
+  }
+});
+
+test('D26 explicit approved assets, captions and native fallbacks share the canonical inventory',()=>{
+  const source=html();const rows=[...source.matchAll(/<article\b([^>]*data-evidence-record[^>]*)>([\s\S]*?)<\/article>/g)];
+  const expected={E01:'e01-modbus-sensor.jpg',E02:'e02-plc-hardware.jpg',E03:'public/e03-rs485-modbus-rtu-reference.png',E05:'e05-modscan-reading.png',E06:'e06-modpoll-reading.png',E10:'public/e10-mqtt-broker-sanitized.png',E11:'public/e11-broker-payload-sanitized.json',E12:'public/e12-dashboard-sanitized.png'};
+  assert.equal(rows.length,10);
+  for(const [id,file] of Object.entries(expected)) {
+    const row=rows.find(r=>r[1].includes('data-evidence-id="'+id+'"')); const asset='/assets/evidence/industrial-plc-iot-integration/'+file;
+    assert.ok(row[1].includes('data-publication="cleared"'));assert.ok(row[1].includes('data-asset="'+asset+'"'));
+    assert.ok(row[2].includes('data-evidence-caption'));assert.ok(row[2].includes('data-evidence-fallback'));
+    assert.ok(row[2].includes('href="'+asset+'"'));assert.match(row[2],/download/);
+    assert.ok(fs.existsSync(path.join(__dirname,'..',asset)));
+    if(id!=='E11')assert.match(row[2],/<img[^>]*data-i18n-alt=/);
+  }
+  for(const id of ['E04','E07']) {
+    const row=rows.find(r=>r[1].includes('data-evidence-id="'+id+'"'));
+    assert.match(row[1],/hidden/);assert.match(row[1],/data-publication="excluded"/);assert.doesNotMatch(row[2],/<(?:img|a|iframe)\b/);
+  }
+});
+
+test('D26 public derivative directory contains only four approved assets and sanitized JSON',()=>{
+  const folder=path.join(__dirname,'../assets/evidence/industrial-plc-iot-integration/public');
+  assert.deepEqual(fs.readdirSync(folder).sort(),['e03-rs485-modbus-rtu-reference.png','e10-mqtt-broker-sanitized.png','e11-broker-payload-sanitized.json','e12-dashboard-sanitized.png']);
+  const data=JSON.parse(fs.readFileSync(path.join(folder,'e11-broker-payload-sanitized.json'),'utf8'));
+  assert.equal(Object.keys(data).length,13);assert.equal(Object.values(data).filter(v=>v===null).length,5);
+  for(const key of ['deliveryId','deliveryDeviceId','outputBootId','outputRevision','outputUptimeMs','DOEnabled01','DOVal01','DOEnabled02','DOVal02'])assert.ok(!(key in data));
+  for(let i=1;i<=4;i++)assert.equal(data['mdVal0'+i],null);
 });

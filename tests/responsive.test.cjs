@@ -8,6 +8,8 @@ const root = path.resolve(__dirname,'..');
 const out = path.join(process.env.TEMP || require('node:os').tmpdir(), 'portfolio-responsive-' + Date.now());
 fs.mkdirSync(out, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const approvedEvidencePaths = new Set(['e01-modbus-sensor.jpg','e02-plc-hardware.jpg','public/e03-rs485-modbus-rtu-reference.png','e05-modscan-reading.png','e06-modpoll-reading.png','public/e10-mqtt-broker-sanitized.png','public/e11-broker-payload-sanitized.json','public/e12-dashboard-sanitized.png'].map(file=>'/assets/evidence/industrial-plc-iot-integration/'+file));
+
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(req.url.split('?')[0]);
   // Harmless fixtures exist only in this local test server, never in public assets.
@@ -110,7 +112,7 @@ async function remediationChecks(send, evaluate) {
     assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/fixtures/approved.png')).length"),beforeRequests);
     await open('E01');await evaluate("document.querySelector('[data-zoom-in]').focus();window.beforeFocus=document.activeElement;window.beforeImage=document.querySelector('[data-dialog-body] img');document.querySelector('[data-language=ms]').click()");
     assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open&&beforeFocus===document.activeElement&&beforeImage===document.querySelector('[data-dialog-body] img')&&beforeImage.alt===fixtureImage.alt"),true);
-    assert.equal(await evaluate("document.querySelector('[data-evidence-id=E02] img')===null"),true);await close();
+    assert.equal(await evaluate("document.querySelector('[data-evidence-id=E04] img')===null"),true);await close();
   });
   await run('F06',async()=>{
     await industrial();
@@ -123,7 +125,7 @@ async function remediationChecks(send, evaluate) {
     await add('E07');await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='unknown'");assert.equal(await evaluate('window.portfolioEvidence.refresh()'),false);
     assert.equal(await evaluate("[...document.querySelectorAll('[data-reference-content]')].every(e=>!e.children.length)"),true,'invalid inventory must remove reference controls');
     await evaluate('window.transitions=0;choice.click()');await sleep(20);assert.equal(await evaluate('window.transitions'),0,'detached controls must be inert');
-    await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='pending'");assert.equal(await evaluate('window.portfolioEvidence.refresh()'),true);await add('E04');
+    await evaluate("document.querySelector('[data-evidence-id=E01]').dataset.publication='cleared'");assert.equal(await evaluate('window.portfolioEvidence.refresh()'),true);await add('E04');
     await evaluate("document.querySelector('[data-reference-family=E04] [data-register-choice=b]').click()");assert.equal(await evaluate("document.querySelector('[data-reference-family=E04] [data-register-detail=a]').hidden"),true);
     await add('E07');await evaluate("document.querySelector('[data-evidence-id=E04]').dataset.referencePublication='pending';window.portfolioEvidence.refresh()");
     assert.equal(await evaluate("document.querySelector('[data-reference-family=E04] [data-reference-content]').children.length===0&&document.querySelector('[data-reference-family=E07] [data-reference-content]').children.length>0"),true,'families require separate clearance');
@@ -145,7 +147,7 @@ async function remediationChecks(send, evaluate) {
       "document.querySelector('[data-evidence-id=E18]').dataset.evidenceId='invalid'",
       "document.querySelector('[data-evidence-id=E18]').after(document.querySelector('[data-evidence-id=E18]').cloneNode(true))",
       "document.querySelector('[data-evidence-id=E02]').dataset.publication='unknown'",
-      "document.querySelector('[data-evidence-id=E02]').dataset.publication='cleared'",
+      "(()=>{const r=document.querySelector('[data-evidence-id=E02]');r.dataset.publication='cleared';delete r.dataset.asset;delete r.dataset.format;})()",
       "Object.assign(document.querySelector('[data-evidence-id=E02]').dataset,{publication:'cleared',asset:'/fixtures/test.exe',format:'exe'})",
       "Object.assign(document.querySelector('[data-evidence-id=E02]').dataset,{publication:'cleared',asset:'https://example.com/test.png',format:'png'})"
     ];
@@ -168,6 +170,65 @@ async function remediationChecks(send, evaluate) {
   assert.deepEqual(evidenceRequests,[],'focused checks must not request original evidence');
 }
 
+
+// D26 exercises approved real assets only; excluded and superseded source URLs are never requested.
+async function approvedEvidenceChecks(send,evaluate) {
+  const ids=['E01','E02','E03','E05','E06','E10','E11','E12'],images=ids.filter(id=>id!=='E11'),checks=[];
+  for(const width of [375,768,1280])for(const language of ['en','ms']){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
+    await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});
+    for(let i=0;i<80;i++){await sleep(75);if(await evaluate('Boolean(window.portfolioEvidence)'))break;}
+    await evaluate(`document.querySelector('[data-language=${language}]').click();document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([...document.images].map(e=>e.decode()))`);
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('.evidence-gallery [data-evidence-record]')].map(e=>e.dataset.evidenceId)"),ids);
+    assert.equal(await evaluate("document.querySelectorAll('[data-evidence-view]').length"),8);
+    assert.equal(await evaluate("document.querySelector('#overview').contains(document.querySelector('#contribution'))"),true);
+    assert.equal(await evaluate("document.querySelector('#documentation-status').getClientRects().length"),0);
+    assert.equal(await evaluate("document.querySelector('[data-register-table]').getClientRects().length"),0);
+    assert.equal(await evaluate("document.querySelector('[data-protocol-reference]').open"),false);
+    assert.equal(await evaluate("[...document.querySelectorAll('.evidence-id,[data-evidence-publication],.case-evidence-badges')].every(e=>!e.getClientRects().length)"),true);
+
+    assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img').length"),14);
+    assert.deepEqual(await evaluate("['total','collected','missing','cleared','excluded','progress'].map(k=>document.querySelector('[data-evidence-count='+k+']').textContent)"),['18','10','8','8','2','55.6%']);
+    for(const id of ids){
+      const state=await evaluate(`(()=>{const r=document.querySelector('[data-evidence-id=${id}]'),c=document.querySelector('[data-evidence-view=${id}]');return {context:c.closest('[data-evidence-context]').dataset.evidenceContext,expected:r.dataset.context,caption:c.querySelector('[data-evidence-caption]').textContent===r.querySelector('[data-evidence-caption]').textContent,action:!!c.querySelector('button'),links:[...c.querySelectorAll('a[href^="/assets/"]')].every(a=>a.getAttribute('href')===r.dataset.asset)};})()`);
+      assert.equal(state.context,state.expected);assert.equal(state.caption,true);assert.equal(state.action,true);assert.equal(state.links,true);
+    }
+    for(const id of images){
+      await evaluate(`window.approvedTrigger=document.querySelector('[data-evidence-view=${id}] button');approvedTrigger.focus({preventScroll:true});approvedTrigger.click()`);
+      await evaluate("document.querySelector('[data-dialog-body] img').decode()");
+      assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open&&document.querySelector('[data-dialog-body] img').naturalWidth>1"),true);
+      assert.equal(await evaluate(`document.querySelector('[data-dialog-caption]').textContent===document.querySelector('[data-evidence-id=${id}] [data-evidence-caption]').textContent`),true);
+      await evaluate("document.querySelector('[data-zoom-in]').click()");assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').style.width"),'150%');
+      await evaluate("document.querySelector('[data-zoom-reset]').click()");assert.equal(await evaluate("document.querySelector('[data-dialog-body] img').style.width"),'100%');
+      await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await sleep(15);
+      assert.equal(await evaluate("!document.querySelector('[data-evidence-dialog]').open&&document.activeElement===approvedTrigger"),true);
+    }
+    await evaluate("document.querySelector('[data-evidence-view=E11] button').click()");
+    for(let i=0;i<80;i++){await sleep(25);if(await evaluate("!document.querySelector('[data-copy-json]').hidden"))break;}
+    assert.equal(await evaluate("document.querySelectorAll('[data-dialog-body] .json-key').length"),13);
+    assert.equal(await evaluate("Object.values(JSON.parse(document.querySelector('[data-dialog-body] pre').textContent)).filter(v=>v===null).length"),5);
+    await evaluate("window.approvedCopy='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.approvedCopy=v}}});document.querySelector('[data-copy-json]').click()");await sleep(20);
+    assert.equal(await evaluate("approvedCopy===document.querySelector('[data-dialog-body] pre').textContent&&document.querySelector('[data-viewer-status]').dataset.message==='copied'"),true);
+    await evaluate("window.approvedImage=document.querySelector('[data-evidence-id=E01] img');window.approvedFocus=document.querySelector('[data-copy-json]');approvedFocus.focus();window.approvedRequests=performance.getEntriesByType('resource').filter(e=>e.name.includes('/assets/evidence/industrial-plc-iot-integration/')).length");
+    const other=language==='en'?'ms':'en';await evaluate(`document.querySelector('[data-language=${other}]').click()`);
+    assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open&&document.activeElement===approvedFocus&&document.querySelector('[data-evidence-id=E01] img')===approvedImage"),true);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-evidence-view]')].every(c=>c.querySelector('[data-evidence-caption]').textContent===document.querySelector('[data-evidence-id='+c.dataset.evidenceView+'] [data-evidence-caption]').textContent)"),true);
+    await sleep(80);assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.includes('/assets/evidence/industrial-plc-iot-integration/')).length"),await evaluate('approvedRequests'));
+    await evaluate(`document.querySelector('[data-language=${language}]').click();document.querySelector('[data-viewer-close]').click()`);
+    for(const id of ['E04','E07','E08']){
+      await evaluate(`window.portfolioEvidence.open('${id}',document.querySelector('[data-language=en]'))`);
+      assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open"),false);
+      assert.equal(await evaluate(`document.querySelectorAll('[data-evidence-id=${id}] a,[data-evidence-id=${id}] img,[data-evidence-id=${id}] iframe,[data-reference-family=${id}] [data-register-choice]').length`),0);
+    }
+    assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:await evaluate("(()=>{const r=document.querySelector('#evidence-gallery').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})()")});
+    fs.writeFileSync(path.join(out,`approved-gallery-${width}-${language}.png`),Buffer.from(shot.data,'base64'));
+    checks.push({width,language,images:7,json:true,contextual:8,gallery:8,excludedBlocked:true});
+  }
+  assert.deepEqual(evidenceRequests,[],'only eight approved artifact URLs may be requested');
+  console.log(JSON.stringify({approvedEvidenceChecks:checks}));
+}
+
 async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   browser = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new','--disable-gpu','--in-process-gpu','--disable-background-networking','--disable-component-update','--disable-sync','--remote-debugging-port=19389',`--user-data-dir=${path.join(out,'profile')}`,'--no-first-run','--no-default-browser-check','about:blank'], { windowsHide: true, stdio: 'ignore' });
@@ -179,7 +240,7 @@ async function main() {
   ws.onmessage = event => {
     const message=JSON.parse(event.data);if(message.method==='Runtime.consoleAPICalled'&&message.params.type==='error')exceptions.push(JSON.stringify(message.params.args.map(a=>a.value||a.description)));
     if(message.method==='Network.requestWillBeSent'&&message.params.request.url.includes('/fixtures/'))fixtureRequests.push(message.params.request.url);
-    if(message.method==='Network.requestWillBeSent'&&message.params.request.url.includes('/assets/evidence/industrial-plc-iot-integration/'))evidenceRequests.push(message.params.request.url);
+    if(message.method==='Network.requestWillBeSent'&&message.params.request.url.includes('/assets/evidence/industrial-plc-iot-integration/')&&!approvedEvidencePaths.has(new URL(message.params.request.url).pathname))evidenceRequests.push(message.params.request.url);
     if (message.method==='Runtime.exceptionThrown') exceptions.push(message.params.exceptionDetails.text);
     const operation=pending.get(message.id);
     if (operation) { clearTimeout(operation.timer); pending.delete(message.id); message.error ? operation.reject(message.error) : operation.resolve(message.result); }
@@ -189,7 +250,9 @@ async function main() {
   const evaluate=async expression=>{ const value=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true}); if(value.exceptionDetails) throw Error(JSON.stringify(value.exceptionDetails)); return value.result.value; };
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Emulation.setFocusEmulationEnabled',{enabled:true});
 
+  if(process.env.PORTFOLIO_APPROVED_EVIDENCE){await approvedEvidenceChecks(send,evaluate);await send('Browser.close');return;}
   if(process.env.PORTFOLIO_REMEDIATION){await remediationChecks(send,evaluate);await send('Browser.close');return;}
+  await approvedEvidenceChecks(send,evaluate);
   const failures=[];
   const pages=['index.html','projects.html','projects/smart-iot-datalogger.html','projects/industrial-plc-iot-integration.html','contact.html','notes.html','projects/smart-rice-machine.html','404.html'];
   const widths=process.env.PORTFOLIO_FOCUSED ? [375,768] : [375,768,1280];
@@ -202,6 +265,20 @@ async function main() {
       for(const language of ['en','ms']) {
         await evaluate("document.querySelectorAll('[data-language]')["+(language==='en'?0:1)+"].click();document.querySelectorAll('details').forEach(e=>e.open=true)");await sleep(300);
         const state=await evaluate("(()=>{const visible=e=>e.getBoundingClientRect().width&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('template');return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,missing:[...document.images].filter(e=>visible(e)&&!e.naturalWidth).map(e=>e.getAttribute('src')),outside:[...document.querySelectorAll('main *,nav a,nav button')].filter(e=>visible(e)&&!e.closest('.skip-link')&&!(e.closest('[data-local-scroll]')&&e.closest('[data-local-scroll]')!==e&&['auto','scroll'].includes(getComputedStyle(e.closest('[data-local-scroll]')).overflowX))&&e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.tagName+'.'+e.className),sections:document.querySelectorAll('.plc-article .case-section').length,evidence:document.querySelectorAll('[data-evidence-id]').length};})()");
+        const publicText=await evaluate("document.querySelector('main').innerText");
+        assert.doesNotMatch(publicText,/\b[EC]\d{2}\b|Publication cleared|Publication pending|Collection progress|Artifacts collected|Pending collection|Documentation pending collection|Excluded from public presentation|Owner-confirmed|Date: Not Verified|Existing Note|Kemajuan pengumpulan|Menunggu pengumpulan|Penerbitan diluluskan|Dikecualikan daripada paparan awam|Tarikh: Belum Disahkan/i,page+' '+language+' public administrative text');
+        if(page==='index.html'){
+          assert.equal(await evaluate("[...document.querySelectorAll('.certificate-record-id,[data-date-verification=unverified]')].every(e=>!e.getClientRects().length)"),true);
+          assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-featured-source]')].map(e=>e.dataset.featuredSource)"),['C19','C01','C03']);
+          assert.equal(await evaluate("document.querySelectorAll('[data-certificate-id]').length"),20);
+          assert.deepEqual(await evaluate("[...document.querySelectorAll('main > section')].filter(e=>['portfolio','about','skills','certifications','contact'].includes(e.id)).map(e=>e.id)"),['portfolio','about','skills','certifications','contact']);
+        }
+        if(page==='index.html'||page==='contact.html'){
+          const drafts=await evaluate("[...document.querySelectorAll('a[href^=\"mailto:\"],a[href^=\"https://wa.me/\"]')].map(e=>e.href).filter(h=>new URL(h).searchParams.size)");
+          for(const href of drafts){const text=[...new URL(href).searchParams.values()].join(' ');assert.match(text,language==='en'?/engineering opportunit|technical role|professional discussion/i:/peluang kerjaya|jawatan teknikal|perbincangan profesional/i);assert.doesNotMatch(text,/deliverables|timeline|project objective|required engineering services|hasil serahan|garis masa|objektif projek/i);}
+        }
+        const brokenHeadingWords=await evaluate("(()=>{const broken=[];for(const h of document.querySelectorAll('main h1')){const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){for(const m of n.textContent.matchAll(/\\S+/g)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size>1)broken.push(m[0]);}}}return broken;})()");
+        assert.deepEqual(brokenHeadingWords,[],page+' '+width+' '+language+' heading word breaks');
         results.push({page,width,language,...state});
         if(state.documentWidth>width||state.outside.length||state.missing.length||state.lang!==language)failures.push({page,width,language,...state});
         if(page.includes('industrial')){
@@ -211,8 +288,8 @@ async function main() {
           assert.equal(initial.enhanced,true);assert.ok(initial.width<=width);
           console.log(JSON.stringify({industrialDefault:{width,language,...initial}}));
           assert.equal(await evaluate("document.querySelectorAll('[data-evidence-record]').length"),18);
-          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-view]').length"),10);
-          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img,[data-evidence-generated] iframe').length"),0);
+          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-view]').length"),8);
+          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img,[data-evidence-generated] iframe').length"),14);
           for(const id of ['overview','architecture','register-mapping','plc-integration']) {
             const clip=await evaluate("(()=>{const r=document.querySelector('#"+id+"').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:Math.min(r.height,1900),scale:1}})()");
             const shot=await send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});fs.writeFileSync(path.join(out,id+'-'+width+'-'+language+'.png'),Buffer.from(shot.data,'base64'));
@@ -222,6 +299,7 @@ async function main() {
             const check=await evaluate("(()=>{const button=document.querySelector('[data-case-node=\""+component+"\"]');button.focus({preventScroll:true});button.click();return {pressed:button.getAttribute('aria-pressed'),panel:document.querySelector('[data-node-panel=\""+component+"\"]').hidden,visibleNodes:[...document.querySelectorAll('[data-case-node]')].filter(e=>!e.hidden).length,panels:[...document.querySelectorAll('[data-node-panel]')].filter(e=>!e.hidden).length,focus:document.activeElement===button,outline:getComputedStyle(button).outlineStyle};})()");
             assert.equal(check.pressed,'true');assert.equal(check.panel,false);assert.equal(check.visibleNodes,7);assert.equal(check.panels,1);assert.equal(check.focus,true);
           }
+          await evaluate("document.querySelector('[data-protocol-reference]').open=true");
           for(const [variant,fields] of Object.entries({ascii:['start','address','function','data','lrc','end'],rtu:['address','function','data','crc'],tcp:['transaction','protocol','length','unit','function','data']})) {
             await evaluate("document.querySelector('[name=modbus-reference][value="+variant+"]').click()");
             for(const field of fields) {
@@ -255,8 +333,20 @@ async function main() {
 
   await send('Emulation.setDeviceMetricsOverride',{width:375,height:1000,deviceScaleFactor:1,mobile:false});
   await send('Emulation.setScriptExecutionDisabled',{value:true});await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});await sleep(700);
+  assert.equal(await evaluate("document.querySelector('[data-protocol-reference]').open"),false);
+  await evaluate("document.querySelector('[data-protocol-reference]').open=true");
   const fallback=await evaluate("({lang:document.documentElement.lang,enhanced:document.querySelector('[data-industrial-case]').classList.contains('case-enhanced'),frames:[...document.querySelectorAll('[data-frame]')].filter(e=>e.getBoundingClientRect().height).length,nodes:[...document.querySelectorAll('[data-node-panel]')].filter(e=>e.getBoundingClientRect().height).length,fields:[...document.querySelectorAll('[data-field-panel]')].filter(e=>e.getBoundingClientRect().height).length,evidence:document.querySelectorAll('[data-evidence-id]').length,width:document.documentElement.scrollWidth})");
+  assert.equal(await evaluate("document.querySelectorAll('[data-evidence-fallback] img').length"),7);
+  assert.equal(await evaluate("document.querySelectorAll('[data-evidence-fallback] a[download]').length"),8);
+  assert.equal(await evaluate("document.querySelectorAll('[data-excluded-evidence] a,[data-excluded-evidence] img').length"),0);
   assert.equal(fallback.lang,'en');assert.equal(fallback.enhanced,false);assert.equal(fallback.frames,3);assert.equal(fallback.nodes,7);assert.equal(fallback.fields,16);assert.equal(fallback.evidence,18);assert.ok(fallback.width<=375);
+  assert.doesNotMatch(await evaluate("document.querySelector('main').innerText"),/\bE\d{2}\b|Collection progress|Pending collection|Publication cleared/);
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/index.html'});await sleep(400);
+  await evaluate("document.querySelectorAll('#certificate-inventory details').forEach(e=>e.open=true)");
+  assert.equal(await evaluate("document.querySelectorAll('[data-certificate-id]').length"),20);
+  assert.equal(await evaluate("document.querySelectorAll('[data-cert-view]').length"),20);
+  assert.equal(await evaluate("[...document.querySelectorAll('.certificate-record-id,[data-date-verification=unverified]')].every(e=>!e.getClientRects().length)"),true);
+  assert.equal(await evaluate('document.documentElement.lang'),'en');
   await send('Emulation.setScriptExecutionDisabled',{value:false});await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});await sleep(500);
   const motion=await evaluate("({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,transition:getComputedStyle(document.querySelector('[data-case-node]')).transitionDuration,animation:getComputedStyle(document.querySelector('[data-case-field]')).animationName})");
@@ -270,7 +360,7 @@ async function main() {
     await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});await sleep(450);
     await evaluate("document.querySelector('[data-language="+language+"]').click()");
     assert.equal(await evaluate("window.portfolioEvidence!==null"),true);
-    await evaluate("window.portfolioEvidence.open('E02',document.querySelector('[data-language=en]'))");
+    await evaluate("window.portfolioEvidence.open('E07',document.querySelector('[data-language=en]'))");
     assert.equal(await evaluate("document.querySelector('[data-evidence-dialog]').open"),false);
     await evaluate("(()=>{const r=document.querySelector('[data-evidence-id=E01]');Object.assign(r.dataset,{publication:'cleared',asset:'/fixtures/approved.png',format:'png'});window.portfolioEvidence.refresh();})()");
     await evaluate("document.querySelector('[data-evidence-id=E01] button').focus();document.querySelector('[data-evidence-id=E01] button').click()");await sleep(100);

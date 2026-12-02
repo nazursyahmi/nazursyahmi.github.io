@@ -49,3 +49,7 @@ A featured record needs `data-preview`, `data-preview-width`, and `data-preview-
 Run `node --test tests/*.test.cjs`, JavaScript syntax checks, and `git diff --check`. Tests cover unique records, approved selection/counts, invalid configuration, formats, references, matching actions, and translation keys. Review both languages, keyboard navigation, native viewing/downloading, and 375px/768px/1280px layouts before release. Report unavailable checks as Not Verified.
 
 No framework, dependency installation, build step, directory discovery, or custom document viewer is required.
+
+## D27 public presentation
+
+Stable C-IDs remain in inventory attributes; the visible ID spans are hidden. Unverified date rows retain `data-cert-date`, their unknown-date translation key and `data-date-verification="unverified"`, but are hidden from public presentation. Show a date only when verified; do not replace unknown dates with estimates. Keep all twenty credentials, classifications, category counts, featured order and view/download paths unchanged. Hidden metadata remains inspectable and is not private.

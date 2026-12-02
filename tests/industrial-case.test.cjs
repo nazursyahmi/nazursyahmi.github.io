@@ -51,7 +51,8 @@ test('native fallback and seven component panels exist before enhancement', () =
   assert.match(html, /data-protocol-controls hidden/);
   assert.match(html, /<table[^>]*data-register-table/);
   assert.match(html, /No approved register mapping rows available/);
-  assert.doesNotMatch(html, /(?:href|src)="[^"\n]*\/e\d\d-/);
+  assert.doesNotMatch(html, /(?:href|src|data-asset)="[^"\n]*(?:e03-system-wiring|e04-sensor-datasheet|e07-register-mapping|e10-broker-communication|e11-broker-payload\.json|e12-realtime-dashboard)/);
+  assert.equal([...html.matchAll(/data-evidence-fallback/g)].length,8);
   assert.ok(html.indexOf('src="../assets/js/industrial-case.js"') < html.indexOf('src="../assets/js/i18n.js"'));
   const sections = [...html.matchAll(/<section[^>]*class="card case-section"[\s\S]*?<\/section>/g)];
   assert.equal(sections.length, 11);

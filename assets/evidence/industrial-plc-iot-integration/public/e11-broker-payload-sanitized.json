@@ -1,0 +1,15 @@
+{
+  "deviceRole": null,
+  "mdtagName01": "Flow",
+  "mdengUnit01": "L/min",
+  "mdVal01": null,
+  "mdtagName02": "Water Temperature",
+  "mdengUnit02": "C",
+  "mdVal02": null,
+  "mdtagName03": "Accumulated Flow Volume",
+  "mdengUnit03": "NA",
+  "mdVal03": null,
+  "mdtagName04": "Pressure",
+  "mdengUnit04": "MPa",
+  "mdVal04": null
+}

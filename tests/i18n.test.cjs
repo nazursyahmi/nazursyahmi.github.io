@@ -77,11 +77,13 @@ test('English default, editable BM contact templates, and exact English restorat
   const wa = new URL(p.links[0].href);
   assert.equal(wa.hostname, 'wa.me');
   assert.equal(wa.pathname, '/60149466234');
-  assert.match(wa.searchParams.get('text'), /projek/);
+  assert.match(wa.searchParams.get('text'), /peluang kerjaya kejuruteraan/);
+  assert.doesNotMatch(wa.searchParams.get('text'), /objektif|hasil serahan|garis masa/i);
   const email = new URL(p.links[1].href);
   assert.equal(email.pathname, 'nazur.syahmi@gmail.com');
-  assert.match(email.searchParams.get('subject'), /Projek/);
-  assert.match(email.searchParams.get('body'), /Objektif projek:/);
+  assert.match(email.searchParams.get('subject'), /Peluang Kerjaya Kejuruteraan/);
+  assert.match(email.searchParams.get('body'), /peluang kerjaya kejuruteraan atau jawatan teknikal/);
+  assert.doesNotMatch(email.searchParams.get('body'), /hasil serahan|garis masa|objektif projek/i);
   assert.equal(p.links[2].href, p.urls[2], 'bare mailto remains direct');
   p.toggle.attrs['aria-expanded'] = 'true';
   p.api.updateNavigationLabel();

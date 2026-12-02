@@ -4,9 +4,9 @@ Static portfolio for Ts Muhammad Nazur Syahmi at https://nazursyahmi.github.io.
 
 ## Structure
 
-- `index.html`: introduction, services, engineering evidence, credentials, and contact links.
+- `index.html`: professional identity, selected projects, CV-backed experience, capabilities/tools, credentials, and recruitment contact.
 - `projects.html` and `projects/`: project listing, two engineering case studies, and a retained retirement notice.
-- `contact.html`: editable WhatsApp and email inquiry templates; no backend.
+- `contact.html`: editable WhatsApp and email recruitment templates; no backend.
 - `notes.html`: completed note and inert `<template>` elements preserving unfinished drafts.
 - `assets/css/site.css` and `assets/js/site.js`: shared styling and navigation/reveal behavior.
 - `doc/`: public résumé and certificate documents. See `doc/certifications/README.md` for privacy rules.
@@ -30,7 +30,7 @@ The site uses Bootstrap 5.3.3 CSS, Bootstrap Icons pinned to 1.11.3, and Google 
 
 ## Industrial integration evidence
 
-`projects/industrial-plc-iot-integration.html` documents the completed industrial integration. Supporting portfolio documentation remains pending. The canonical 18-ID evidence inventory, contextual metadata views, gallery and compact documentation status follow the maintenance guide in `assets/evidence/industrial-plc-iot-integration/README.md`. All ten collected artifacts initially remain publication-pending; no original media or payload is loaded by the interface. Conditional presentation does not protect existing direct URLs or historical Git exposure.
+`projects/industrial-plc-iot-integration.html` documents the completed industrial integration. Supporting portfolio documentation remains pending. The canonical 18-ID evidence inventory, contextual metadata views, gallery and compact documentation status follow the maintenance guide in `assets/evidence/industrial-plc-iot-integration/README.md`. Under D24-D26, eight artifacts are approved for presentation: four unchanged product/software references and four public derivatives. E04/E07 remain collected but excluded; eight other IDs remain uncollected. Only approved assets are loaded by the interface. Conditional presentation does not protect existing direct URLs or historical Git exposure.
 
 `projects/smart-rice-machine.html` remains a bilingual retirement notice for existing links. It has `noindex,follow`, a self-referencing canonical URL, and no sitemap entry. It links to the separate industrial integration project without automatically redirecting.
 
@@ -68,3 +68,9 @@ Historical migration mapping (filenames and contents preserved):
 | `assets/images/certifications/` | `assets/evidence/certifications/` |
 
 These previous paths document the migration, not active asset locations. Existing external links to old asset URLs may stop working after publication; no duplicate assets or compatibility redirects are provided. Moving folders provides no privacy protection and does not resolve direct-access or historical Git exposure.
+
+## D27 hiring-focused presentation
+
+The homepage follows identity, projects, professional experience, capabilities/tools, credentials and contact. Employment summaries use the linked CV's role titles and responsibilities; no exact experience duration or assumption of current employment is added. Legacy section IDs remain as anchors after consolidation. Notes is linked from secondary footers.
+
+The industrial case study retains its eleven section anchors, eight approved artifacts, canonical eighteen-record inventory and publication gates. Collection statistics, pending lists, IDs and clearance labels remain internal presentation metadata. Hiding them does not restrict source, direct-file or historical access; F01/F08 remain separate deferred work. The educational Modbus reference is a native disclosure; the general mapping workflow remains visible. All original assets and the CV are preserved.

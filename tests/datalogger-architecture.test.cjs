@@ -52,7 +52,9 @@ test('evidence guide maps every placeholder without publishing unreviewed files'
     assert.match(guide, new RegExp(`e${String(n).padStart(2, '0')}-`));
     assert.match(page, new RegExp(`data-evidence-id="${id}"`));
   }
-  assert.match(guide, /Collected; publication pending/);
+  assert.match(guide, /D26/);
+  assert.match(guide, /8 approved/);
+  assert.match(guide, /2 excluded/);
   assert.match(guide, /e03-system-wiring\.jpeg/);
-  assert.doesNotMatch(page, /href="[^"\n]*\/e\d\d-|src="[^"\n]*\/e\d\d-/);
+  assert.doesNotMatch(page, /(?:href|src|data-asset)="[^"\n]*(?:e04-sensor-datasheet|e07-register-mapping|e10-broker-communication|e11-broker-payload\.json|e12-realtime-dashboard)/);
 });
