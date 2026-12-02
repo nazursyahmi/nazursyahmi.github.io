@@ -12,3 +12,8 @@ test('R17 native JSON fallback preserves the approved original properties, value
  assert.deepEqual(JSON.parse(value),JSON.parse(read('assets/evidence/industrial-plc-iot-integration/e11-broker-payload.json')));
  assert.match(h,/data-inline-copy/);assert.doesNotMatch(h,/Confidential readings and identifiers are redacted|only the sanitized screenshot/);
 });
+
+test('JSON native fallback belongs to E11 and dashboard replaces the section placeholder',()=>{
+ const h=read('projects/industrial-plc-iot-integration.html'),broker=h.match(/<section[^>]*id="broker-integration"[\s\S]*?<\/section>/)[0],gallery=h.match(/<article id="evidence-e11"[\s\S]*?<\/article>/)[0],dashboard=h.match(/<section[^>]*id="dashboard"[\s\S]*?<\/section>/)[0];
+ assert.doesNotMatch(broker,/data-inline-json/);assert.match(gallery,/data-inline-json-code/);assert.doesNotMatch(dashboard,/case-pending-preview/);assert.equal((dashboard.match(/data-evidence-context="dashboard"/g)||[]).length,1);assert.match(dashboard,/<img[^>]*e12-realtime-dashboard\.png/);assert.ok(dashboard.indexOf('data-evidence-context="dashboard"')<dashboard.indexOf('<details'));
+});

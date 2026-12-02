@@ -71,8 +71,10 @@
     }
     function mediaActions(record) {
       const actions = doc.createElement('div'); actions.dataset.evidenceGenerated = ''; actions.className = 'evidence-actions';
-      actions.append(button('preview', event => open(record, event.currentTarget))); links(record, actions);
-      if (['png', 'jpg', 'jpeg', 'webp'].includes(record.format)) { const image = doc.createElement('img'); image.src = record.asset; image.alt = name(record); image.loading = 'lazy'; image.className = 'evidence-thumbnail'; image.dataset.evidenceThumbnail = record.id; actions.prepend(image); }
+      if (record.id === 'E11' && record.format === 'json') actions.append(inlineJSON(record));
+      else actions.append(button('preview', event => open(record, event.currentTarget)));
+      links(record, actions);
+      if (['png', 'jpg', 'jpeg', 'webp'].includes(record.format)) { const image = doc.createElement('img'); image.src = record.asset; image.alt = name(record); image.loading = 'lazy'; image.className = 'evidence-thumbnail'; image.dataset.evidenceThumbnail = record.id; if (record.id === 'E12') { const select = button('preview', event => open(record, event.currentTarget)); select.dataset.dashboardImage = ''; select.replaceChildren(image); delete select.dataset.viewerLabel; select.setAttribute('aria-label', name(record)); actions.prepend(select); } else actions.prepend(image); }
       return actions;
     }
     function cleanup() { request++; copyOperation++; body.replaceChildren(); active = null; jsonText = ''; if (trigger?.isConnected) trigger.focus({ preventScroll: true }); }
@@ -127,35 +129,38 @@
       const caption = doc.createElement('p'); caption.dataset.dialogCaption = ''; caption.className = 'case-hint'; caption.textContent = record.element.querySelector('[data-evidence-caption]')?.textContent || ''; body.append(caption);
       const actions = doc.createElement('p'); actions.className = 'evidence-actions'; links(record, actions); body.append(actions);
     }
-    const inline = root.querySelector('[data-inline-json]');
-    let inlineRequest = 0, inlineCopy = 0, inlineValue = '';
-    async function renderInline() {
-      if (!inline) return;
-      const token = ++inlineRequest; ++inlineCopy;
-      const record = records.find(r => r.id === 'E11');
-      const pre = inline.querySelector('[data-inline-json-code]');
-      const control = inline.querySelector('[data-inline-copy]');
-      inline.hidden = !inventoryValid || !record || !canPublish(record) || record.format !== 'json';
-      pre.replaceChildren(); control.hidden = true; inlineValue = '';
-      inline.querySelector('[data-inline-copy-status]').textContent = '';
-      if (inline.hidden) return;
-      try {
+    let inlineEpoch = 0;
+    const jsonLoads = new Map();
+    function inlineJSON(record) {
+      const view = doc.createElement('div'); view.className = 'inline-project-json'; view.dataset.inlineJson = '';
+      const pre = doc.createElement('pre'); pre.tabIndex = 0; pre.dataset.localScroll = ''; pre.setAttribute('aria-label', name(record));
+      const code = doc.createElement('code'); code.dataset.inlineJsonCode = ''; code.textContent = text('loading'); pre.append(code);
+      const control = button('copy', async () => {
+        if (!current() || !value) return;
+        const operation = ++copyId;
+        try { await doc.defaultView.navigator.clipboard.writeText(value); if (current() && operation === copyId) announceInline('copied'); }
+        catch (_) { if (!current() || operation !== copyId) return; announceInline('copy-failed'); const range = doc.createRange(); range.selectNodeContents(pre); const selection = doc.defaultView.getSelection(); selection.removeAllRanges(); selection.addRange(range); pre.focus(); }
+      });
+      control.dataset.inlineCopy = ''; control.hidden = true;
+      const feedback = doc.createElement('p'); feedback.dataset.inlineCopyStatus = ''; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite');
+      view.append(pre, control, feedback);
+      const epoch = inlineEpoch; let value = '', copyId = 0;
+      const current = () => {
+        const latest = readRecords(root), source = latest.find(r => r.id === record.id);
+        return view.isConnected && epoch === inlineEpoch && inventoryValid && !validate(latest).length && source && canPublish(source) && source.asset === record.asset;
+      };
+      const announceInline = key => { feedback.dataset.message = key; feedback.textContent = text(key); };
+      if (!jsonLoads.has(record.asset)) jsonLoads.set(record.asset, (async () => {
         const response = await doc.defaultView.fetch(record.asset);
         if (!response.ok) throw Error('Unavailable');
-        const value = JSON.stringify(parseJSON(await response.text()), null, 2);
-        if (token !== inlineRequest) return;
-        inlineValue = value; highlight(value, pre); control.hidden = false;
-      } catch (_) { if (token === inlineRequest) pre.textContent = text('unavailable'); }
+        return JSON.stringify(parseJSON(await response.text()), null, 2);
+      })());
+      jsonLoads.get(record.asset).then(result => { if (!current()) return; value = result; code.replaceChildren(); highlight(value, code); control.hidden = false; })
+        .catch(() => { if (current()) code.textContent = text('unavailable'); });
+      return view;
     }
-    if (inline) inline.querySelector('[data-inline-copy]').addEventListener('click', async () => {
-      if (!inventoryValid || inline.hidden || !inlineValue || validate(readRecords(root)).length) return;
-      const token = inlineRequest, operation = ++inlineCopy, value = inlineValue;
-      const current = () => token === inlineRequest && operation === inlineCopy && !inline.hidden && !validate(readRecords(root)).length;
-      const feedback = inline.querySelector('[data-inline-copy-status]');
-      try { await doc.defaultView.navigator.clipboard.writeText(value); if (current()) { feedback.dataset.message = 'copied'; feedback.textContent = text('copied'); } }
-      catch (_) { if (!current()) return; feedback.dataset.message = 'copy-failed'; feedback.textContent = text('copy-failed'); const pre = inline.querySelector('pre'); const range = doc.createRange(); range.selectNodeContents(pre); const selection = doc.defaultView.getSelection(); selection.removeAllRanges(); selection.addRange(range); pre.focus(); }
-    });
     function refresh() {
+      ++inlineEpoch; jsonLoads.clear();
       records = readRecords(root);
       root.querySelectorAll('[data-evidence-generated]').forEach(element => element.remove());
       const errors = validate(records);
@@ -165,7 +170,7 @@
       inventoryValid = !errors.length;
       if (!inventoryValid) {
         root.querySelectorAll('[data-evidence-count]').forEach(element => { element.textContent = '—'; });
-        close(); renderInline(); return false;
+        close(); return false;
       }
       if (active && !canPublish(records.find(r => r.id === active.id) || {})) close();
       const summary = summarize(records);
@@ -183,12 +188,14 @@
           const classification = record.element.querySelector('[data-evidence-classification]').cloneNode(true); classification.removeAttribute('data-i18n-text'); card.append(classification);
           const publication = record.element.querySelector('[data-evidence-publication]').cloneNode(true); publication.removeAttribute('data-i18n-text'); card.append(publication);
           const caption = record.element.querySelector('[data-evidence-caption]')?.cloneNode(true);
-          if (caption) { caption.removeAttribute('data-i18n-text'); card.append(caption); }
-          card.append(mediaActions(record)); group.append(card);
+          if (caption) caption.removeAttribute('data-i18n-text');
+          if (slot.dataset.evidenceContext === 'dashboard') { a.hidden = true; classification.hidden = true; card.append(mediaActions(record)); if (caption) card.append(caption); }
+          else { if (caption) card.append(caption); card.append(mediaActions(record)); }
+          group.append(card);
         }
         slot.append(group);
       });
-      renderInline(); return true;
+      return true;
     }
     // Delegate once per family: refreshed or replaced controls need no new handlers.
     root.querySelectorAll('[data-reference-family]').forEach(family => {
@@ -224,7 +231,9 @@
         if (record) image.alt = name(record);
       });
       root.querySelectorAll('[data-viewer-label]').forEach(e => { e.textContent = text(e.dataset.viewerLabel); });
-      if (inline) { const feedback = inline.querySelector('[data-inline-copy-status]'); if (feedback.dataset.message) feedback.textContent = text(feedback.dataset.message); }
+      root.querySelectorAll('[data-inline-copy-status]').forEach(feedback => { if (feedback.dataset.message) feedback.textContent = text(feedback.dataset.message); });
+      root.querySelectorAll('[data-inline-json] pre').forEach(pre => pre.setAttribute('aria-label', name(records.find(r => r.id === 'E11'))));
+      root.querySelectorAll('[data-dashboard-image]').forEach(button => button.setAttribute('aria-label', name(records.find(r => r.id === 'E12'))));
       if (active) {
         title.textContent = name(active);
         const image = body.querySelector('img'), frame = body.querySelector('iframe');

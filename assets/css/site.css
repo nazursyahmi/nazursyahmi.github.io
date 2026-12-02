@@ -5162,3 +5162,13 @@ a:focus-visible, button:focus-visible {
 .plc-case .inline-project-json .json-key { color: #93c5fd; }
 .plc-case .inline-project-json .json-string { color: #86efac; }
 .plc-case .inline-project-json .json-value { color: #fde68a; }
+
+/* Artifact-local JSON and the full-width contextual dashboard image. */
+.plc-case .evidence-actions > .inline-project-json { flex-basis: 100%; width: 100%; margin: 0; }
+.plc-case .dashboard-evidence .evidence-context-cards { grid-template-columns: minmax(0, 1fr); }
+.plc-case .dashboard-evidence [data-dashboard-image] { display: block; flex-basis: 100%; width: 100%; padding: 0; border: 0; background: transparent; }
+.plc-case .dashboard-evidence .evidence-thumbnail { display: block; width: 100%; max-width: none; max-height: none; height: auto; object-fit: contain; }
+.plc-case .dashboard-evidence .evidence-context-card { padding: 0; border: 0; background: transparent; }
+
+.plc-case .dashboard-native img { display: block; width: 100%; height: auto; }
+.plc-case .dashboard-evidence [data-evidence-classification][hidden] { display: none; }
