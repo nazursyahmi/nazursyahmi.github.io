@@ -179,22 +179,8 @@
       for (const record of records) {
         if (!canPublish(record)) continue;
         record.element.append(mediaActions(record));
+        if (record.id === 'E12') record.element.append(record.element.querySelector('[data-evidence-caption]'));
       }
-      root.querySelectorAll('[data-evidence-context]').forEach(slot => {
-        const group = doc.createElement('div'); group.dataset.evidenceGenerated = ''; group.className = 'evidence-context-cards';
-        for (const record of records.filter(r => canPublish(r) && r.element.dataset.context === slot.dataset.evidenceContext)) {
-          const card = doc.createElement('div'); card.className = 'evidence-context-card'; card.dataset.evidenceView = record.id;
-          const a = doc.createElement('a'); a.href = '#evidence-' + record.id.toLowerCase(); a.textContent = name(record); card.append(a);
-          const classification = record.element.querySelector('[data-evidence-classification]').cloneNode(true); classification.removeAttribute('data-i18n-text'); card.append(classification);
-          const publication = record.element.querySelector('[data-evidence-publication]').cloneNode(true); publication.removeAttribute('data-i18n-text'); card.append(publication);
-          const caption = record.element.querySelector('[data-evidence-caption]')?.cloneNode(true);
-          if (caption) caption.removeAttribute('data-i18n-text');
-          if (slot.dataset.evidenceContext === 'dashboard') { a.hidden = true; classification.hidden = true; card.append(mediaActions(record)); if (caption) card.append(caption); }
-          else { if (caption) card.append(caption); card.append(mediaActions(record)); }
-          group.append(card);
-        }
-        slot.append(group);
-      });
       return true;
     }
     // Delegate once per family: refreshed or replaced controls need no new handlers.
@@ -218,14 +204,6 @@
     doc.addEventListener('portfolio:languagechange', () => {
       // Update derived text without replacing the active viewer or moving focus.
       records.forEach(record => { record.element.hidden = record.publication === 'excluded'; const label = record.element.querySelector('[data-evidence-publication]'); if (label) label.textContent = text(record.publication === 'excluded' ? 'excluded' : record.publication === 'cleared' ? 'cleared' : 'pending'); });
-      root.querySelectorAll('[data-evidence-view]').forEach(card => {
-        const record = records.find(r => r.id === card.dataset.evidenceView);
-        card.querySelector('a').textContent = name(record);
-        card.querySelector('[data-evidence-classification]').textContent = record.element.querySelector('[data-evidence-classification]').textContent;
-        card.querySelector('[data-evidence-publication]').textContent = record.element.querySelector('[data-evidence-publication]').textContent;
-        const caption = card.querySelector('[data-evidence-caption]');
-        if (caption) caption.textContent = record.element.querySelector('[data-evidence-caption]').textContent;
-      });
       root.querySelectorAll('[data-evidence-thumbnail]').forEach(image => {
         const record = records.find(r => r.id === image.dataset.evidenceThumbnail);
         if (record) image.alt = name(record);

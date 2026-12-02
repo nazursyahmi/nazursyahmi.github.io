@@ -107,7 +107,7 @@ async function remediationChecks(send, evaluate) {
       await evaluate(`document.querySelector('[data-language=${language}]').click()`);
       assert.equal(await evaluate("fixtureImage.alt===document.querySelector('[data-evidence-id=E01] [data-evidence-title]').textContent.trim()"),true,'thumbnail must match canonical translated title');
       assert.equal(await evaluate("fixtureImage===document.querySelector('[data-evidence-id=E01] .evidence-thumbnail')"),true);
-      assert.equal(await evaluate("document.querySelector('[data-evidence-view=E01] a').textContent.endsWith(fixtureImage.alt)"),true);
+      assert.equal(await evaluate("document.querySelector('[data-evidence-view=E01] [data-evidence-title]').textContent.trim()===fixtureImage.alt"),true);
     }
     assert.equal(await evaluate("performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/fixtures/approved.png')).length"),beforeRequests);
     await open('E01');await evaluate("document.querySelector('[data-zoom-in]').focus();window.beforeFocus=document.activeElement;window.beforeImage=document.querySelector('[data-dialog-body] img');document.querySelector('[data-language=ms]').click()");
@@ -179,18 +179,19 @@ async function approvedEvidenceChecks(send,evaluate) {
     await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/projects/industrial-plc-iot-integration.html'});
     for(let i=0;i<80;i++){await sleep(75);if(await evaluate('Boolean(window.portfolioEvidence)'))break;}
     await evaluate(`document.querySelector('[data-language=${language}]').click();document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([...document.images].map(e=>e.decode()))`);
-    assert.deepEqual(await evaluate("[...document.querySelectorAll('.evidence-gallery [data-evidence-record]')].map(e=>e.dataset.evidenceId)"),ids);
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-evidence-context] [data-evidence-record]')].map(e=>e.dataset.evidenceId)"),ids);
     for(let i=0;i<80;i++){await sleep(25);if(await evaluate("!document.querySelector('[data-inline-copy]').hidden"))break;}
     assert.equal(await evaluate("document.querySelectorAll('#broker-integration [data-evidence-view=E11] [data-inline-json]').length"),1,'JSON must be inside the contextual E11 card');
-    assert.equal(await evaluate("document.querySelectorAll('#evidence-e11 [data-inline-json]').length"),1,'JSON must be inside its gallery card');
+    assert.equal(await evaluate("document.querySelectorAll('[data-inline-json]').length"),1,'only one JSON card remains');
+    assert.equal(await evaluate("document.querySelector('#evidence-gallery')===null"),true);
     assert.equal(await evaluate("document.querySelectorAll('#dashboard .case-pending-preview').length"),0,'dashboard placeholder must be removed');
     const placement=await evaluate("(()=>{const cards=[...document.querySelectorAll('#broker-integration [data-evidence-view]')],r=cards.map(e=>e.getBoundingClientRect()),d=document.querySelector('#dashboard [data-dashboard-image] img'),dr=d.getBoundingClientRect(),slot=document.querySelector('#dashboard [data-evidence-context]').getBoundingClientRect();return {ids:cards.map(e=>e.dataset.evidenceView),sameRow:Math.abs(r[0].top-r[1].top)<2,stacked:r[1].top>=r[0].bottom-1,jsonPanels:document.querySelectorAll('#broker-integration [data-inline-json]').length,previews:[...document.querySelectorAll('[data-evidence-view=E11],[data-evidence-id=E11]')].map(e=>e.querySelectorAll('[data-viewer-label=preview]').length),dashboardImages:document.querySelectorAll('#dashboard img').length,fullWidth:dr.width>=slot.width-2,ratio:Math.abs(dr.width/dr.height-d.naturalWidth/d.naturalHeight)<.01,exactLocation:d.closest('[data-evidence-context]').nextElementSibling?.tagName==='DETAILS'};})()");
-    assert.deepEqual(placement.ids,['E10','E11']);assert.equal(width>=768?placement.sameRow:placement.stacked,true);assert.equal(placement.jsonPanels,1);assert.deepEqual(placement.previews,[0,0]);assert.equal(placement.dashboardImages,1);assert.equal(placement.fullWidth,true);assert.equal(placement.ratio,true);assert.equal(placement.exactLocation,true);
+    assert.deepEqual(placement.ids,['E10','E11']);assert.equal(width>=768?placement.sameRow:placement.stacked,true);assert.equal(placement.jsonPanels,1);assert.deepEqual(placement.previews,[0]);assert.equal(placement.dashboardImages,1);assert.equal(placement.fullWidth,true);assert.equal(placement.ratio,true);assert.equal(placement.exactLocation,true);
 
     const originalJSON=JSON.parse(fs.readFileSync(path.join(root,'assets/evidence/industrial-plc-iot-integration/e11-broker-payload.json'),'utf8'));
     for(const selector of ['#broker-integration [data-evidence-view=E11]','#evidence-e11']) assert.deepEqual(await evaluate(`JSON.parse(document.querySelector('${selector} [data-inline-json-code]').textContent)`),originalJSON);
     assert.equal(await evaluate("document.querySelector('[data-inline-json]').getClientRects().length>0&&!document.querySelector('[data-inline-json]').closest('details')"),true);
-    assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-inline-json-code]')].map(e=>e.querySelectorAll('.json-key').length)"),[Object.keys(originalJSON).length,Object.keys(originalJSON).length]);
+    assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-inline-json-code]')].map(e=>e.querySelectorAll('.json-key').length)"),[Object.keys(originalJSON).length]);
     assert.equal(await evaluate("(()=>{const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);const lum=c=>rgb(c).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const b=lum(getComputedStyle(document.querySelector('[data-inline-json] pre')).backgroundColor);return [...document.querySelectorAll('[data-inline-json-code] .json-key,[data-inline-json-code] .json-string,[data-inline-json-code] .json-value')].every(e=>{const f=lum(getComputedStyle(e).color);return (Math.max(f,b)+.05)/(Math.min(f,b)+.05)>=4.5})})()"),true);
 
     await evaluate("window.inlineCopied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.inlineCopied=v}}});document.querySelector('[data-inline-copy]').click()");await sleep(20);
@@ -210,7 +211,7 @@ async function approvedEvidenceChecks(send,evaluate) {
     assert.equal(await evaluate("document.querySelector('[data-protocol-reference]').open"),false);
     assert.equal(await evaluate("[...document.querySelectorAll('.evidence-id,[data-evidence-publication],.case-evidence-badges')].every(e=>!e.getClientRects().length)"),true);
 
-    assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img').length"),14);
+    assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img').length"),7);
     assert.deepEqual(await evaluate("['total','collected','missing','cleared','excluded','progress'].map(k=>document.querySelector('[data-evidence-count='+k+']').textContent)"),['18','10','8','8','2','55.6%']);
     for(const id of ids){
       const state=await evaluate(`(()=>{const r=document.querySelector('[data-evidence-id=${id}]'),c=document.querySelector('[data-evidence-view=${id}]');return {context:c.closest('[data-evidence-context]').dataset.evidenceContext,expected:r.dataset.context,caption:c.querySelector('[data-evidence-caption]').textContent===r.querySelector('[data-evidence-caption]').textContent,action:!!c.querySelector('button'),links:[...c.querySelectorAll('a[href^="/assets/"]')].every(a=>a.getAttribute('href')===r.dataset.asset)};})()`);
@@ -244,9 +245,9 @@ async function approvedEvidenceChecks(send,evaluate) {
       assert.equal(await evaluate(`document.querySelectorAll('[data-evidence-id=${id}] a,[data-evidence-id=${id}] img,[data-evidence-id=${id}] iframe,[data-reference-family=${id}] [data-register-choice]').length`),0);
     }
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
-    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:await evaluate("(()=>{const r=document.querySelector('#evidence-gallery').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})()")});
-    fs.writeFileSync(path.join(out,`approved-gallery-${width}-${language}.png`),Buffer.from(shot.data,'base64'));
-    checks.push({width,language,images:7,json:true,contextual:8,gallery:8,excludedBlocked:true});
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:await evaluate("(()=>{const r=document.querySelector('#broker-integration').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}})()")});
+    fs.writeFileSync(path.join(out,`approved-contextual-${width}-${language}.png`),Buffer.from(shot.data,'base64'));
+    checks.push({width,language,images:7,json:true,contextual:8,canonical:8,excludedBlocked:true});
   }
   assert.deepEqual(evidenceRequests,[],'only eight approved artifact URLs may be requested');
   console.log(JSON.stringify({approvedEvidenceChecks:checks}));
@@ -312,7 +313,7 @@ async function main() {
           console.log(JSON.stringify({industrialDefault:{width,language,...initial}}));
           assert.equal(await evaluate("document.querySelectorAll('[data-evidence-record]').length"),18);
           assert.equal(await evaluate("document.querySelectorAll('[data-evidence-view]').length"),8);
-          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img,[data-evidence-generated] iframe').length"),14);
+          assert.equal(await evaluate("document.querySelectorAll('[data-evidence-generated] img,[data-evidence-generated] iframe').length"),7);
           for(const id of ['overview','architecture','register-mapping','plc-integration']) {
             const clip=await evaluate("(()=>{const r=document.querySelector('#"+id+"').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:Math.min(r.height,1900),scale:1}})()");
             const shot=await send('Page.captureScreenshot',{format:'png',clip,captureBeyondViewport:true});fs.writeFileSync(path.join(out,id+'-'+width+'-'+language+'.png'),Buffer.from(shot.data,'base64'));
@@ -359,7 +360,7 @@ async function main() {
   assert.equal(await evaluate("document.querySelector('[data-protocol-reference]').open"),false);
   await evaluate("document.querySelector('[data-protocol-reference]').open=true");
   const fallback=await evaluate("({lang:document.documentElement.lang,enhanced:document.querySelector('[data-industrial-case]').classList.contains('case-enhanced'),frames:[...document.querySelectorAll('[data-frame]')].filter(e=>e.getBoundingClientRect().height).length,nodes:[...document.querySelectorAll('[data-node-panel]')].filter(e=>e.getBoundingClientRect().height).length,fields:[...document.querySelectorAll('[data-field-panel]')].filter(e=>e.getBoundingClientRect().height).length,evidence:document.querySelectorAll('[data-evidence-id]').length,width:document.documentElement.scrollWidth})");
-  assert.equal(await evaluate("document.querySelectorAll('[data-evidence-fallback] img').length"),8);
+  assert.equal(await evaluate("document.querySelectorAll('[data-evidence-fallback] img').length"),7);
   assert.equal(await evaluate("document.querySelectorAll('#dashboard img').length"),1);
   assert.equal(await evaluate("document.querySelectorAll('[data-evidence-fallback] a[download]').length"),8);
   assert.equal(await evaluate("document.querySelectorAll('[data-excluded-evidence] a,[data-excluded-evidence] img').length"),0);

@@ -825,8 +825,6 @@
   "plc.s2.achievement.10": "Dilaksanakan di tapak operasi",
   "plc.s2.achievement.11": "Melengkapkan penyerahan projek",
   "plc.s2.limits": "Model sensor, tetapan PLC sebenar, platform/keselamatan broker, teknologi pangkalan data dan prestasi berangka belum dinyatakan. Pelaksanaan tapak dan penyerahan selesai; tiada lokasi atau keputusan kuantitatif didakwa.",
-  "plc.s2.gallery": "Galeri Projek",
-  "plc.s2.gallery.note": "Tangkapan skrin dan muatan projek, bersama rujukan produk, perisian dan teknikal yang dilabel dengan jelas.",
   "plc.s2.evidence.E01.title": "Rujukan produk sensor aliran",
   "plc.s2.class.product-reference": "Rujukan produk",
   "plc.s2.publication.pending": "Penerbitan belum diluluskan",

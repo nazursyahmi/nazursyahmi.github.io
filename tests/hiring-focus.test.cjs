@@ -14,7 +14,7 @@ test('D27 responsibilities and completed outcomes precede technical sections wit
  for(const name of ['integration','deployment','handover'])assert.ok(h.includes('data-project-highlight="'+name+'"'));
  assert.match(h,/data-protocol-reference/);assert.match(h,/<details[^>]*data-protocol-reference[^>]*>/);
  assert.match(h,/id="documentation-status"[^>]*hidden/);assert.match(h,/<div[^>]*hidden[^>]*data-internal-register/);
- assert.match(h,/>Project Gallery</);assert.equal((h.match(/data-evidence-record/g)||[]).length,18);
+ assert.doesNotMatch(h,/id="evidence-gallery"/);assert.equal((h.match(/data-evidence-record/g)||[]).length,18);
 });
 test('D27 certificate identifiers and unverified dates stay internal while all credentials remain',()=>{
  const h=read('index.html');const ids=[...h.matchAll(/<span[^>]*class="certificate-record-id"[^>]*>/g)];assert.equal(ids.length,20);ids.forEach(m=>assert.match(m[0],/hidden/));

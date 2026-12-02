@@ -15,5 +15,10 @@ test('R17 native JSON fallback preserves the approved original properties, value
 
 test('JSON native fallback belongs to E11 and dashboard replaces the section placeholder',()=>{
  const h=read('projects/industrial-plc-iot-integration.html'),broker=h.match(/<section[^>]*id="broker-integration"[\s\S]*?<\/section>/)[0],gallery=h.match(/<article id="evidence-e11"[\s\S]*?<\/article>/)[0],dashboard=h.match(/<section[^>]*id="dashboard"[\s\S]*?<\/section>/)[0];
- assert.doesNotMatch(broker,/data-inline-json/);assert.match(gallery,/data-inline-json-code/);assert.doesNotMatch(dashboard,/case-pending-preview/);assert.equal((dashboard.match(/data-evidence-context="dashboard"/g)||[]).length,1);assert.match(dashboard,/<img[^>]*e12-realtime-dashboard\.png/);assert.ok(dashboard.indexOf('data-evidence-context="dashboard"')<dashboard.indexOf('<details'));
+ assert.equal((broker.match(/data-inline-json-code/g)||[]).length,1);assert.match(gallery,/data-inline-json-code/);assert.doesNotMatch(dashboard,/case-pending-preview/);assert.equal((dashboard.match(/data-evidence-context="dashboard"/g)||[]).length,1);assert.match(dashboard,/<img[^>]*e12-realtime-dashboard\.png/);assert.ok(dashboard.indexOf('data-evidence-context="dashboard"')<dashboard.indexOf('<details'));
+});
+
+test('contextual artifacts are canonical and no consolidated gallery remains',()=>{
+ const h=read('projects/industrial-plc-iot-integration.html');assert.doesNotMatch(h,/id="evidence-gallery"|class="evidence-gallery"|plc\.s2\.gallery/);assert.equal((h.match(/data-evidence-record/g)||[]).length,18);
+ for(const [section,ids] of Object.entries({'architecture':['E01','E02','E03'],'modbus-testing':['E05','E06'],'broker-integration':['E10','E11'],'dashboard':['E12']})) { const block=h.match(new RegExp('<section[^>]*id="'+section+'"[\\s\\S]*?<\\/section>'))[0];for(const id of ids) assert.ok(block.includes('data-evidence-id="'+id+'"')); }
 });
