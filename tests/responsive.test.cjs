@@ -8,7 +8,7 @@ const root = path.resolve(__dirname,'..');
 const out = path.join(process.env.TEMP || require('node:os').tmpdir(), 'portfolio-responsive-' + Date.now());
 fs.mkdirSync(out, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const approvedEvidencePaths = new Set(['e01-modbus-sensor.jpg','e02-plc-hardware.jpg','public/e03-rs485-modbus-rtu-reference.png','e05-modscan-reading.png','e06-modpoll-reading.png','public/e10-mqtt-broker-sanitized.png','public/e11-broker-payload-sanitized.json','public/e12-dashboard-sanitized.png'].map(file=>'/assets/evidence/industrial-plc-iot-integration/'+file));
+const approvedEvidencePaths = new Set(['e01-modbus-sensor.jpg','e02-plc-hardware.jpg','public/e03-rs485-modbus-rtu-reference.png','e05-modscan-reading.png','e06-modpoll-reading.png','e10-broker-communication.png','e11-broker-payload.json','e12-realtime-dashboard.png'].map(file=>'/assets/evidence/industrial-plc-iot-integration/'+file));
 
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(req.url.split('?')[0]);
@@ -180,6 +180,19 @@ async function approvedEvidenceChecks(send,evaluate) {
     for(let i=0;i<80;i++){await sleep(75);if(await evaluate('Boolean(window.portfolioEvidence)'))break;}
     await evaluate(`document.querySelector('[data-language=${language}]').click();document.querySelectorAll('img').forEach(e=>e.loading='eager');Promise.all([...document.images].map(e=>e.decode()))`);
     assert.deepEqual(await evaluate("[...document.querySelectorAll('.evidence-gallery [data-evidence-record]')].map(e=>e.dataset.evidenceId)"),ids);
+    for(let i=0;i<80;i++){await sleep(25);if(await evaluate("!document.querySelector('[data-inline-copy]').hidden"))break;}
+    const originalJSON=JSON.parse(fs.readFileSync(path.join(root,'assets/evidence/industrial-plc-iot-integration/e11-broker-payload.json'),'utf8'));
+    assert.deepEqual(await evaluate("JSON.parse(document.querySelector('[data-inline-json-code]').textContent)"),originalJSON);
+    assert.equal(await evaluate("document.querySelector('[data-inline-json]').getClientRects().length>0&&!document.querySelector('[data-inline-json]').closest('details')"),true);
+    assert.equal(await evaluate("document.querySelectorAll('[data-inline-json-code] .json-key').length"),Object.keys(originalJSON).length);
+    assert.equal(await evaluate("(()=>{const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);const lum=c=>rgb(c).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const b=lum(getComputedStyle(document.querySelector('[data-inline-json] pre')).backgroundColor);return [...document.querySelectorAll('[data-inline-json-code] .json-key,[data-inline-json-code] .json-string,[data-inline-json-code] .json-value')].every(e=>{const f=lum(getComputedStyle(e).color);return (Math.max(f,b)+.05)/(Math.min(f,b)+.05)>=4.5})})()"),true);
+
+    await evaluate("window.inlineCopied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.inlineCopied=v}}});document.querySelector('[data-inline-copy]').click()");await sleep(20);
+    assert.deepEqual(await evaluate('JSON.parse(inlineCopied)'),originalJSON);
+    await evaluate("navigator.clipboard.writeText=async()=>{throw Error('Denied')};document.querySelector('[data-inline-copy]').click()");await sleep(20);
+    assert.equal(await evaluate("document.querySelector('[data-inline-copy-status]').dataset.message==='copy-failed'&&document.activeElement===document.querySelector('[data-inline-json] pre')&&getSelection().toString().length>0"),true);
+    await evaluate('getSelection().removeAllRanges()');
+
     assert.equal(await evaluate("document.querySelectorAll('[data-evidence-view]').length"),8);
     assert.equal(await evaluate("document.querySelector('#overview').contains(document.querySelector('#contribution'))"),true);
     assert.equal(await evaluate("document.querySelector('#documentation-status').getClientRects().length"),0);
@@ -205,8 +218,8 @@ async function approvedEvidenceChecks(send,evaluate) {
     }
     await evaluate("document.querySelector('[data-evidence-view=E11] button').click()");
     for(let i=0;i<80;i++){await sleep(25);if(await evaluate("!document.querySelector('[data-copy-json]').hidden"))break;}
-    assert.equal(await evaluate("document.querySelectorAll('[data-dialog-body] .json-key').length"),13);
-    assert.equal(await evaluate("Object.values(JSON.parse(document.querySelector('[data-dialog-body] pre').textContent)).filter(v=>v===null).length"),5);
+    assert.equal(await evaluate("document.querySelectorAll('[data-dialog-body] .json-key').length"),Object.keys(JSON.parse(fs.readFileSync(path.join(root,'assets/evidence/industrial-plc-iot-integration/e11-broker-payload.json'),'utf8'))).length);
+    assert.deepEqual(await evaluate("JSON.parse(document.querySelector('[data-dialog-body] pre').textContent)"),JSON.parse(fs.readFileSync(path.join(root,'assets/evidence/industrial-plc-iot-integration/e11-broker-payload.json'),'utf8')));
     await evaluate("window.approvedCopy='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.approvedCopy=v}}});document.querySelector('[data-copy-json]').click()");await sleep(20);
     assert.equal(await evaluate("approvedCopy===document.querySelector('[data-dialog-body] pre').textContent&&document.querySelector('[data-viewer-status]').dataset.message==='copied'"),true);
     await evaluate("window.approvedImage=document.querySelector('[data-evidence-id=E01] img');window.approvedFocus=document.querySelector('[data-copy-json]');approvedFocus.focus();window.approvedRequests=performance.getEntriesByType('resource').filter(e=>e.name.includes('/assets/evidence/industrial-plc-iot-integration/')).length");

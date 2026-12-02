@@ -5145,3 +5145,20 @@ a:focus-visible, button:focus-visible {
 @media(min-width:721px) and (max-width:900px) {
   .plc-case .page-hero h1 { font-size: 2rem; overflow-wrap: normal; word-break: normal; }
 }
+
+/* Consistent project covers; contain preserves the full photograph and attribution. */
+.project-hero-cover { margin: 0; min-width: 0; align-self: center; }
+.project-hero-cover img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #f4f7fc; border-radius: 14px; }
+.project-hero-cover figcaption { margin-top: 10px; font-size: .85rem; }
+.project-status-label { display: inline-block; padding: 6px 12px; border: 1px solid currentColor; border-radius: 999px; font-weight: 700; }
+.inline-project-json { min-width: 0; margin: 24px 0; }
+.inline-project-json pre { max-width: 100%; max-height: 600px; overflow: auto; padding: 18px; border-radius: 12px; background: #0b1830; color: #e9f0ff; white-space: pre; }
+.inline-project-json button { min-height: 44px; }
+
+.saas-home .project-card .project-media img { object-fit: contain; padding: 14px; }
+
+.saas-home .page-hero .project-status-label { color: #fff; }
+
+.plc-case .inline-project-json .json-key { color: #93c5fd; }
+.plc-case .inline-project-json .json-string { color: #86efac; }
+.plc-case .inline-project-json .json-value { color: #fde68a; }

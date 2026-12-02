@@ -100,3 +100,7 @@ The visible heading is Project Gallery / Galeri Projek. Public cards and viewer 
 `#documentation-status`, missing collection notices, evidence-ID badges, clearance labels and the unpopulated actual-PLC table are hidden in all language variants and the English no-JavaScript fallback. They remain inspectable in source; this is presentation cleanup, not access protection. Keep excluded E04/E07 and superseded originals unlinked. Never remove validation hooks simply to change public labels.
 
 The complete responsibility lists now appear in the overview, with concise direct OT and IT-support summaries. Overall outcomes remain distinct from personal ownership. The three educational Modbus variants remain interactive inside an expandable reference and do not confirm project communication settings. All eleven case-study anchors remain valid.
+
+## R16-R21 original project presentation
+
+The owner confirmed permission to publish the complete unmodified E10, E11 and E12 originals, including network, identifier, operational and other visible project information. These original paths now supply the contextual cards and Project Gallery. E11 is also immediately readable in the Broker section, with safe formatting and copy/manual-copy fallback. The prepared public derivatives are retained unchanged but are no longer selected for E10-E12. E03 continues to use the approved public RS-485 reference; E04/E07 remain excluded. This supersedes the earlier sanitized-only presentation instructions, without changing or removing original artifacts.

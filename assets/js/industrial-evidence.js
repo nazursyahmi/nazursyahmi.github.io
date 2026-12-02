@@ -127,6 +127,34 @@
       const caption = doc.createElement('p'); caption.dataset.dialogCaption = ''; caption.className = 'case-hint'; caption.textContent = record.element.querySelector('[data-evidence-caption]')?.textContent || ''; body.append(caption);
       const actions = doc.createElement('p'); actions.className = 'evidence-actions'; links(record, actions); body.append(actions);
     }
+    const inline = root.querySelector('[data-inline-json]');
+    let inlineRequest = 0, inlineCopy = 0, inlineValue = '';
+    async function renderInline() {
+      if (!inline) return;
+      const token = ++inlineRequest; ++inlineCopy;
+      const record = records.find(r => r.id === 'E11');
+      const pre = inline.querySelector('[data-inline-json-code]');
+      const control = inline.querySelector('[data-inline-copy]');
+      inline.hidden = !inventoryValid || !record || !canPublish(record) || record.format !== 'json';
+      pre.replaceChildren(); control.hidden = true; inlineValue = '';
+      inline.querySelector('[data-inline-copy-status]').textContent = '';
+      if (inline.hidden) return;
+      try {
+        const response = await doc.defaultView.fetch(record.asset);
+        if (!response.ok) throw Error('Unavailable');
+        const value = JSON.stringify(parseJSON(await response.text()), null, 2);
+        if (token !== inlineRequest) return;
+        inlineValue = value; highlight(value, pre); control.hidden = false;
+      } catch (_) { if (token === inlineRequest) pre.textContent = text('unavailable'); }
+    }
+    if (inline) inline.querySelector('[data-inline-copy]').addEventListener('click', async () => {
+      if (!inventoryValid || inline.hidden || !inlineValue || validate(readRecords(root)).length) return;
+      const token = inlineRequest, operation = ++inlineCopy, value = inlineValue;
+      const current = () => token === inlineRequest && operation === inlineCopy && !inline.hidden && !validate(readRecords(root)).length;
+      const feedback = inline.querySelector('[data-inline-copy-status]');
+      try { await doc.defaultView.navigator.clipboard.writeText(value); if (current()) { feedback.dataset.message = 'copied'; feedback.textContent = text('copied'); } }
+      catch (_) { if (!current()) return; feedback.dataset.message = 'copy-failed'; feedback.textContent = text('copy-failed'); const pre = inline.querySelector('pre'); const range = doc.createRange(); range.selectNodeContents(pre); const selection = doc.defaultView.getSelection(); selection.removeAllRanges(); selection.addRange(range); pre.focus(); }
+    });
     function refresh() {
       records = readRecords(root);
       root.querySelectorAll('[data-evidence-generated]').forEach(element => element.remove());
@@ -137,7 +165,7 @@
       inventoryValid = !errors.length;
       if (!inventoryValid) {
         root.querySelectorAll('[data-evidence-count]').forEach(element => { element.textContent = '—'; });
-        close(); return false;
+        close(); renderInline(); return false;
       }
       if (active && !canPublish(records.find(r => r.id === active.id) || {})) close();
       const summary = summarize(records);
@@ -160,7 +188,7 @@
         }
         slot.append(group);
       });
-      return true;
+      renderInline(); return true;
     }
     // Delegate once per family: refreshed or replaced controls need no new handlers.
     root.querySelectorAll('[data-reference-family]').forEach(family => {
@@ -196,6 +224,7 @@
         if (record) image.alt = name(record);
       });
       root.querySelectorAll('[data-viewer-label]').forEach(e => { e.textContent = text(e.dataset.viewerLabel); });
+      if (inline) { const feedback = inline.querySelector('[data-inline-copy-status]'); if (feedback.dataset.message) feedback.textContent = text(feedback.dataset.message); }
       if (active) {
         title.textContent = name(active);
         const image = body.querySelector('img'), frame = body.querySelector('iframe');

@@ -36,7 +36,7 @@ test('new case study exposes consistent canonical and social URLs, diagram and s
   assert.ok(html.includes(`rel="canonical" href="${url}"`));
   assert.ok(html.includes(`property="og:url" content="${url}"`));
   assert.match(html, /End-to-End System Architecture/);
-  assert.match(html, /Engineering project status/);
+  assert.match(html, /class="project-status-label"[^>]*>Completed</);
   assert.match(html, /id="documentation-status"[^>]*hidden/);
   assert.match(html, /Completed/);
   assert.match(html, /In progress/);
@@ -59,7 +59,7 @@ test('graphical presentation retains technical interpretation and evidence appro
   }
   assert.match(html, /<details class="case-disclosure"/);
   assert.match(html, /data-register-table/);
-  assert.doesNotMatch(html, /(?:href|src|data-asset)="[^"\n]*(?:e03-system-wiring|e04-sensor-datasheet|e07-register-mapping|e10-broker-communication|e11-broker-payload\.json|e12-realtime-dashboard)/);
+  assert.doesNotMatch(html, /(?:href|src|data-asset)="[^"\n]*(?:e03-system-wiring|e04-sensor-datasheet|e07-register-mapping)/);
   assert.equal([...html.matchAll(/data-publication="cleared"/g)].length,8);
   assert.equal([...html.matchAll(/data-evidence-record/g)].length, 18);
 });

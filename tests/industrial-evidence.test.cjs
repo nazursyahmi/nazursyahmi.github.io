@@ -24,7 +24,7 @@ test('canonical production inventory has eighteen records and no pending asset s
   assert.equal(tags.filter(t=>t.includes('data-publication="cleared"')).length,8);
   assert.equal(tags.filter(t=>t.includes('data-publication="excluded"')).length,2);
   for(const tag of tags.filter(t=>!t.includes('data-publication="cleared"'))) assert.doesNotMatch(tag,/data-(?:asset|format)=/);
-  assert.doesNotMatch(source,/(?:href|src|data-asset)="[^"\n]*(?:e03-system-wiring|e04-sensor-datasheet|e07-register-mapping|e10-broker-communication|e11-broker-payload\.json|e12-realtime-dashboard)/i);
+  assert.doesNotMatch(source,/(?:href|src|data-asset)="[^"\n]*(?:e03-system-wiring|e04-sensor-datasheet|e07-register-mapping)/i);
   assert.doesNotMatch(source,/data-register-reference="(?:E04|E07)"[\s\S]*?data-register-address/);
   assert.match(source,/data-evidence-context="architecture"/);assert.match(source,/id="documentation-status"/);
 });
@@ -92,7 +92,7 @@ test('D26 excluded records remain collected but never publish or enable register
 
 test('D26 explicit approved assets, captions and native fallbacks share the canonical inventory',()=>{
   const source=html();const rows=[...source.matchAll(/<article\b([^>]*data-evidence-record[^>]*)>([\s\S]*?)<\/article>/g)];
-  const expected={E01:'e01-modbus-sensor.jpg',E02:'e02-plc-hardware.jpg',E03:'public/e03-rs485-modbus-rtu-reference.png',E05:'e05-modscan-reading.png',E06:'e06-modpoll-reading.png',E10:'public/e10-mqtt-broker-sanitized.png',E11:'public/e11-broker-payload-sanitized.json',E12:'public/e12-dashboard-sanitized.png'};
+  const expected={E01:'e01-modbus-sensor.jpg',E02:'e02-plc-hardware.jpg',E03:'public/e03-rs485-modbus-rtu-reference.png',E05:'e05-modscan-reading.png',E06:'e06-modpoll-reading.png',E10:'e10-broker-communication.png',E11:'e11-broker-payload.json',E12:'e12-realtime-dashboard.png'};
   assert.equal(rows.length,10);
   for(const [id,file] of Object.entries(expected)) {
     const row=rows.find(r=>r[1].includes('data-evidence-id="'+id+'"')); const asset='/assets/evidence/industrial-plc-iot-integration/'+file;

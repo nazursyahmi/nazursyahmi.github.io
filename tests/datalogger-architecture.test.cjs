@@ -56,5 +56,5 @@ test('evidence guide maps every placeholder without publishing unreviewed files'
   assert.match(guide, /8 approved/);
   assert.match(guide, /2 excluded/);
   assert.match(guide, /e03-system-wiring\.jpeg/);
-  assert.doesNotMatch(page, /(?:href|src|data-asset)="[^"\n]*(?:e04-sensor-datasheet|e07-register-mapping|e10-broker-communication|e11-broker-payload\.json|e12-realtime-dashboard)/);
+  assert.doesNotMatch(page, /(?:href|src|data-asset)="[^"\n]*(?:e04-sensor-datasheet|e07-register-mapping)/);
 });
