@@ -1,0 +1,223 @@
+Telecommunications Industry
+│
+├── Government & Regulators
+│   ├── Ministry of Communications
+│   ├── MCMC (Regulator)
+│   ├── MIMOS
+│   └── SIRIM
+│
+├── Spectrum Owners / Licensing
+│   ├── MCMC
+│   └── Government
+│
+├── Network Infrastructure Provider (Wholesale)
+│   ├── DNB
+│   └── Second 5G Wholesale Network (under development)
+│
+├── Mobile Network Operators (MNO)
+│   ├── CelcomDigi
+│   ├── Maxis
+│   ├── U Mobile
+│   ├── Telekom Malaysia (Unifi Mobile)
+│   └── Yes (YTL Communications)
+│
+├── Fixed Network Operators
+│   ├── Telekom Malaysia
+│   ├── TIME dotCom
+│   ├── Maxis Fibre
+│   ├── CelcomDigi Fibre
+│   └── Astro Fibre
+│
+├── Mobile Virtual Network Operators (MVNO)
+│   ├── redONE
+│   ├── Tune Talk
+│   ├── XOX
+│   ├── Tron
+│   └── Others
+│
+├── Tower Infrastructure Companies
+│   ├── edotco
+│   ├── EdgePoint
+│   ├── OCK Group
+│   └── Others
+│
+├── Data Centre Operators
+│   ├── TM One
+│   ├── AIMS
+│   ├── Bridge Data Centres
+│   ├── AirTrunk
+│   └── Others
+│
+├── Internet Exchange
+│   └── MyIX
+│
+├── Cloud Providers
+│   ├── AWS
+│   ├── Microsoft Azure
+│   ├── Google Cloud
+│   └── Oracle Cloud
+│
+├── Equipment Vendors
+│   ├── Huawei
+│   ├── Ericsson
+│   ├── Nokia
+│   ├── ZTE
+│   └── Cisco
+│
+├── IoT Connectivity Providers
+│   ├── Maxis IoT
+│   ├── CelcomDigi IoT
+│   ├── TM One IoT
+│   └── Others
+│
+├── Enterprise Solution Providers
+│   ├── System Integrators
+│   ├── Managed Service Providers
+│   ├── IoT Solution Providers
+│   └── Software Vendors
+│
+└── End Users
+    ├── Consumers
+    ├── SMEs
+    ├── Enterprises
+    ├── Government
+    ├── Manufacturing
+    ├── Agriculture
+    ├── Healthcare
+    ├── Utilities
+    └── Transportation
+Oil & Gas Industry
+│
+├── Government & Regulators
+│   ├── Ministry of Economy
+│   ├── PETRONAS
+│   ├── Department of Occupational Safety and Health (DOSH)
+│   ├── Department of Environment (DOE)
+│   └── SIRIM
+│
+├── National Oil Company (NOC)
+│   └── PETRONAS
+│
+├── Oil & Gas Operators
+│   ├── PETRONAS Carigali
+│   ├── Shell Malaysia
+│   ├── ExxonMobil Malaysia
+│   ├── Hibiscus Petroleum
+│   └── Repsol Malaysia
+│
+├── EPC & Service Companies
+│   ├── Sapura Energy
+│   ├── Dialog Group
+│   ├── Velesto Energy
+│   ├── Dayang Enterprise
+│   └── Petra Energy
+│
+├── Equipment Vendors
+│   ├── SLB (Schlumberger)
+│   ├── Baker Hughes
+│   ├── Halliburton
+│   ├── Emerson
+│   └── Siemens Energy
+Renewable Energy Industry
+│
+├── Government & Regulators
+│   ├── Ministry of Energy Transition and Water Transformation (PETRA)
+│   ├── Energy Commission (ST)
+│   ├── Sustainable Energy Development Authority (SEDA)
+│   └── SIRIM
+│
+├── Grid Operator
+│   ├── Tenaga Nasional Berhad (TNB)
+│   └── Sabah Electricity
+│
+├── Renewable Energy Developers
+│   ├── TNB Renewables
+│   ├── Cypark Resources
+│   ├── Solarvest
+│   ├── Samaiden
+│   └── Gentari
+│
+├── Equipment Vendors
+│   ├── Huawei Digital Power
+│   ├── Sungrow
+│   ├── SMA
+│   ├── LONGi
+│   └── JinkoSolar
+Water & Wastewater Industry
+│
+├── Government & Regulators
+│   ├── National Water Services Commission (SPAN)
+│   ├── Department of Environment (DOE)
+│   ├── Ministry of Energy Transition and Water Transformation (PETRA)
+│   └── SIRIM
+│
+├── Water Operators
+│   ├── Air Selangor
+│   ├── SAJ Holdings
+│   ├── PBAPP
+│   ├── SADA
+│   └── LAP
+│
+├── Sewerage Operator
+│   └── Indah Water Konsortium (IWK)
+│
+├── Equipment Vendors
+│   ├── Xylem
+│   ├── Grundfos
+│   ├── Endress+Hauser
+│   ├── ABB
+│   └── Siemens
+Healthcare Industry
+│
+├── Government & Regulators
+│   ├── Ministry of Health (MOH)
+│   ├── Medical Device Authority (MDA)
+│   ├── National Pharmaceutical Regulatory Agency (NPRA)
+│   └── SIRIM
+│
+├── Public Healthcare
+│   ├── Hospital Kuala Lumpur
+│   ├── Hospital Putrajaya
+│   └── Hospital Sultanah Aminah
+│
+├── Private Healthcare
+│   ├── KPJ Healthcare
+│   ├── IHH Healthcare
+│   ├── Sunway Medical Centre
+│   └── Columbia Asia
+│
+├── Medical Device Companies
+│   ├── Medtronic
+│   ├── GE HealthCare
+│   ├── Philips Healthcare
+│   ├── Siemens Healthineers
+│   └── Abbott
+Agriculture Industry
+│
+├── Government & Regulators
+│   ├── Ministry of Agriculture and Food Security (KPKM)
+│   ├── Department of Agriculture (DOA)
+│   ├── MARDI
+│   ├── FAMA
+│   ├── LPP
+│   └── SIRIM
+│
+├── Plantation Companies
+│   ├── Sime Darby Plantation
+│   ├── SD Guthrie
+│   ├── FGV Holdings
+│   ├── IOI Plantation
+│   └── Kuala Lumpur Kepong (KLK)
+│
+├── Smart Agriculture Companies
+│   ├── Aerodyne
+│   ├── FarmByte
+│   ├── Sunway XFarms
+│   └── BoomGrow
+│
+├── Equipment Vendors
+│   ├── John Deere
+│   ├── Kubota
+│   ├── Yanmar
+│   ├── DJI Agriculture
+│   └── Trimble
